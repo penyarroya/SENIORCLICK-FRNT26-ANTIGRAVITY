@@ -1,0 +1,11 @@
+<app-generic-maintenance
+  #maintenanceTable
+  [title]="'Mantenimiento de Contribuciones'"
+  [columnDefinitions]="contributionColumns"
+  [showViewButton]="false"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onSearchEvent)="handleSearch($event)"
+  (onBackEvent)="goBack()">
+</app-generic-maintenance>

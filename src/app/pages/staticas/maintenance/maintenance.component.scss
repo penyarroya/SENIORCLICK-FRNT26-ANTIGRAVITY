@@ -1,0 +1,714 @@
+// // maintenance.component.scss
+
+// .maintenance-container {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   min-height: 100vh;
+  
+//   // Fondo totalmente transparente para ver el fondo de la app
+//   background-color: transparent !important; 
+  
+//   text-align: center;
+//   padding: 2rem;
+//   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+//   .error-card {
+//     max-width: 500px;
+//     width: 100%;
+//     padding: 4rem 3rem;
+    
+//     // EFECTO CRISTAL: Blanco al 85% con desenfoque de fondo
+//     background: rgba(255, 255, 255, 0.85) !important;
+//     backdrop-filter: blur(12px); 
+//     -webkit-backdrop-filter: blur(12px); // Soporte para Safari
+    
+//     border-radius: 32px;
+//     // Sombra profunda para dar relieve sobre la transparencia
+//     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); 
+    
+//     // Borde fino semi-transparente para definir la tarjeta
+//     border: 1px solid rgba(255, 255, 255, 0.4);
+    
+//     animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+//     .error-icon {
+//       font-size: 90px;
+//       width: 90px;
+//       height: 90px;
+//       color: #d32f2f; // Rojo fuerte
+//       margin-bottom: 2rem;
+//       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+//     }
+
+//     h1 { 
+//       font-size: 2.5rem !important; 
+//       margin-bottom: 1.2rem; 
+//       color: #000000 !important; // Negro Absoluto
+//       font-weight: 900 !important; // Máximo grosor
+//       letter-spacing: -1px;
+//       line-height: 1.1;
+//     }
+
+//     p { 
+//       color: #1a1a1a !important; // Casi negro
+//       margin-bottom: 2.5rem; 
+//       line-height: 1.6; 
+//       font-size: 1.3rem !important;
+//       font-weight: 700 !important; // Negrita fuerte para legibilidad
+//     }
+
+//     // Estilo del botón de reintento
+//     button[mat-raised-button] {
+//       background-color: #000000 !important; // Botón negro sólido
+//       color: #ffffff !important;
+//       padding: 1.2rem 2.5rem !important;
+//       font-weight: 800 !important;
+//       font-size: 1.1rem;
+//       border-radius: 16px !important;
+//       transition: transform 0.2s ease;
+
+//       &:hover {
+//         transform: scale(1.05);
+//       }
+      
+//       mat-icon {
+//         margin-right: 8px;
+//       }
+//     }
+//   }
+// }
+
+// // Caja de estado de reconexión
+// .status-box {
+//     display: inline-flex;
+//     align-items: center;
+//     justify-content: center;
+//     background: rgba(255, 243, 224, 0.8); // Naranja muy suave semi-transparente
+//     border: 1px solid rgba(255, 152, 0, 0.4);
+//     padding: 12px 24px;
+//     border-radius: 50px;
+//     margin-bottom: 2.5rem;
+
+//     .status-text {
+//         color: #e65100 !important; // Naranja oscuro
+//         font-size: 1rem;
+//         font-weight: 800;
+//     }
+// }
+
+// // Animación del punto naranja (Pulse)
+// .dot.pulse {
+//   display: inline-block;
+//   width: 12px;
+//   height: 12px;
+//   background-color: #ff9800;
+//   border-radius: 50%;
+//   margin-right: 12px;
+//   animation: pulse-animation 1.5s infinite;
+// }
+
+// // --- DEFINICIÓN DE ANIMACIONES ---
+
+// @keyframes fadeIn {
+//   from { 
+//     opacity: 0; 
+//     transform: translateY(40px) scale(0.95); 
+//   }
+//   to { 
+//     opacity: 1; 
+//     transform: translateY(0) scale(1); 
+//   }
+// }
+
+// @keyframes pulse-animation {
+//   0% { 
+//     transform: scale(0.95); 
+//     box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7); 
+//   }
+//   70% { 
+//     transform: scale(1.15); 
+//     box-shadow: 0 0 0 12px rgba(255, 152, 0, 0); 
+//   }
+//   100% { 
+//     transform: scale(0.95); 
+//     box-shadow: 0 0 0 0 rgba(255, 152, 0, 0); 
+//   }
+// }
+
+// /* --- AJUSTES RESPONSIVOS --- */
+
+// @media (max-width: 600px) {
+//   .maintenance-container {
+//     padding: 1rem; // Menos espacio en los bordes del móvil
+
+//     .error-card {
+//       padding: 2.5rem 1.5rem; // Reducimos el padding interno
+//       max-width: 95%; // Que ocupe casi todo el ancho
+//       border-radius: 20px; // Bordes un poco menos redondeados para móviles
+
+//       .error-icon {
+//         font-size: 60px; // Icono más pequeño
+//         width: 60px;
+//         height: 60px;
+//         margin-bottom: 1.5rem;
+//       }
+
+//       h1 {
+//         font-size: 1.8rem !important; // Texto más pequeño para que no rompa en 3 líneas
+//         margin-bottom: 0.8rem;
+//       }
+
+//       p {
+//         font-size: 1.1rem !important; // Párrafo un poco más compacto
+//         margin-bottom: 2rem;
+//         font-weight: 600 !important; // Seguimos manteniendo fuerza visual
+//       }
+
+//       // El botón en móvil suele ser mejor que ocupe casi todo el ancho
+//       button[mat-raised-button] {
+//         width: 100%; 
+//         padding: 1rem !important;
+//         font-size: 1rem;
+//       }
+//     }
+//   }
+
+//   .status-box {
+//     padding: 8px 16px;
+    
+//     .status-text {
+//       font-size: 0.85rem; // Texto de reconexión más pequeño
+//     }
+//   }
+// }
+
+// /* Ajuste para pantallas muy pequeñas (relojes o móviles antiguos) */
+// @media (max-width: 350px) {
+//   h1 {
+//     font-size: 1.5rem !important;
+//   }
+// }
+
+
+
+// maintenance.component.scss - VERSIÓN COMPLETA CON ESTILOS DE TEMPORIZADOR
+
+.maintenance-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  text-align: center;
+  padding: clamp(1rem, 5vw, 2rem);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  contain: layout paint;
+
+  .error-card {
+    max-width: min(500px, 90%);
+    width: 100%;
+    padding: clamp(2rem, 8vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+    
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    border-radius: clamp(20px, 5vw, 32px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+
+    // Icono de error (servidor caído)
+    .error-icon {
+      font-size: clamp(60px, 15vw, 90px);
+      width: clamp(60px, 15vw, 90px);
+      height: clamp(60px, 15vw, 90px);
+      color: #d32f2f;
+      margin-bottom: clamp(1rem, 4vw, 2rem);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    // Icono de temporizador (Eureka)
+    .timer-icon {
+      font-size: clamp(60px, 15vw, 90px);
+      width: clamp(60px, 15vw, 90px);
+      height: clamp(60px, 15vw, 90px);
+      color: #4caf50;
+      margin-bottom: clamp(1rem, 4vw, 2rem);
+      animation: pulse-green 1.5s infinite;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      margin-bottom: clamp(0.8rem, 3vw, 1.2rem);
+      color: #000000;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    p {
+      color: #1a1a1a;
+      margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+      line-height: 1.5;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    // Botón normal
+    button[mat-raised-button] {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+      padding: clamp(0.8rem, 3vw, 1.2rem) clamp(1.5rem, 5vw, 2.5rem) !important;
+      font-weight: 800 !important;
+      font-size: clamp(0.9rem, 4vw, 1.1rem);
+      border-radius: clamp(12px, 4vw, 16px) !important;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      min-height: 48px;
+      
+      &:hover:not(:disabled) {
+        transform: scale(1.02);
+      }
+      
+      &:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+      
+      mat-icon {
+        margin-right: 8px;
+        font-size: clamp(18px, 5vw, 24px);
+        width: clamp(18px, 5vw, 24px);
+        height: clamp(18px, 5vw, 24px);
+      }
+    }
+
+    // Botón deshabilitado (durante el temporizador)
+    .disabled-button {
+      background-color: #4caf50 !important;
+      color: #ffffff !important;
+      cursor: not-allowed;
+      opacity: 0.8;
+      
+      &:hover {
+        transform: none !important;
+      }
+    }
+  }
+}
+
+// Caja de estado de reconexión
+.status-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 243, 224, 0.9);
+  border: 1px solid rgba(255, 152, 0, 0.4);
+  padding: clamp(8px, 3vw, 12px) clamp(16px, 5vw, 24px);
+  border-radius: 50px;
+  margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+  flex-wrap: wrap;
+
+  .status-text {
+    color: #e65100;
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+    font-weight: 700;
+  }
+}
+
+// Punto de animación
+.dot {
+  display: inline-block;
+  width: clamp(10px, 3vw, 12px);
+  height: clamp(10px, 3vw, 12px);
+  background-color: #ff9800;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.dot.pulse {
+  animation: pulse-animation 1.5s infinite;
+}
+
+// ============================================
+// ESTILOS DEL TEMPORIZADOR (EUREKA)
+// ============================================
+
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.timer-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+}
+
+.progress-ring-circle-bg {
+  stroke: rgba(224, 224, 224, 0.5);
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  
+  .seconds {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #4caf50;
+    line-height: 1;
+  }
+  
+  .label {
+    display: block;
+    font-size: 0.7rem;
+    color: #666;
+    font-weight: 500;
+  }
+}
+
+.timer-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 8px 16px;
+  border-radius: 50px;
+  margin-top: 0.5rem;
+  
+  mat-icon {
+    color: #4caf50;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  
+  span {
+    color: #2e7d32;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+}
+
+.timer-submessage {
+  margin-top: 0.5rem;
+  color: #888;
+  font-size: 0.75rem;
+}
+
+// ============================================
+// ANIMACIONES
+// ============================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+  }
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 12px rgba(255, 152, 0, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+  }
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+// Reducir movimiento para usuarios con preferencias de accesibilidad
+@media (prefers-reduced-motion: reduce) {
+  .error-card {
+    animation: none;
+  }
+  
+  .dot.pulse {
+    animation: none;
+  }
+  
+  .timer-icon {
+    animation: none;
+  }
+  
+  button[mat-raised-button] {
+    transition: none;
+    
+    &:hover:not(:disabled) {
+      transform: none;
+    }
+  }
+}
+
+// ============================================
+// MEDIA QUERIES
+// ============================================
+
+// Tablets
+@media (min-width: 601px) and (max-width: 1024px) {
+  .maintenance-container {
+    .error-card {
+      max-width: 80%;
+      padding: 3rem 2.5rem;
+    }
+  }
+}
+
+// Móviles grandes
+@media (max-width: 600px) {
+  .maintenance-container {
+    padding: 1rem;
+    align-items: center;
+    
+    .error-card {
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      
+      h1 {
+        margin-bottom: 1rem;
+      }
+      
+      p {
+        margin-bottom: 1.8rem;
+      }
+    }
+  }
+  
+  .status-box {
+    margin-bottom: 1.8rem;
+  }
+  
+  .timer-circle {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .timer-text .seconds {
+    font-size: 1.6rem;
+  }
+}
+
+// Móviles pequeños
+@media (max-width: 480px) {
+  .maintenance-container {
+    .error-card {
+      padding: 1.8rem 1.2rem;
+      border-radius: 20px;
+      
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+  }
+  
+  .status-box {
+    padding: 6px 14px;
+    margin-bottom: 1.5rem;
+    
+    .status-text {
+      font-size: 0.8rem;
+    }
+  }
+  
+  .timer-circle {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .timer-text .seconds {
+    font-size: 1.3rem;
+  }
+  
+  .timer-text .label {
+    font-size: 0.6rem;
+  }
+}
+
+// Móviles muy pequeños (menos de 360px)
+@media (max-width: 360px) {
+  .maintenance-container {
+    .error-card {
+      padding: 1.5rem 1rem;
+      
+      h1 {
+        font-size: 1.4rem;
+      }
+      
+      .error-icon, .timer-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+  
+  .status-box {
+    padding: 4px 12px;
+    
+    .status-text {
+      font-size: 0.75rem;
+    }
+  }
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .timer-circle {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .timer-text .seconds {
+    font-size: 1.1rem;
+  }
+}
+
+// Orientación landscape en móviles
+@media (max-width: 900px) and (orientation: landscape) {
+  .maintenance-container {
+    min-height: 100vh;
+    padding: 1rem;
+    
+    .error-card {
+      padding: 1.5rem 2rem;
+      
+      .error-icon, .timer-icon {
+        font-size: 50px;
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0.8rem;
+      }
+      
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+  
+  .status-box {
+    margin-bottom: 1rem;
+  }
+  
+  .timer-container {
+    margin-bottom: 1rem;
+  }
+  
+  .timer-circle {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+// Soporte para pantallas muy grandes (4K+)
+@media (min-width: 2560px) {
+  .maintenance-container {
+    .error-card {
+      max-width: 700px;
+      
+      .error-icon, .timer-icon {
+        font-size: 120px;
+        width: 120px;
+        height: 120px;
+      }
+      
+      h1 {
+        font-size: 3rem;
+      }
+      
+      p {
+        font-size: 1.6rem;
+      }
+      
+      button[mat-raised-button] {
+        padding: 1.5rem 3rem !important;
+        font-size: 1.3rem;
+      }
+    }
+  }
+  
+  .status-text {
+    font-size: 1.2rem;
+  }
+  
+  .timer-circle {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .timer-text .seconds {
+    font-size: 2.5rem;
+  }
+  
+  .timer-text .label {
+    font-size: 0.9rem;
+  }
+}

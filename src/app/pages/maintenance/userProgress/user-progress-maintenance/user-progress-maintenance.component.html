@@ -1,0 +1,10 @@
+<app-generic-maintenance
+  #maintenanceTable
+  [title]="'Gestión de Progreso de Usuarios'"
+  [columnDefinitions]="progressColumns"
+  (onCreateEvent)="handleCreate()"
+  [showViewButton]="false"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()">
+</app-generic-maintenance>

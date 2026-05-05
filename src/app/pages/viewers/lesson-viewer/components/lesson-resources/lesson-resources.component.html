@@ -1,0 +1,60 @@
+<!-- @if (resources().length > 0) {
+  <div class="resources-list">
+    @for (resource of resources(); track resource.id) {
+      <div class="resource-card" (click)="openResource(resource)">
+        <mat-icon class="resource-icon">{{ getResourceIcon(resource.type) }}</mat-icon>
+        <div class="resource-details">
+          <span class="resource-title">{{ resource.title }}</span>
+          <span class="resource-type">{{ getResourceTypeName(resource.type) }}</span>
+          @if (resource.description) {
+            <p class="resource-desc">{{ resource.description }}</p>
+          }
+        </div>
+        <mat-icon class="open-icon">open_in_new</mat-icon>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <mat-icon>attach_file</mat-icon>
+    <p>No hay recursos disponibles para esta lección</p>
+  </div>
+} -->
+
+
+
+
+
+
+
+<!-- Debug temporal -->
+<div style="background: #f0f0f0; padding: 10px; margin-bottom: 10px; border-radius: 8px;">
+  <strong>Debug:</strong>
+  <p>Total recursos: {{ resources().length }}</p>
+  @if (resources().length === 0) {
+    <p style="color: red;">⚠️ No hay recursos para mostrar</p>
+  }
+</div>
+
+@if (resources().length > 0) {
+  <div class="resources-list">
+    @for (resource of resources(); track resource.id) {
+      <div class="resource-card" (click)="openResource(resource)">
+        <mat-icon class="resource-icon">{{ getResourceIcon(resource.type) }}</mat-icon>
+        <div class="resource-details">
+          <span class="resource-title">{{ resource.title }}</span>
+          <span class="resource-type">{{ getResourceTypeName(resource.type) }}</span>
+          @if (resource.description) {
+            <p class="resource-desc">{{ resource.description }}</p>
+          }
+        </div>
+        <mat-icon class="open-icon">open_in_new</mat-icon>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <mat-icon>attach_file</mat-icon>
+    <p>No hay recursos disponibles para esta lección</p>
+  </div>
+}

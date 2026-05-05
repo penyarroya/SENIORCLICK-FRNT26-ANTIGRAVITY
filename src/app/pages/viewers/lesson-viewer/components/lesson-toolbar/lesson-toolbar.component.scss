@@ -1,0 +1,86 @@
+.lesson-toolbar {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  padding: clamp(8px, 2vw, 12px) clamp(12px, 4vw, 24px);
+  background: var(--mat-sys-primary-container, #e3f2fd);
+  color: var(--mat-sys-on-primary-container, #0d47a1);
+  border-bottom: 1px solid var(--divider-color);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 40px;
+    color: inherit;
+    font-weight: 500;
+    transition: all 0.2s;
+    
+    span { @media (max-width: 640px) { display: none; } }
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+      transform: translateX(-4px);
+    }
+  }
+  
+  .lesson-info {
+    flex: 1;
+    min-width: 0;
+    
+    h2 {
+      margin: 0;
+      font-size: clamp(0.9rem, 3vw, 1.25rem);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  
+  .progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: clamp(100px, 20vw, 180px);
+    
+    mat-progress-bar {
+      flex: 1;
+      --mdc-linear-progress-active-indicator-color: #f60810;
+    }
+    
+    .progress-text {
+      color: #f60810;
+      font-weight: 700;
+      font-size: clamp(0.65rem, 2vw, 0.75rem);
+    }
+  }
+  
+  .progress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.08);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    
+    span { @media (max-width: 640px) { display: none; } }
+  }
+}
+
+@media (max-width: 768px) {
+  .lesson-toolbar .lesson-info {
+    width: 100%;
+    h2 { white-space: normal; }
+  }
+}

@@ -1,0 +1,60 @@
+/* --- ESTILOS PANTALLA DE BIENVENIDA (ALTO CONTRASTE) --- */
+
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+  animation: maintenanceFadeIn 0.8s ease-out;
+  background: transparent !important;
+
+  // 1. ICONO: Usamos el color primario pero le damos brillo blanco
+  mat-icon {
+    font-size: 6rem;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 1.5rem;
+    color: #ffffff !important; // Forzamos blanco para que resalte
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+    opacity: 1;
+  }
+
+  // 2. TÍTULO: Forzamos blanco puro con sombra negra profunda
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    
+    // Cambiamos la variable por color sólido para asegurar visibilidad
+    color: #ffffff !important; 
+    
+    // Esta sombra crea un "contorno" negro que separa la letra del fondo azul
+    text-shadow: 
+      2px 2px 0px #000,
+      -1px -1px 0px #000,  
+      1px -1px 0px #000,
+      -1px 1px 0px #000,
+      0px 4px 10px rgba(0,0,0,0.8);
+  }
+
+  // 3. PÁRRAFO: Color blanco "hueso" para que no canse la vista pero se lea
+  p {
+    font-size: 1.3rem;
+    max-width: 600px;
+    font-weight: 500;
+    
+    // Un color blanco muy brillante
+    color: #f0f0f0 !important; 
+    
+    // Sombra de apoyo
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.9);
+    line-height: 1.4;
+  }
+}
+
+/* --- CAPA EXTRA DE OSCURIDAD (Si la imagen es muy brillante) --- */
+// Si aun así te cuesta leer, añade esto al welcome-container:
+// background: rgba(0, 0, 0, 0.3) !important; 
+// backdrop-filter: blur(4px);

@@ -1,0 +1,64 @@
+.progress-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(16px, 4vw, 20px);
+  padding: clamp(8px, 2vw, 16px);
+}
+
+.progress-card {
+  padding: clamp(16px, 4vw, 20px);
+  background: var(--surface-color);
+  border-radius: clamp(14px, 4vw, 16px);
+  
+  h3 {
+    margin: 0 0 16px 0;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    font-weight: 600;
+    color: var(--text-color);
+  }
+  
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(6px, 2vw, 8px) clamp(12px, 3vw, 16px);
+    border-radius: 40px;
+    font-weight: 500;
+    
+    &.completed { background: #4caf50; color: white; }
+    &.in_progress { background: #ff9800; color: white; }
+    &.not_started { background: #9e9e9e; color: white; }
+  }
+  
+  .time-display, .last-access {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    flex-wrap: wrap;
+    color: var(--text-color);
+  }
+  
+  .motivation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(6px, 2vw, 8px);
+    
+    button {
+      flex: 1;
+      min-width: clamp(55px, 15vw, 70px);
+      padding: clamp(6px, 2vw, 8px) clamp(8px, 2vw, 12px);
+      background: var(--background-color);
+      border: 1px solid var(--divider-color);
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      
+      &.active {
+        background: var(--mat-sys-primary, #1976d2);
+        color: white;
+        border-color: var(--mat-sys-primary);
+      }
+    }
+  }
+}

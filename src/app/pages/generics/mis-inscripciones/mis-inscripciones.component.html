@@ -1,0 +1,233 @@
+<!-- mis-inscripciones.component.html
+<div class="explorar-container">
+  <header class="page-header">
+    <div class="header-overlay"></div> 
+    <div class="header-main-row">
+      <div class="header-left">
+        <button mat-flat-button class="back-button" (click)="volver()">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Volver</span>
+        </button>
+        <div class="titles">
+          <h1 class="main-title">Mis Inscripciones</h1>
+          <p class="subtitle">Gestiona y continúa tu progreso educativo</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <mat-form-field appearance="outline" class="modern-search">
+          <mat-icon matPrefix>search</mat-icon>
+          <input matInput (input)="actualizarFiltro($event)" placeholder="Buscar en mis proyectos..." autocomplete="off">
+        </mat-form-field>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-body">
+    @if (cargando()) {
+      <div class="loading-state">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Cargando tus inscripciones...</p>
+      </div>
+    } @else {
+      @let lista = (inscripcionesPaginadas() || []);
+      
+      @if (lista.length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">school</mat-icon>
+          <h3>No estás inscrito en ningún proyecto</h3>
+          <p>Explora nuestros contenidos y comienza tu aprendizaje</p>
+        </div>
+      } @else {
+        <div class="proyectos-grid">
+          @for (item of lista; track item.id) {
+            <mat-card class="proyecto-card" (click)="irAlProyecto(item.projectId)">
+              <div class="card-image-wrapper">
+                <img mat-card-image 
+                     [src]="'https://picsum.photos/seed/'+item.projectId+'/400/225'" 
+                     class="card-img" 
+                     [alt]="'Proyecto ' + item.projectId"
+                     loading="lazy">
+                <div class="card-overlay">
+                  <span class="format-badge">
+                    <mat-icon>{{ getRoleIcon(item.roleInCourse) }}</mat-icon>
+                    {{ getRoleLabel(item.roleInCourse) }}
+                  </span>
+                </div>
+              </div>
+              
+              <mat-card-header>
+                <mat-card-title>Proyecto #{{ item.projectId }}</mat-card-title>
+                <mat-card-subtitle>Inscrito el {{ item.fechaInscripcion | date:'shortDate' }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <p class="description-text">
+                  Rol: {{ getRoleLabel(item.roleInCourse) }} | Progreso: {{ item.progressPercentage }}%
+                </p>
+                <div class="progress-section">
+                  <mat-progress-bar mode="determinate" [value]="item.progressPercentage"></mat-progress-bar>
+                </div>
+              </mat-card-content>
+
+              <mat-card-actions>
+                <div class="card-actions-wrapper">
+                  <span class="status-pill" [class.active]="item.progressPercentage < 100">
+                    <span class="status-dot"></span>
+                    {{ item.progressPercentage === 100 ? 'COMPLETADO' : 'EN CURSO' }}
+                  </span>
+                  
+                  <button mat-flat-button 
+                          color="primary" 
+                          class="detail-btn" 
+                          (click)="irAlProyecto(item.projectId); $event.stopPropagation()">
+                    {{ item.progressPercentage === 100 ? 'REVISAR' : 'CONTINUAR' }}
+                    <mat-icon>arrow_forward</mat-icon>
+                  </button>
+                </div>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+
+        @if (totalElements() > pageSize()) {
+          <div class="pagination-wrapper">
+            <mat-paginator 
+              [length]="totalElements()"
+              [pageSize]="pageSize()"
+              [pageSizeOptions]="[6, 12, 24, 48]"
+              [pageIndex]="currentPage()"
+              (page)="cambiarPagina($event)">
+            </mat-paginator>
+          </div>
+        }
+      }
+    }
+  </div>
+</div> -->
+
+
+
+
+<!-- mis-inscripciones.component.html -->
+<div class="explorar-container">
+  <header class="page-header" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); padding: 16px; border-radius: 16px; margin: 0 8px 40px 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+    <div class="header-overlay"></div> 
+    <div class="header-main-row">
+      <div class="header-left">
+        <button mat-flat-button class="back-button" 
+                (click)="volver()"
+                style="background: linear-gradient(135deg, #1976d2, #0d47a1); color: white; border-radius: 10px; padding: 8px 16px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Volver</span>
+        </button>
+        <div class="titles">
+          <h1 class="main-title">Mis Inscripciones</h1>
+          <p class="subtitle">Gestiona y continúa tu progreso educativo</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <mat-form-field appearance="outline" class="modern-search">
+          <mat-icon matPrefix>search</mat-icon>
+          <input matInput (input)="actualizarFiltro($event)" placeholder="Buscar en mis proyectos..." autocomplete="off">
+        </mat-form-field>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-body">
+    @if (cargando()) {
+      <div class="loading-state">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Cargando tus inscripciones...</p>
+      </div>
+    } @else {
+      @let lista = (inscripcionesPaginadas() || []);
+      
+      @if (lista.length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">school</mat-icon>
+          <h3>No estás inscrito en ningún proyecto</h3>
+          <p>Explora nuestros contenidos y comienza tu aprendizaje</p>
+        </div>
+      } @else {
+         <div class="proyectos-grid">
+           @for (item of lista; track item.id) {
+             <mat-card class="proyecto-card" 
+                       style="background: rgba(255,255,255,0.95); border-radius: 16px; border: 1px solid rgba(255,255,255,0.3);">
+              <div class="card-image-wrapper" (click)="irAlProyecto(item.projectId)">
+                <img mat-card-image 
+                     [src]="'https://picsum.photos/seed/'+item.projectId+'/400/225'" 
+                     class="card-img" 
+                     [alt]="'Proyecto ' + item.projectId"
+                     loading="lazy">
+                <div class="card-overlay">
+                  <span class="format-badge">
+                    <mat-icon>{{ getRoleIcon(item.roleInCourse) }}</mat-icon>
+                    {{ getRoleLabel(item.roleInCourse) }}
+                  </span>
+                </div>
+              </div>
+              
+              <mat-card-header (click)="irAlProyecto(item.projectId)">
+                <mat-card-title>Proyecto #{{ item.projectId }}</mat-card-title>
+                <mat-card-subtitle>Inscrito el {{ item.fechaInscripcion | date:'shortDate' }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content (click)="irAlProyecto(item.projectId)">
+                <p class="description-text">
+                  Rol: {{ getRoleLabel(item.roleInCourse) }} | Progreso: {{ item.progressPercentage }}%
+                </p>
+                <div class="progress-section">
+                  <mat-progress-bar mode="determinate" [value]="item.progressPercentage"></mat-progress-bar>
+                </div>
+              </mat-card-content>
+
+              <mat-card-actions>
+                <div class="card-actions-wrapper">
+                  <span class="status-pill" [class.active]="item.progressPercentage < 100">
+                    <span class="status-dot"></span>
+                    {{ item.progressPercentage === 100 ? 'COMPLETADO' : 'EN CURSO' }}
+                  </span>
+                  
+                  <div class="action-buttons">
+                    <button mat-stroked-button 
+                            color="warn" 
+                            class="unsubscribe-btn"
+                            [disabled]="item.progressPercentage === 100"
+                            (click)="confirmarBaja(item, $event)"
+                            matTooltip="{{ item.progressPercentage === 100 ? 'No puedes darte de baja de un proyecto completado' : 'Darse de baja del proyecto' }}">
+                      <mat-icon>delete_outline</mat-icon>
+                      <span>BAJA</span>
+                    </button>
+                    
+                    <button mat-flat-button 
+                            color="primary" 
+                            class="detail-btn"
+                            (click)="irAlProyecto(item.projectId); $event.stopPropagation()">
+                      {{ item.progressPercentage === 100 ? 'REVISAR' : 'CONTINUAR' }}
+                      <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+
+        @if (totalElements() > pageSize()) {
+          <div class="pagination-wrapper">
+            <mat-paginator 
+              [length]="totalElements()"
+              [pageSize]="pageSize()"
+              [pageSizeOptions]="[6, 12, 24, 48]"
+              [pageIndex]="currentPage()"
+              (page)="cambiarPagina($event)">
+            </mat-paginator>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

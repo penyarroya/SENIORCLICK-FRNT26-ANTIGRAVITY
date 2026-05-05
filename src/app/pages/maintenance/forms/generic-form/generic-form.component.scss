@@ -1,0 +1,126 @@
+// :host {
+//   display: block;
+// }
+
+// .dialog-title {
+//   display: flex;
+//   align-items: center;
+//   gap: 8px;
+//   color: #3f51b5;
+//   margin-bottom: 15px;
+// }
+
+// .form-container {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 4px;
+//   padding-top: 10px;
+//   min-width: 380px;
+// }
+
+// .full-width {
+//   width: 100%;
+// }
+
+:host {
+  display: block;
+}
+
+// 1. Encabezado Estilizado
+.auth-styled-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #3f51b5 0%, #283593 100%);
+  color: white;
+  margin: 0;
+
+  .header-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
+  }
+
+  .header-text {
+    .main-title {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .sub-title {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      font-weight: 300;
+    }
+  }
+}
+
+// 2. Contenedor del Formulario en Grid
+.dialog-content-custom {
+  padding: 24px !important;
+  
+  .form-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // Dos columnas iguales
+    gap: 16px;
+    
+    // 🚀 TRUCO: Los campos de texto largo (textarea) ocupan ambas columnas
+    .custom-field {
+      width: 100%;
+
+      // Si el campo contiene un textarea, forzamos que use todo el ancho
+      &:has(textarea) {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+// 3. Iconos y Errores
+.field-icon-color {
+  color: #3f51b5;
+  opacity: 0.7;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// 4. Footer de Acciones
+.dialog-footer {
+  padding: 16px 24px !important;
+  background-color: #f8f9fa;
+  border-top: 1px solid #eee;
+
+  button {
+    padding: 0 20px;
+    height: 40px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+
+  .btn-cancel {
+    color: #666;
+    margin-right: 8px;
+  }
+}
+
+// Responsive: En móviles, todo a una columna
+@media (max-width: 600px) {
+  .form-grid-container {
+    grid-template-columns: 1fr !important;
+    
+    .custom-field {
+      grid-column: span 1 !important;
+    }
+  }
+}

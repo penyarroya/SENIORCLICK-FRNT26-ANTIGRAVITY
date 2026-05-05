@@ -1,0 +1,1055 @@
+// .questions-container {
+//   display: flex;
+//   flex-direction: column;
+//   height: 100%;
+//   overflow: hidden;
+// }
+
+// .ask-question-card {
+//   margin-bottom: 24px;
+//   flex-shrink: 0;
+  
+//   .ask-btn {
+//     width: 100%;
+//     padding: 16px;
+//     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+//     color: white;
+//     border: none;
+//     border-radius: 12px;
+//     cursor: pointer;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     gap: 8px;
+//     font-size: 1rem;
+//     font-weight: 500;
+    
+//     &:hover { transform: translateY(-2px); }
+//   }
+// }
+
+// .new-question-form {
+//   background: var(--surface-color);
+//   border-radius: 12px;
+//   padding: 20px;
+//   margin-bottom: 24px;
+  
+//   h3 {
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     margin: 0 0 16px 0;
+//   }
+  
+//   textarea {
+//     width: 100%;
+//     padding: 12px;
+//     border: 1px solid var(--divider-color);
+//     border-radius: 8px;
+//     font-family: inherit;
+//     resize: vertical;
+//     background: var(--background-color);
+//     color: var(--text-color);
+//   }
+  
+//   .form-actions {
+//     display: flex;
+//     justify-content: flex-end;
+//     gap: 12px;
+//     margin-top: 12px;
+    
+//     button {
+//       padding: 8px 20px;
+//       border-radius: 8px;
+//       cursor: pointer;
+//       border: none;
+      
+//       &.cancel-btn {
+//         background: #e0e0e0;
+//         color: #333;
+//         &:hover { background: #d0d0d0; }
+//       }
+      
+//       &.submit-btn {
+//         background: #667eea;
+//         color: white;
+//         display: flex;
+//         align-items: center;
+//         gap: 8px;
+//         &:hover:not(:disabled) { background: #5a67d8; }
+//         &:disabled { opacity: 0.5; cursor: not-allowed; }
+//       }
+//     }
+//   }
+// }
+
+// // ✅ Nuevo: Formulario para respuesta manual
+// .manual-answer-form {
+//   background: var(--surface-color);
+//   border-radius: 12px;
+//   padding: 20px;
+//   margin-bottom: 24px;
+//   border: 1px solid var(--divider-color);
+  
+//   h4 {
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     margin: 0 0 16px 0;
+//     color: var(--text-color);
+//   }
+  
+//   textarea {
+//     width: 100%;
+//     padding: 12px;
+//     border: 1px solid var(--divider-color);
+//     border-radius: 8px;
+//     font-family: inherit;
+//     resize: vertical;
+//     background: var(--background-color);
+//     color: var(--text-color);
+    
+//     &:focus {
+//       outline: none;
+//       border-color: #667eea;
+//     }
+//   }
+  
+//   .form-actions {
+//     display: flex;
+//     justify-content: flex-end;
+//     gap: 12px;
+//     margin-top: 12px;
+    
+//     button {
+//       padding: 8px 20px;
+//       border-radius: 8px;
+//       cursor: pointer;
+//       border: none;
+      
+//       &.cancel-btn {
+//         background: #e0e0e0;
+//         color: #333;
+//         &:hover { background: #d0d0d0; }
+//       }
+      
+//       &.submit-btn {
+//         background: #667eea;
+//         color: white;
+//         display: flex;
+//         align-items: center;
+//         gap: 8px;
+        
+//         &:hover:not(:disabled) { background: #5a67d8; }
+//         &:disabled { opacity: 0.5; cursor: not-allowed; }
+//       }
+//     }
+//   }
+// }
+
+// .questions-filters {
+//   display: flex;
+//   gap: 12px;
+//   margin-bottom: 20px;
+//   flex-wrap: wrap;
+//   flex-shrink: 0;
+  
+//   button {
+//     padding: 6px 16px;
+//     border: 1px solid var(--divider-color);
+//     background: var(--surface-color);
+//     border-radius: 20px;
+//     cursor: pointer;
+//     display: flex;
+//     align-items: center;
+//     gap: 6px;
+    
+//     &.active {
+//       background: #667eea;
+//       color: white;
+//       border-color: #667eea;
+//     }
+//   }
+// }
+
+// .questions-list {
+//   flex: 1;
+//   overflow-y: auto;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 20px;
+//   padding-right: 8px;
+// }
+
+// .question-card {
+//   background: var(--surface-color);
+//   border-radius: 12px;
+//   padding: 20px;
+//   border: 1px solid var(--divider-color);
+  
+//   &.resolved {
+//     background: rgba(76, 175, 80, 0.05);
+//     border-color: #4caf50;
+//   }
+  
+//   .question-header {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     margin-bottom: 16px;
+//     flex-wrap: wrap;
+//     gap: 12px;
+    
+//     .question-author {
+//       display: flex;
+//       align-items: center;
+//       gap: 8px;
+//       flex-wrap: wrap;
+//     }
+    
+//     .question-date {
+//       color: #999;
+//       font-size: 0.7rem;
+//     }
+//   }
+  
+//   .question-actions {
+//     display: flex;
+//     gap: 12px;
+//     margin: 16px 0;
+//     flex-wrap: wrap;
+    
+//     .action-btn {
+//       display: flex;
+//       align-items: center;
+//       gap: 6px;
+//       padding: 6px 12px;
+//       border: none;
+//       background: none;
+//       cursor: pointer;
+//       border-radius: 6px;
+      
+//       &.answer-btn { color: #667eea; }
+//       &.resolve-btn { color: #4caf50; }
+//       &.delete-btn { color: #f44336; }
+      
+//       &:hover { background: rgba(0,0,0,0.05); }
+//     }
+//   }
+  
+//   .answer-form {
+//     margin-top: 16px;
+//     padding-top: 16px;
+//     border-top: 1px solid var(--divider-color);
+    
+//     textarea {
+//       width: 100%;
+//       padding: 12px;
+//       border: 1px solid var(--divider-color);
+//       border-radius: 8px;
+//       font-family: inherit;
+//       resize: vertical;
+//     }
+    
+//     .answer-actions {
+//       display: flex;
+//       justify-content: flex-end;
+//       gap: 12px;
+//       margin-top: 12px;
+//     }
+//   }
+  
+//   .replies-list {
+//     margin-top: 16px;
+//     padding-left: 24px;
+//     border-left: 2px solid var(--divider-color);
+    
+//     .reply-card {
+//       background: rgba(0,0,0,0.03);
+//       border-radius: 8px;
+//       padding: 12px;
+//       margin-top: 12px;
+      
+//       &.ai-reply {
+//         background: linear-gradient(135deg, #f3e5f5, #e8dff5);
+//         border-left: 4px solid #9c27b0;
+//       }
+      
+//       .reply-header {
+//         display: flex;
+//         align-items: center;
+//         gap: 8px;
+//         margin-bottom: 8px;
+//         flex-wrap: wrap;
+        
+//         .delete-reply-btn {
+//           margin-left: auto;
+//           background: none;
+//           border: none;
+//           cursor: pointer;
+//           color: #999;
+//         }
+//       }
+//     }
+//   }
+// }
+
+// // Indicadores IA
+// .validating-indicator, .ai-thinking-indicator {
+//   display: flex;
+//   align-items: center;
+//   gap: 12px;
+//   padding: 12px 16px;
+//   background: linear-gradient(135deg, #e3f2fd, #bbdef5);
+//   border-radius: 12px;
+//   margin: 12px 0;
+// }
+
+// .ai-suggestion-dialog {
+//   background: linear-gradient(135deg, #f5f0ff, #ede7f6);
+//   border-left: 5px solid #9c27b0;
+//   border-radius: 16px;
+//   padding: 18px;
+//   margin: 16px 0;
+  
+//   .ai-suggestion-header {
+//     display: flex;
+//     align-items: center;
+//     gap: 12px;
+//     margin-bottom: 16px;
+//   }
+  
+//   .ai-suggestion-content {
+//     background: white;
+//     border-radius: 12px;
+//     padding: 16px;
+//     margin-bottom: 20px;
+//     max-height: 300px;
+//     overflow-y: auto;
+//   }
+  
+//   .ai-suggestion-actions {
+//     display: flex;
+//     gap: 12px;
+//     justify-content: flex-end;
+    
+//     button {
+//       padding: 8px 20px;
+//       border: none;
+//       border-radius: 40px;
+//       cursor: pointer;
+      
+//       &.accept-ai-btn {
+//         background: linear-gradient(135deg, #4caf50, #388e3c);
+//         color: white;
+//       }
+      
+//       &.reject-ai-btn {
+//         background: linear-gradient(135deg, #ff9800, #f57c00);
+//         color: white;
+//       }
+//     }
+//   }
+// }
+
+// .empty-state {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   padding: 60px 20px;
+//   text-align: center;
+  
+//   mat-icon {
+//     font-size: 48px;
+//     width: 48px;
+//     height: 48px;
+//     opacity: 0.5;
+//     margin-bottom: 16px;
+//   }
+// }
+
+// // ✅ Responsive para el formulario manual
+// @media (max-width: 768px) {
+//   .manual-answer-form {
+//     padding: 16px;
+    
+//     h4 {
+//       font-size: 0.9rem;
+//     }
+    
+//     .form-actions button {
+//       padding: 6px 12px;
+//       font-size: 0.8rem;
+//     }
+//   }
+// }
+
+
+
+
+
+
+
+
+.questions-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ask-question-card {
+  margin-bottom: 24px;
+  flex-shrink: 0;
+  
+  .ask-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: transform 0.2s;
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.new-question-form {
+  background: var(--surface-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px 0;
+  }
+  
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    font-family: inherit;
+    resize: vertical;
+    background: var(--background-color);
+    color: var(--text-color);
+    
+    &:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    
+    button {
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      
+      &.cancel-btn {
+        background: #e0e0e0;
+        color: #333;
+        
+        &:hover {
+          background: #d0d0d0;
+        }
+      }
+      
+      &.submit-btn {
+        background: #667eea;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        &:hover:not(:disabled) {
+          background: #5a67d8;
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Formulario para respuesta manual
+.manual-answer-form {
+  background: var(--surface-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--divider-color);
+  
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px 0;
+    color: var(--text-color);
+  }
+  
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    font-family: inherit;
+    resize: vertical;
+    background: var(--background-color);
+    color: var(--text-color);
+    
+    &:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    
+    button {
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      
+      &.cancel-btn {
+        background: #e0e0e0;
+        color: #333;
+        
+        &:hover {
+          background: #d0d0d0;
+        }
+      }
+      
+      &.submit-btn {
+        background: #667eea;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        &:hover:not(:disabled) {
+          background: #5a67d8;
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Filtros de preguntas
+.questions-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  
+  button {
+    padding: 8px 20px;
+    border: 1px solid var(--divider-color);
+    background: var(--surface-color);
+    border-radius: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    // Estado activo general
+    &.active {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+    
+    // Estilo especial para Resueltas (default)
+    &.filter-resolved {
+      background: #4caf50;
+      color: white;
+      border-color: #4caf50;
+      
+      &.active {
+        background: #2e7d32;
+        box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+      }
+      
+      &:not(.active) {
+        background: white;
+        color: #4caf50;
+        border-color: #4caf50;
+      }
+    }
+    
+    // Estilo para Pendientes
+    &.filter-unresolved {
+      &:not(.active) {
+        background: white;
+        color: #ff9800;
+        border-color: #ff9800;
+      }
+      
+      &.active {
+        background: #ff9800;
+        border-color: #ff9800;
+        color: white;
+      }
+    }
+    
+    // Estilo para Todas
+    &.filter-all {
+      &:not(.active) {
+        background: white;
+        color: #667eea;
+        border-color: #667eea;
+      }
+    }
+  }
+}
+
+// Lista de preguntas
+.questions-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 8px;
+}
+
+// Tarjeta de pregunta
+.question-card {
+  background: var(--surface-color);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--divider-color);
+  transition: all 0.2s;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  &.resolved {
+    background: rgba(76, 175, 80, 0.05);
+    border-color: #4caf50;
+  }
+  
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+    
+    .question-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      
+      mat-icon {
+        color: #667eea;
+      }
+    }
+    
+    .question-date {
+      color: #999;
+      font-size: 0.7rem;
+    }
+  }
+  
+  .question-content {
+    p {
+      margin: 0 0 16px 0;
+      line-height: 1.5;
+    }
+  }
+  
+  .question-actions {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+    
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+      font-size: 0.85rem;
+      
+      &.answer-btn {
+        color: #667eea;
+      }
+      
+      &.resolve-btn {
+        color: #4caf50;
+      }
+      
+      &.delete-btn {
+        color: #f44336;
+      }
+      
+      &.restore-btn {
+        color: #4caf50;
+      }
+      
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+        transform: scale(1.02);
+      }
+    }
+  }
+  
+  .answer-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider-color);
+    
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      font-family: inherit;
+      resize: vertical;
+      
+      &:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+    }
+    
+    .answer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 12px;
+      
+      button {
+        padding: 6px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+        
+        &.cancel-btn {
+          background: #e0e0e0;
+          color: #333;
+          
+          &:hover {
+            background: #d0d0d0;
+          }
+        }
+        
+        &.submit-btn {
+          background: #667eea;
+          color: white;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          
+          &:hover:not(:disabled) {
+            background: #5a67d8;
+          }
+          
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+  }
+  
+  .replies-list {
+    margin-top: 16px;
+    padding-left: 24px;
+    border-left: 2px solid var(--divider-color);
+    
+    .reply-card {
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      transition: all 0.2s;
+      
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+      
+      &.ai-reply {
+        background: linear-gradient(135deg, #f3e5f5, #e8dff5);
+        border-left: 4px solid #9c27b0;
+      }
+      
+      .reply-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+        
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+          color: #667eea;
+        }
+        
+        .delete-reply-btn {
+          margin-left: auto;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: #999;
+          transition: color 0.2s;
+          
+          &:hover {
+            color: #f44336;
+          }
+        }
+      }
+      
+      p {
+        margin: 0;
+        line-height: 1.4;
+      }
+    }
+  }
+}
+
+// Badges para estados
+.resolved-badge,
+.unresolved-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.resolved-badge {
+  background: #4caf50;
+  color: white;
+}
+
+.unresolved-badge {
+  background: #ff9800;
+  color: white;
+}
+
+// Indicadores IA
+.validating-indicator,
+.ai-thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #e3f2fd, #bbdef5);
+  border-radius: 12px;
+  margin: 12px 0;
+  
+  mat-spinner {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+// Diálogo de sugerencia IA
+.ai-suggestion-dialog {
+  background: linear-gradient(135deg, #f5f0ff, #ede7f6);
+  border-left: 5px solid #9c27b0;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 16px 0;
+  
+  .ai-suggestion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    
+    mat-icon {
+      color: #9c27b0;
+    }
+    
+    h4 {
+      margin: 0;
+      color: #6a1b9a;
+    }
+  }
+  
+  .ai-suggestion-content {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    
+    p {
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+  
+  .ai-suggestion-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    
+    button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+      
+      &.accept-ai-btn {
+        background: linear-gradient(135deg, #4caf50, #388e3c);
+        color: white;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+      }
+      
+      &.reject-ai-btn {
+        background: linear-gradient(135deg, #ff9800, #f57c00);
+        color: white;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+        }
+      }
+    }
+  }
+}
+
+// Estado vacío
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    opacity: 0.5;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    margin: 0;
+    color: #999;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .manual-answer-form {
+    padding: 16px;
+    
+    h4 {
+      font-size: 0.9rem;
+    }
+    
+    .form-actions button {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .question-card {
+    padding: 16px;
+    
+    .question-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .question-actions {
+      .action-btn {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+      }
+    }
+  }
+  
+  .questions-filters button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    
+    mat-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

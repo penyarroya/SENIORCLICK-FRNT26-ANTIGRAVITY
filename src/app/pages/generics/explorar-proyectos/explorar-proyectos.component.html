@@ -1,0 +1,107 @@
+<div class="explorar-container">
+  <header class="page-header" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); padding: 16px; border-radius: 16px; margin: 0 8px 40px 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+    <div class="header-overlay"></div> 
+    <div class="header-main-row">
+      <div class="header-left">
+        <button mat-flat-button class="back-button" 
+                (click)="volver()"
+                style="background: linear-gradient(135deg, #1976d2, #0d47a1); color: white; border-radius: 10px; padding: 8px 16px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Volver</span>
+        </button>
+        <div class="titles">
+          <h1 class="main-title">Explorar Contenidos</h1>
+          <p class="subtitle">Gestiona la biblioteca de materiales educativos</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <mat-form-field appearance="outline" class="modern-search">
+          <mat-icon matPrefix>search</mat-icon>
+          <input matInput (input)="actualizarFiltro($event)" placeholder="Buscar por título o contenido..." autocomplete="off">
+        </mat-form-field>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-body">
+    @if (cargando()) {
+      <div class="loading-state">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Procesando información de acceso...</p>
+      </div>
+    } @else {
+      @let proyectosList = (proyectosFiltrados() || []);
+      
+      @if (proyectosList.length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <h3>No se encontraron resultados</h3>
+          <p>Intenta con otros términos de búsqueda</p>
+        </div>
+      } @else {
+        <div class="proyectos-grid">
+          @for (item of proyectosList; track item.id) {
+            <mat-card class="proyecto-card" 
+                      style="background: rgba(255,255,255,0.95); border-radius: 16px; border: 1px solid rgba(255,255,255,0.3);"
+                      (click)="gestionarAcceso(item)">
+              <div class="card-image-wrapper">
+                <img mat-card-image 
+                     [src]="'https://picsum.photos/seed/'+item.id+'/400/225'" 
+                     class="card-img" 
+                     [alt]="item.title"
+                     loading="lazy">
+                <div class="card-overlay">
+                  <span class="format-badge">
+                    <mat-icon>{{ getIconByFormat(item.format) }}</mat-icon>
+                    {{ item.format }}
+                  </span>
+                </div>
+              </div>
+              
+              <mat-card-header>
+                <mat-card-title>{{ item.title }}</mat-card-title>
+                <mat-card-subtitle>ID {{ item.id }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <p class="description-text">
+                  {{ (item.content | slice:0:120) }}{{ ((item.content || '').length) > 120 ? '...' : '' }}
+                </p>
+              </mat-card-content>
+
+              <mat-card-actions>
+                <div class="card-actions-wrapper">
+                  <span class="status-pill" [class.active]="item.activo">
+                    <span class="status-dot"></span>
+                    {{ item.activo ? 'ACTIVO' : 'INACTIVO' }}
+                  </span>
+                  
+                  <button mat-flat-button 
+                          color="primary" 
+                          class="detail-btn" 
+                          (click)="gestionarAcceso(item); $event.stopPropagation()">
+                    ACCEDER
+                    <mat-icon>arrow_forward</mat-icon>
+                  </button>
+                </div>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+
+        @if (totalElements() > pageSize()) {
+          <div class="pagination-wrapper">
+            <mat-paginator 
+              [length]="totalElements()"
+              [pageSize]="pageSize()"
+              [pageSizeOptions]="[6, 12, 24, 48]"
+              [pageIndex]="currentPage()"
+              (page)="cambiarPagina($event)">
+            </mat-paginator>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

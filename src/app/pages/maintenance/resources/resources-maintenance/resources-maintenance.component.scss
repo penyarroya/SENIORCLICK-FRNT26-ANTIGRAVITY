@@ -1,0 +1,8 @@
+:host {
+  // Asegura que el componente ocupe todo el espacio disponible
+  display: block;
+  height: 100vh;
+  width: 100%;
+  // Evita el scroll doble (el del navegador + el de la tabla)
+  overflow: hidden; 
+}

@@ -1,0 +1,43 @@
+<div class="auth-page-wrapper help-theme-custom">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+  <mat-card class="legal-card">
+    <mat-card-header>
+      <mat-card-title>Centro de Ayuda</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="help-intro">
+        ¿Tienes dudas? Aquí tienes las respuestas a las preguntas más comunes.
+      </p>
+
+      <mat-accordion>
+        @if (faqs().length === 0) {
+          <div style="text-align: center; padding: 20px; color: #475569;">
+            <p>Cargando preguntas frecuentes...</p>
+          </div>
+        }
+        @for (faq of faqs(); track faq.title; let i = $index) {
+          <mat-expansion-panel [expanded]="step() === i" (opened)="setStep(i)">
+            <mat-expansion-panel-header>
+              <mat-panel-title [innerHTML]="faq.title"></mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="panel-body">
+              <p [innerHTML]="faq.content"></p>
+            </div>
+          </mat-expansion-panel>
+        }
+      </mat-accordion>
+
+      <div class="auth-action-row">
+        <button mat-flat-button 
+                color="primary" 
+                routerLink="/login" 
+                class="btn-submit-primary">
+          VOLVER AL LOGIN
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

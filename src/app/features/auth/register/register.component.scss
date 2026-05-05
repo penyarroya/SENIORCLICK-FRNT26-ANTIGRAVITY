@@ -1,0 +1,226 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.auth-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  perspective: 1200px;
+
+  /* Configuración de imagen de fondo */
+  background: url('/img/login3.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* --- ELEMENTOS DECORATIVOS (CÍRCULOS) --- */
+.bg-blur-circle {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: rgba(56, 189, 248, 0.3); 
+  filter: blur(100px);
+  border-radius: 50%;
+  top: -150px;
+  left: -150px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-blur-circle-secondary {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.15); 
+  filter: blur(80px);
+  border-radius: 50%;
+  bottom: -100px;
+  right: -50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- LÓGICA DE GIRO --- */
+.auth-card-container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+
+  &.is-flipped { transform: rotateY(180deg); }
+}
+
+/* --- TARJETA DE CRISTAL --- */
+.auth-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(25px); 
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px !important;
+  padding: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4) !important;
+  backface-visibility: hidden;
+
+  &.auth-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: rotateY(180deg);
+  }
+
+  .auth-header-content {
+    text-align: center;
+    margin-bottom: 20px;
+    
+    .auth-main-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0;
+      span { color: #0284c7; }
+    }
+    
+    .auth-welcome-text { 
+      color: #334155; 
+      font-size: 0.95rem; 
+      font-weight: 600; 
+      margin-top: 5px;
+    }
+  }
+}
+
+/* --- FORMULARIO Y CAMPOS --- */
+.auth-form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .custom-field {
+    width: 100%;
+    
+    --mdc-outlined-text-field-container-color: rgba(255, 255, 255, 0.9);
+    --mdc-outlined-text-field-outline-color: rgba(12, 74, 110, 0.3);
+    --mdc-outlined-text-field-focus-outline-color: #0284c7;
+    --mdc-outlined-text-field-hover-outline-color: #0c4a6e;
+
+    ::ng-deep .mat-mdc-text-field-wrapper {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      border-radius: 16px !important;
+    }
+    mat-icon { color: #0284c7; }
+
+    /* ERROR STATE */
+    &.mat-form-field-invalid {
+      --mdc-outlined-text-field-outline-color: #ef4444 !important;
+      --mdc-outlined-text-field-focus-outline-color: #ef4444 !important;
+      mat-icon { color: #ef4444 !important; }
+    }
+  }
+}
+
+.name-row-layout {
+  display: flex;
+  gap: 12px;
+  .custom-field { flex: 1; }
+}
+
+/* --- PASSWORD HINTS --- */
+.password-hints-box {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(2, 132, 199, 0.1);
+  
+  .hint-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 2px;
+    
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+    &.met { color: #059669; font-weight: 700; }
+  }
+}
+
+/* --- FILA DE BOTONES --- */
+.auth-action-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  width: 100%;
+
+  button {
+    height: 52px;
+    flex: 1; 
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    transition: all 0.3s ease;
+  }
+
+  .btn-back-secondary {
+    background-color: #0c4a6e !important;
+    color: white !important;
+    &:hover { filter: brightness(1.2); transform: translateY(-2px); }
+  }
+
+  .btn-submit-primary {
+    background-color: #0284c7 !important;
+    color: white !important;
+    &:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
+    &:disabled { opacity: 0.7; background-color: rgba(0,0,0,0.05) !important; }
+  }
+}
+
+/* --- VERIFICACIÓN --- */
+.verification-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  
+  .timer-display {
+    font-weight: 800;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    &.low-time { color: #ef4444; }
+  }
+
+  .otp-info-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-align: center;
+  }
+}
+
+/* --- FOOTER --- */
+.auth-footer-area {
+  margin-top: 20px;
+  text-align: center;
+  .auth-divider { height: 1px; background: rgba(0,0,0,0.1); margin: 10px 40px; }
+  .auth-register-info {
+    font-size: 0.85rem;
+    color: #334155;
+    .auth-link-highlight { color: #0284c7; font-weight: 700; text-decoration: none; }
+  }
+}
+
+/* --- ANIMACIONES --- */
+.fade-in { animation: fadeIn 0.4s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- RESPONSIVO --- */
+@media (max-width: 480px) {
+  .name-row-layout { flex-direction: column; gap: 0; }
+  .auth-card { padding: 20px; }
+}

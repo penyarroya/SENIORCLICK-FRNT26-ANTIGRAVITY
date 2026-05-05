@@ -1,0 +1,8 @@
+// Legal layout - shared mixins for terms, privacy, help
+@mixin legal-shared-styles {
+  .legal-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="lesson-footer">
+  <button class="nav-btn" (click)="onPrevious.emit()" [disabled]="!hasPrevious()">
+    <mat-icon>chevron_left</mat-icon>
+    <span>Anterior</span>
+  </button>
+  
+  <button class="complete-btn" (click)="onToggleComplete.emit()" [class.completed]="isCompleted()">
+    <mat-icon>{{ isCompleted() ? 'check_circle' : 'check_circle_outline' }}</mat-icon>
+    <span>{{ isCompleted() ? 'Completada' : 'Marcar completada' }}</span>
+  </button>
+  
+  <button class="nav-btn" (click)="onNext.emit()" [disabled]="!hasNext()">
+    <span>Siguiente</span>
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>

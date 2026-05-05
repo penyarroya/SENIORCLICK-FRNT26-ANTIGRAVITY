@@ -1,0 +1,112 @@
+<!-- <div #playerContainer 
+     class="custom-player" 
+     (mousemove)="handleMouseMove()" 
+     (mouseleave)="showControls.set(false)"
+     [class.hide-cursor]="!showControls() && isPlaying()">
+  
+  @if (isLoading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+  }
+
+  <video #videoPlayer 
+         [src]="urlFinal()"
+         (click)="togglePlay($event)"
+         (timeupdate)="onTimeUpdate()" 
+         (loadedmetadata)="onLoadedMetadata()"
+         (waiting)="isLoading.set(true)"
+         (playing)="isLoading.set(false)"
+         preload="auto"
+         playsinline
+         crossorigin="anonymous">
+  </video>
+
+  <div class="controls-overlay" 
+       [class.visible]="showControls() || !isPlaying()"
+       (click)="$event.stopPropagation()">
+    
+    <div class="progress-container">
+      <mat-slider min="0" [max]="duration()" step="0.1">
+        <input matSliderThumb 
+               [ngModel]="currentTime()" 
+               (ngModelChange)="seek($event)"
+               aria-label="Progreso del video">
+      </mat-slider>
+    </div>
+
+    <div class="buttons-row">
+      <button mat-icon-button (click)="togglePlay($event)" type="button" class="play-btn">
+        <mat-icon>{{ isPlaying() ? 'pause_circle' : 'play_circle' }}</mat-icon>
+      </button>
+
+      <div class="time-display">
+        <span class="current">{{ formattedTime() }}</span>
+        <span class="separator">/</span>
+        <span class="total">{{ formattedDuration() }}</span>
+      </div>
+
+      <span class="spacer"></span>
+
+      <button mat-icon-button (click)="toggleMute($event)" type="button">
+        <mat-icon>{{ isMuted() ? 'volume_off' : 'volume_up' }}</mat-icon>
+      </button>
+      
+      <button mat-icon-button (click)="toggleFullscreen($event)" type="button">
+        <mat-icon>{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+</div> -->
+
+<div class="yt-building" (mousemove)="showControls.set(true)" (mouseleave)="showControls.set(false)">
+  
+  <div class="video-container" (click)="togglePlay()">
+    <video #videoPlayer 
+           [src]="urlFinal()"
+           (timeupdate)="currentTime.set(videoPlayer.currentTime)" 
+           (progress)="updateBuffer()"
+           (loadedmetadata)="duration.set(videoPlayer.duration)">
+    </video>
+    
+    <div class="central-animation" *ngIf="lastAction()">
+      <mat-icon>{{ lastAction() === 'play' ? 'play_arrow' : 'pause' }}</mat-icon>
+    </div>
+  </div>
+
+  <div class="interface" [class.hidden]="!showControls() && isPlaying()">
+    
+    <div class="progress-wrapper">
+      <div class="rail-bg"></div>
+      <div class="buffer-rail" [style.width.%]="bufferPct()"></div>
+      <div class="progress-rail" [style.width.%]="progressPct()"></div>
+      <mat-slider class="yt-slider" min="0" [max]="duration()" step="0.1">
+        <input matSliderThumb [ngModel]="currentTime()" (ngModelChange)="videoElement.nativeElement.currentTime = $event">
+      </mat-slider>
+    </div>
+
+    <div class="bottom-controls">
+      <button mat-icon-button (click)="togglePlay()">
+        <mat-icon>{{ isPlaying() ? 'pause' : 'play_arrow' }}</mat-icon>
+      </button>
+
+      <div class="volume-group">
+        <button mat-icon-button (click)="onVolumeChange(isMuted() ? 1 : 0)">
+          <mat-icon>{{ volume() === 0 || isMuted() ? 'volume_off' : volume() < 0.5 ? 'volume_down' : 'volume_up' }}</mat-icon>
+        </button>
+        <mat-slider class="vol-slider" min="0" max="1" step="0.05">
+          <input matSliderThumb [ngModel]="volume()" (ngModelChange)="onVolumeChange($event)">
+        </mat-slider>
+      </div>
+
+      <span class="time-label">{{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}</span>
+
+      <div class="spacer"></div>
+
+      <button class="speed-btn" (click)="changeSpeed()">{{ playbackRate() }}x</button>
+      <button mat-icon-button (click)="videoElement.nativeElement.requestFullscreen()">
+        <mat-icon>fullscreen</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

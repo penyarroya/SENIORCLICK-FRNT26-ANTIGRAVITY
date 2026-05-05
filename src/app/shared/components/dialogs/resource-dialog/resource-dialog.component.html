@@ -1,0 +1,174 @@
+<!-- <div class="resource-dialog-container" [class.fullscreen]="isFullscreen" [class.windowed]="!isFullscreen">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ data.title }}</h2>
+    <div class="header-buttons">
+
+      <button mat-icon-button (click)="toggleFullscreen()" [matTooltip]="isFullscreen ? 'Reducir' : 'Pantalla completa'">
+        <mat-icon>{{ isFullscreen ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+      </button>
+      <button mat-icon-button (click)="close()" matTooltip="Cerrar">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+  
+  <mat-dialog-content class="dialog-content">
+    @if (data.description) {
+      <div class="resource-description">
+        <mat-icon>info</mat-icon>
+        <p>{{ data.description }}</p>
+      </div>
+    }
+    
+    <div class="resource-viewer">
+
+      @if (data.type === 'pdf' && isBrowser) {
+        <iframe 
+          [src]="safeUrl" 
+          class="resource-iframe"
+          frameborder="0"
+          title="{{ data.title }}">
+        </iframe>
+      }
+      
+      @if (data.type === 'video' && isBrowser) {
+        <video controls class="resource-video">
+          <source [src]="data.url" type="video/mp4">
+          Tu navegador no soporta reproducción de video.
+        </video>
+      }
+      
+      @if (data.type === 'image') {
+        <img [src]="data.url" [alt]="data.title" class="resource-image" loading="lazy">
+      }
+      
+      @if (data.type === 'audio' && isBrowser) {
+        <audio controls class="resource-audio">
+          <source [src]="data.url">
+          Tu navegador no soporta reproducción de audio.
+        </audio>
+      }
+      
+      @if (data.type === 'link') {
+        <div class="link-container">
+          <mat-icon>link</mat-icon>
+          <p>Serás redirigido al siguiente enlace:</p>
+          <a [href]="data.url" target="_blank" rel="noopener noreferrer">
+            {{ data.url }}
+          </a>
+        </div>
+      }
+      
+      @if (!isBrowser && (data.type === 'pdf' || data.type === 'video' || data.type === 'audio')) {
+        <div class="ssr-placeholder">
+          <mat-icon>cloud_download</mat-icon>
+          <p>Cargando recurso...</p>
+        </div>
+      }
+    </div>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions class="dialog-footer">
+    <button mat-button (click)="openInNewWindow()" class="new-window-btn">
+      <mat-icon>open_in_new</mat-icon>
+      <span>Abrir en nueva ventana</span>
+    </button>
+    <button mat-raised-button color="primary" (click)="close()">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Volver</span>
+    </button>
+  </mat-dialog-actions>
+</div> -->
+
+
+
+<div class="resource-dialog-container" [class.fullscreen]="isFullscreen" [class.windowed]="!isFullscreen">
+  
+  <!-- Botón flotante para cerrar -->
+  <button class="close-floating-btn" (click)="close()" matTooltip="Cerrar">
+    <mat-icon>close</mat-icon>
+  </button>
+  
+  <!-- Botón para alternar tamaño -->
+  <button class="fullscreen-toggle-btn" (click)="toggleFullscreen()" [matTooltip]="isFullscreen ? 'Reducir' : 'Pantalla completa'">
+    <mat-icon>{{ isFullscreen ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+  </button>
+  
+  <!-- Descripción flotante (si existe) -->
+  @if (data.description) {
+    <div class="floating-description">
+      <mat-icon>info</mat-icon>
+      <p>{{ data.description }}</p>
+    </div>
+  }
+  
+  <!-- Contenido principal -->
+  <div class="resource-viewer">
+    <!-- PDF -->
+    @if (data.type === 'pdf' && isBrowser) {
+      <iframe 
+        [src]="safeUrl" 
+        class="resource-iframe"
+        frameborder="0"
+        title="{{ data.title }}">
+      </iframe>
+    }
+    
+    <!-- YouTube Video (usando la variable isYouTube) -->
+    @if (data.type === 'video' && isBrowser && isYouTube) {
+      <iframe 
+        [src]="safeUrl"
+        class="resource-youtube-iframe"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        title="{{ data.title }}">
+      </iframe>
+    }
+    
+    <!-- Video MP4 normal -->
+    @if (data.type === 'video' && isBrowser && !isYouTube) {
+      <video controls class="resource-video">
+        <source [src]="data.url" type="video/mp4">
+        Tu navegador no soporta reproducción de video.
+      </video>
+    }
+    
+    <!-- Imagen -->
+    @if (data.type === 'image') {
+      <img [src]="data.url" [alt]="data.title" class="resource-image" loading="lazy">
+    }
+    
+    <!-- Audio -->
+    @if (data.type === 'audio' && isBrowser) {
+      <audio controls class="resource-audio">
+        <source [src]="data.url">
+        Tu navegador no soporta reproducción de audio.
+      </audio>
+    }
+    
+    <!-- Link -->
+    @if (data.type === 'link') {
+      <div class="link-container">
+        <mat-icon>link</mat-icon>
+        <h3>{{ data.title }}</h3>
+        <p>Serás redirigido al siguiente enlace:</p>
+        <a [href]="data.url" target="_blank" rel="noopener noreferrer">
+          {{ data.url }}
+        </a>
+        <button class="open-link-btn" (click)="openInNewWindow()">
+          Abrir en nueva ventana
+        </button>
+      </div>
+    }
+    
+    <!-- SSR Placeholder -->
+    @if (!isBrowser && (data.type === 'pdf' || data.type === 'video' || data.type === 'audio')) {
+      <div class="ssr-placeholder">
+        <mat-icon>cloud_download</mat-icon>
+        <p>Cargando recurso...</p>
+      </div>
+    }
+  </div>
+  
+</div>

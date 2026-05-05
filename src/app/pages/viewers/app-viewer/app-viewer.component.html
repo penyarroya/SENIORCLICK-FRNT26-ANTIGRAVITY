@@ -1,0 +1,491 @@
+<!-- <div class="professional-viewer">
+  
+  <header class="viewer-header" [class.scrolled]="isScrolled()">
+    <div class="header-content">
+      <button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Volver</span>
+      </button>
+      
+      <div class="resource-info">
+        <mat-icon class="type-icon">{{ getIcon(resource()?.type) }}</mat-icon>
+        <div class="info-text">
+          <h2>{{ resource()?.title }}</h2>
+          <span class="type-badge">{{ getTypeLabel(resource()?.type) }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        @if (resource()?.url) {
+          <a [href]="resource()?.url" target="_blank" mat-icon-button title="Abrir en nueva ventana">
+            <mat-icon>open_in_new</mat-icon>
+          </a>
+        }
+        <button mat-icon-button (click)="toggleFullscreen()" title="Pantalla completa">
+          <mat-icon>{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="viewer-main">
+    @if (isLoading()) {
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <mat-spinner diameter="60"></mat-spinner>
+          <p>Cargando recurso...</p>
+        </div>
+      </div>
+    } @else {
+      @if (resource(); as res) {
+        <div class="content-container">
+         
+          <div class="viewer-content">
+            @switch (res.type?.toUpperCase()) {
+              
+              @case ('VIDEO') {
+                <div class="video-container">
+                  @if (res.url) {
+                    <video 
+                      #videoPlayer
+                      [src]="res.url"
+                      class="video-player"
+                      controls
+                      (loadedmetadata)="onVideoLoaded()"
+                      (error)="onVideoError($event)">
+                      Tu navegador no soporta reproducción de video.
+                    </video>
+                  } @else {
+                    <div class="error-msg">
+                      <p>No hay URL de video disponible</p>
+                    </div>
+                  }
+                </div>
+              }
+
+              @case ('PDF') {
+                <div class="pdf-container">
+                  <div class="pdf-toolbar">
+                    <button (click)="zoomOut()" mat-icon-button>
+                      <mat-icon>zoom_out</mat-icon>
+                    </button>
+                    <span>{{ zoomLevel() }}%</span>
+                    <button (click)="zoomIn()" mat-icon-button>
+                      <mat-icon>zoom_in</mat-icon>
+                    </button>
+                    <button (click)="prevPage()" mat-icon-button [disabled]="currentPage() <= 1">
+                      <mat-icon>navigate_before</mat-icon>
+                    </button>
+                    <span>Página {{ currentPage() }} de {{ totalPages() }}</span>
+                    <button (click)="nextPage()" mat-icon-button [disabled]="currentPage() >= totalPages()">
+                      <mat-icon>navigate_next</mat-icon>
+                    </button>
+                  </div>
+                  <div class="pdf-viewer-wrapper">
+                    @if (res.url) {
+                      <iframe 
+                        #pdfFrame
+                        [src]="res.url | safeHtml:'resourceUrl'" 
+                        class="pdf-viewer"
+                        (load)="onPdfLoad()">
+                      </iframe>
+                    } @else {
+                      <div class="error-msg">
+                        <p>No hay PDF disponible</p>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
+              @case ('IMAGE') {
+                <div class="image-container">
+                  @if (res.url) {
+                    <img 
+                      #imageElement
+                      [src]="res.url" 
+                      [alt]="res.title"
+                      class="zoomable-image"
+                      [class.zoomed]="isImageZoomed()"
+                      (click)="toggleImageZoom()">
+                  }
+                  
+                  <div class="image-controls">
+                    <button (click)="zoomImage(-0.2)" mat-icon-button>
+                      <mat-icon>zoom_out</mat-icon>
+                    </button>
+                    <span>{{ imageZoom() * 100 }}%</span>
+                    <button (click)="zoomImage(0.2)" mat-icon-button>
+                      <mat-icon>zoom_in</mat-icon>
+                    </button>
+                    <button (click)="resetImageZoom()" mat-icon-button>
+                      <mat-icon>center_focus_strong</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              @case ('LINK') {
+                <div class="link-container">
+                  @if (res.url) {
+                    @if (isYoutubeUrl(res.url)) {
+                      <iframe 
+                        [src]="formatYoutubeUrl(res.url) | safeHtml:'resourceUrl'" 
+                        frameborder="0" 
+                        allowfullscreen
+                        class="youtube-frame">
+                      </iframe>
+                    } @else if (isHls(res.url) || isStaticVideo(res.url)) {
+                      <app-streaming-player 
+                        [src]="res.url"
+                        [preferHighestQuality]="true"
+                        (onError)="handleStreamingError($event)">
+                      </app-streaming-player>
+                    } @else {
+                      <iframe 
+                        [src]="res.url | safeHtml:'resourceUrl'" 
+                        frameborder="0" 
+                        allowfullscreen
+                        class="web-frame">
+                      </iframe>
+                    }
+                  } @else {
+                    <div class="error-msg">
+                      <p>No hay enlace disponible</p>
+                    </div>
+                  }
+                </div>
+              }
+
+              @case ('TEXTO PLANO') {
+                <div class="text-container">
+                  <div class="text-controls">
+                    <button (click)="changeTextSize(-2)" mat-icon-button>
+                      <mat-icon>text_decrease</mat-icon>
+                    </button>
+                    <span>Tamaño: {{ textSize() }}px</span>
+                    <button (click)="changeTextSize(2)" mat-icon-button>
+                      <mat-icon>text_increase</mat-icon>
+                    </button>
+                    <button (click)="toggleDarkMode()" mat-icon-button>
+                      <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                    </button>
+                  </div>
+                  <article class="text-content" [innerHTML]="(res.url || '') | safeHtml:'html'"></article>
+                </div>
+              }
+
+              @default {
+                <div class="unsupported-container">
+                  <mat-icon>warning</mat-icon>
+                  <h3>Tipo de recurso no soportado</h3>
+                  <p>{{ res.type }}</p>
+                  @if (res.url) {
+                    <a [href]="res.url" target="_blank" mat-raised-button color="primary">
+                      <mat-icon>open_in_new</mat-icon>
+                      Abrir recurso directamente
+                    </a>
+                  }
+                </div>
+              }
+            }
+          </div>
+
+          @if (res.description) {
+            <div class="resource-description">
+              <h3>Descripción</h3>
+              <p>{{ res.description }}</p>
+            </div>
+          }
+
+          <div class="resource-metadata">
+            <div class="metadata-item">
+              <mat-icon>info</mat-icon>
+              <span>ID: {{ res.id }}</span>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="error-container">
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <h3>Recurso no encontrado</h3>
+          <p>No se pudo cargar el recurso solicitado</p>
+          <button mat-flat-button color="primary" (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+            Volver
+          </button>
+        </div>
+      }
+    }
+  </main>
+</div> -->
+
+
+
+
+
+
+<div class="professional-viewer">
+  
+  <header class="viewer-header" [class.scrolled]="isScrolled()">
+    <div class="header-content">
+      <button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Volver</span>
+      </button>
+      
+      <div class="resource-info">
+        <mat-icon class="type-icon">{{ getIcon(resource()?.type) }}</mat-icon>
+        <div class="info-text">
+          <h2>{{ resource()?.title }}</h2>
+          <span class="type-badge">{{ getTypeLabel(resource()?.type) }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        @if (resource()?.url) {
+          <a [href]="resource()?.url" target="_blank" mat-icon-button title="Abrir en nueva ventana">
+            <mat-icon>open_in_new</mat-icon>
+          </a>
+        }
+        <button mat-icon-button (click)="toggleFullscreen()" title="Pantalla completa">
+          <mat-icon>{{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="viewer-main">
+    @if (isLoading()) {
+      <div class="loading-container">
+        <div class="loading-spinner">
+          <mat-spinner diameter="60"></mat-spinner>
+          <p>Cargando recurso...</p>
+        </div>
+      </div>
+    } @else {
+      @if (resource(); as res) {
+        <!-- Añadir clase condicional para tipos multimedia -->
+        <div class="content-container" [class.media-fullscreen]="isMediaType(res.type)">
+          
+          <div class="viewer-content">
+            @switch (res.type?.toUpperCase()) {
+              
+              @case ('VIDEO') {
+                <div class="video-container">
+                  @if (res.url) {
+                    <video 
+                      #videoPlayer
+                      [src]="res.url"
+                      class="video-player"
+                      controls
+                      (loadedmetadata)="onVideoLoaded()"
+                      (error)="onVideoError($event)">
+                      Tu navegador no soporta reproducción de video.
+                    </video>
+                  } @else {
+                    <div class="error-msg">
+                      <p>No hay URL de video disponible</p>
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- npm install ng2-pdfjs-viewer -->
+               <!-- npm install ng2-pdf-viewer -->
+               <!-- cargar ese sof para hcer responsive los pdf -->
+              @case ('PDF') {
+                <div class="pdf-container">
+                  <div class="pdf-viewer-wrapper">
+                    @if (res.url) {
+                      <iframe 
+                        #pdfFrame
+                        [src]="res.url | safeHtml:'resourceUrl'" 
+                        class="pdf-viewer"
+                        (load)="onPdfLoad()">
+                      </iframe>
+                    } @else {
+                      <div class="error-msg">
+                        <p>No hay PDF disponible</p>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
+
+              <!-- @case ('PDF') {
+                <div class="pdf-main-container">
+                  
+                  <div class="pdf-toolbar">
+                    <button (click)="prevPage()" [disabled]="page() === 1">Anterior</button>
+                    <span>Página {{ page() }} de {{ totalPages() }}</span>
+                    <button (click)="nextPage()" [disabled]="page() === totalPages()">Siguiente</button>
+                    
+                    <div class="zoom-controls">
+                      <button (click)="zoom.update(z => z + 0.1)">+</button>
+                      <button (click)="zoom.update(z => z - 0.1)">-</button>
+                    </div>
+                  </div>
+
+                  <div class="pdf-viewer-wrapper">
+                    @if (res.url) {
+                      <pdf-viewer 
+                        [src]="res.url" 
+                        [page]="page()"
+                        [zoom]="zoom()"
+                        [render-text]="true"
+                        [original-size]="false" 
+                        [autoresize]="true"
+                        [fit-to-page]="true"
+                        class="pdf-render"
+                        (after-load-complete)="onPdfLoad($event)">
+                      </pdf-viewer>
+                    } @else {
+                      <div class="error-msg">
+                        <p>No hay PDF disponible</p>
+                      </div>
+                    }
+                  </div>
+                </div>
+              } -->
+
+              @case ('IMAGE') {
+                <div class="image-container">
+                  @if (res.url) {
+                    <img 
+                      #imageElement
+                      [src]="res.url" 
+                      [alt]="res.title"
+                      class="zoomable-image"
+                      [class.zoomed]="isImageZoomed()"
+                      (click)="toggleImageZoom()">
+                  }
+                  
+                  <div class="image-controls">
+                    <button (click)="zoomImage(-0.2)" mat-icon-button>
+                      <mat-icon>zoom_out</mat-icon>
+                    </button>
+                    <span>{{ imageZoom() * 100 }}%</span>
+                    <button (click)="zoomImage(0.2)" mat-icon-button>
+                      <mat-icon>zoom_in</mat-icon>
+                    </button>
+                    <button (click)="resetImageZoom()" mat-icon-button>
+                      <mat-icon>center_focus_strong</mat-icon>
+                    </button>
+                  </div>
+                </div>
+              }
+
+              @case ('LINK') {
+                <div class="link-container">
+                  @if (res.url) {
+                    @if (isYoutubeUrl(res.url)) {
+                      <iframe 
+                        [src]="formatYoutubeUrl(res.url) | safeHtml:'resourceUrl'" 
+                        frameborder="0" 
+                        allowfullscreen
+                        class="youtube-frame">
+                      </iframe>
+                    } @else if (isHls(res.url) || isStaticVideo(res.url)) {
+                      <app-streaming-player 
+                        [src]="res.url"
+                        [preferHighestQuality]="true"
+                        (onError)="handleStreamingError($event)">
+                      </app-streaming-player>
+                    } @else {
+                      <iframe 
+                        [src]="res.url | safeHtml:'resourceUrl'" 
+                        frameborder="0" 
+                        allowfullscreen
+                        class="web-frame">
+                      </iframe>
+                    }
+                  } @else {
+                    <div class="error-msg">
+                      <p>No hay enlace disponible</p>
+                    </div>
+                  }
+                </div>
+              }
+
+              @case ('TEXTO PLANO') {
+                <div class="text-container">
+                  <div class="text-controls">
+                    <button (click)="changeTextSize(-2)" mat-icon-button>
+                      <mat-icon>text_decrease</mat-icon>
+                    </button>
+                    <span>Tamaño: {{ textSize() }}px</span>
+                    <button (click)="changeTextSize(2)" mat-icon-button>
+                      <mat-icon>text_increase</mat-icon>
+                    </button>
+                    <button (click)="toggleDarkMode()" mat-icon-button>
+                      <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+                    </button>
+                  </div>
+                  <article class="text-content" [innerHTML]="(res.url || '') | safeHtml:'html'"></article>
+                </div>
+              }
+
+              @default {
+                <div class="unsupported-container">
+                  <mat-icon>warning</mat-icon>
+                  <h3>Tipo de recurso no soportado</h3>
+                  <p>{{ res.type }}</p>
+                  @if (res.url) {
+                    <a [href]="res.url" target="_blank" mat-raised-button color="primary">
+                      <mat-icon>open_in_new</mat-icon>
+                      Abrir recurso directamente
+                    </a>
+                  }
+                </div>
+              }
+            }
+          </div>
+
+          <!-- Mostrar metadata SOLO para tipos que no son multimedia -->
+          @if (!isMediaType(res.type)) {
+            @if (res.description) {
+              <div class="resource-description">
+                <h3>Descripción</h3>
+                <p>{{ res.description }}</p>
+              </div>
+            }
+
+            <div class="resource-metadata">
+              <div class="metadata-item">
+                <mat-icon>info</mat-icon>
+                <span>ID: {{ res.id }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="error-container">
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <h3>Recurso no encontrado</h3>
+          <p>No se pudo cargar el recurso solicitado</p>
+          <button mat-flat-button color="primary" (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+            Volver
+          </button>
+        </div>
+      }
+    }
+  </main>
+
+  <!-- Agrega el FOOTER aquí -->
+  <footer class="viewer-footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <mat-icon>info_outline</mat-icon>
+        <span class="footer-label">Visualizando:</span>
+        <span class="footer-title">{{ resource()?.title }}</span>
+        <span class="footer-separator"></span>
+        <mat-icon>category</mat-icon>
+        <span>{{ getTypeLabel(resource()?.type) }}</span>
+      </div>
+      
+    </div>
+  </footer>
+</div>

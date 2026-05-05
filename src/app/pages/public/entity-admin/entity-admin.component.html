@@ -1,0 +1,105 @@
+<div class="dashboard-container">
+  <mat-toolbar class="main-toolbar">
+    <div class="nav-left">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="brand">SeniorClick</span>
+    </div>
+
+    <span class="spacer"></span>
+
+    <div class="nav-right">
+      @if (currentUser()) {
+        <div class="user-welcome">
+          <mat-icon>account_circle</mat-icon>
+          <div class="user-badge">
+            <span class="user-name">{{ currentUser()?.username }}</span>
+          </div>
+        </div>
+      }
+
+      <button mat-icon-button (click)="toggleTheme()" [matTooltip]="isDark() ? 'Modo Claro' : 'Modo Oscuro'">
+        <mat-icon>{{ isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container" autosize [hasBackdrop]="false">
+    
+    <mat-sidenav #sidenav mode="side" opened class="side-menu">
+      <mat-nav-list>
+        <div class="menu-header">Mantenimiento</div>
+
+        @for (item of menuData(); track item.label || $index) {
+          
+          @if (item.type === 'separator') {
+            <mat-divider class="menu-divider"></mat-divider>
+          }
+
+          @else if (item.items && item.items.length > 0) {
+            @if (hasRole(item.roles)) {
+              <mat-accordion displayMode="flat">
+                <mat-expansion-panel class="menu-expansion-panel" [class.active-parent]="isChildActive(item)">
+                  <mat-expansion-panel-header>
+                    <mat-panel-title>
+                      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+                      <span>{{ item.label }}</span>
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+
+                  @for (subItem of item.items; track subItem.label) {
+                    @if (hasRole(subItem.roles)) {
+                      <a mat-list-item 
+                         [routerLink]="subItem.route" 
+                         routerLinkActive="active-link"
+                         class="sub-menu-item">
+                        <mat-icon matListItemIcon>{{ subItem.icon }}</mat-icon>
+                        <span matListItemTitle>{{ subItem.label }}</span>
+                      </a>
+                    }
+                  }
+                </mat-expansion-panel>
+              </mat-accordion>
+            }
+          }
+
+          @else {
+            @if (!item.roles || hasRole(item.roles)) {
+              <a mat-list-item 
+                 class="menu-item-link"
+                 [routerLink]="item.action ? null : item.route" 
+                 routerLinkActive="active-link"
+                 (click)="item.action === 'logout' ? onLogout() : null">
+                
+                <mat-icon matListItemIcon [color]="item.action === 'logout' ? 'warn' : ''">
+                  {{ item.icon }}
+                </mat-icon>
+                
+                <span matListItemTitle [style.color]="item.action === 'logout' ? '#f44336' : 'inherit'">
+                  {{ item.label }}
+                </span>
+              </a>
+            }
+          }
+
+        } @empty {
+          <div class="p-3 text-center text-muted">
+            <mat-icon class="loading-icon">hourglass_empty</mat-icon>
+            <p>Cargando menú...</p>
+          </div>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content" [class.shifted]="sidenav.opened">
+      <main class="page-wrapper">
+        <router-outlet></router-outlet>
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <footer class="simple-footer">
+    <p>&copy; {{ currentYear }} JLRN-Gamosa56 - Todos los derechos reservados</p>
+  </footer>
+</div>

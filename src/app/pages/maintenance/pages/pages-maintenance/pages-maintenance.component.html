@@ -1,0 +1,14 @@
+
+<app-generic-maintenance
+  #maintenanceTable
+  [title]="'Gestión de Páginas de Contenido'"
+  [columnDefinitions]="pageColumns"
+  [totalElements]="totalElements"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()"
+  (onPageChangeEvent)="onPageChange($event)" 
+  (onSearchEvent)="onSearch($event)"
+  (rowClick)="onRowSelect($event)"> 
+</app-generic-maintenance>

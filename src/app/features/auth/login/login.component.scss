@@ -1,0 +1,300 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.auth-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+
+  /* Configuración de imagen de fondo */
+  background: url('/img/login3.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* --- ELEMENTOS DECORATIVOS (CÍRCULOS) --- */
+.bg-blur-circle {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: rgba(56, 189, 248, 0.3); 
+  filter: blur(100px);
+  border-radius: 50%;
+  top: -150px;
+  left: -150px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-blur-circle-secondary {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.15); 
+  filter: blur(80px);
+  border-radius: 50%;
+  bottom: -100px;
+  right: -50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- TARJETA DE CRISTAL --- */
+.auth-card {
+  width: 100%;
+  max-width: 500px; 
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(25px); 
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px !important;
+  padding: 40px 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4) !important;
+  z-index: 1;
+  transform: translateY(-5%);
+
+  .auth-header-content {
+    text-align: center;
+    margin-bottom: 30px;
+    
+    .auth-main-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 0;
+      span { color: #0284c7; }
+    }
+    
+    .auth-welcome-text { 
+      color: #334155; 
+      font-size: 1rem; 
+      font-weight: 600; 
+      margin-top: 5px;
+    }
+  }
+}
+
+/* --- FORMULARIO Y CAMPOS --- */
+  .auth-form-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .custom-field {
+      width: 100%;
+
+      /* Estilos básicos */
+      mat-icon {
+        color: #666;
+      }
+
+      mat-error {
+        font-size: 12px;
+        color: #f44336;
+      }
+
+      mat-hint {
+        font-size: 12px;
+        color: #666;
+      }
+    }
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+
+  /* NUEVO: Mensaje de error cuando falla el login (Gateway) */
+  .auth-error-message {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #fee2e2;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+/* --- FILA DE BOTONES --- */
+.auth-action-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  width: 100%;
+
+  button {
+    height: 56px;
+    flex: 1; 
+    border-radius: 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Botones y su contenido */
+  .btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+    mat-spinner {
+      filter: brightness(0) invert(1); /* Hace el spinner blanco */
+    }
+  }
+
+  /* Botón VOLVER */
+  .btn-back-secondary {
+    background-color: #0c4a6e !important;
+    color: white !important;
+    box-shadow: 0 8px 15px rgba(12, 74, 110, 0.2);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px rgba(12, 74, 110, 0.3);
+      filter: brightness(1.2);
+    }
+  }
+
+  /* Botón ENTRAR */
+  .btn-submit-primary {
+    border: 2px solid #0c4a6e !important;
+    color: #0c4a6e !important;
+    background: transparent !important;
+
+    &:not(:disabled) {
+      background-color: #0284c7 !important;
+      color: white !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 8px 16px rgba(2, 132, 199, 0.3);
+      transform: translateY(-2px);
+    }
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    &:disabled {
+      border-color: #94a3b8 !important;
+      color: #94a3b8 !important;
+      background-color: rgba(0,0,0,0.05) !important;
+      opacity: 0.7;
+    }
+  }
+}
+
+/* --- FOOTER DE LA TARJETA --- */
+.auth-footer-area {
+  margin-top: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px; 
+  
+  .auth-link-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .auth-bullet { color: #94a3b8; font-size: 0.8rem; }
+
+  .auth-divider {
+    height: 1px;
+    width: 60px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 10px 0;
+  }
+
+  .auth-link-secondary { 
+    color: #0284c7; 
+    text-decoration: none; 
+    font-size: 0.85rem;
+    font-weight: 700; 
+    transition: color 0.2s, transform 0.2s;
+
+    &:hover { 
+      text-decoration: underline; 
+      color: #0c4a6e; 
+    }
+  }
+  
+  .auth-register-info {
+    color: #334155;
+    font-size: 0.9rem;
+    margin: 0;
+    
+    .auth-link-highlight {
+      color: #0284c7;
+      font-weight: 700;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .auth-legal-links {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: #64748b;
+    a {
+      color: inherit;
+      text-decoration: none;
+      &:hover { color: #0c4a6e; text-decoration: underline; }
+    }
+  }
+}
+
+/* --- ANIMACIONES --- */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 30px 20px;
+    margin: 10px;
+    border-radius: 24px !important;
+    transform: translateY(0);
+
+    .auth-header-content {
+      .auth-main-title { font-size: 1.8rem; }
+      .auth-welcome-text { font-size: 0.85rem; }
+    }
+  }
+
+  .auth-action-row {
+    gap: 10px;
+    button {
+      height: 52px;
+      font-size: 0.8rem;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Global styles are imported via angular.json */
+/* You can add custom overrides here if needed */
+
+/* Eliminar scroll vertical global y márgenes */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-y: hidden !important;
+  height: 100% !important;
+}

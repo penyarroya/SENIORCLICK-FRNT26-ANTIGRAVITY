@@ -1,0 +1,27 @@
+<!-- <app-generic-maintenance
+  #maintenanceTable
+  [title]="'Gestión de Inscripciones (Tracking)'"
+  [columnDefinitions]="enrollmentColumns"
+  [showViewButton]="false"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()">
+</app-generic-maintenance> -->
+
+@if (isBrowser()) {
+  <app-generic-maintenance
+    #maintenanceTable
+    [title]="'Gestión de Inscripciones (Tracking)'"
+    [columnDefinitions]="enrollmentColumns"
+    [showViewButton]="false"
+    (onCreateEvent)="handleCreate()"
+    (onEditEvent)="handleEdit($event)"
+    (onDeleteEvent)="handleDelete($event)"
+    (onBackEvent)="goBack()">
+  </app-generic-maintenance>
+} @else {
+  <div class="loading-placeholder">
+    <p>Cargando sistema de gestión...</p>
+  </div>
+}

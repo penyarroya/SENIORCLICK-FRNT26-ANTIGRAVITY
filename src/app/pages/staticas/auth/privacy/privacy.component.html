@@ -1,0 +1,37 @@
+<div class="auth-page-wrapper">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+
+  <mat-card class="legal-card">
+    <mat-card-header>
+      <mat-card-title>Política de Privacidad</mat-card-title>
+      <mat-card-subtitle>Actualizado: Abril 2026</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (privacySections().length === 0) {
+        <div style="text-align: center; padding: 20px; color: #475569;">
+          <p>Cargando política de privacidad...</p>
+        </div>
+      }
+      
+      @for (section of privacySections(); track section.title) {
+        <div class="legal-section">
+          <h2><mat-icon>{{ section.icon }}</mat-icon> {{ section.title }}</h2>
+          <div [innerHTML]="section.content"></div>
+        </div>
+      }
+
+      <div class="highlight-box">
+        <p><strong>Importante:</strong> Nunca venderemos tus datos a terceros ni te enviaremos publicidad no deseada.</p>
+      </div>
+
+      <div class="auth-action-row">
+        <button mat-stroked-button routerLink="/login">
+          ENTENDIDO - VOLVER AL INICIO
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

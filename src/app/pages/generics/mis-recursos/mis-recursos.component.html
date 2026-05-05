@@ -1,0 +1,163 @@
+<!-- mis-inscripciones.component.html -->
+<div class="explorar-container">
+  <header class="page-header" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(12px); padding: 16px; border-radius: 16px; margin: 0 8px 40px 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+    <div class="header-main-row">
+      <div class="header-left">
+        <button mat-flat-button class="back-button" 
+                (click)="volver()"
+                style="background: linear-gradient(135deg, #1976d2, #0d47a1); color: white; border-radius: 10px; padding: 8px 16px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Volver</span>
+        </button>
+        <div class="titles">
+          <h1 class="main-title">Mis Recursos</h1>
+          <p class="subtitle">Biblioteca de materiales educativos</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="filters-wrapper">
+          <mat-form-field appearance="outline" class="modern-search" style="--mdc-outlined-text-field-container-color: rgba(255,255,255,0.95); --mdc-outlined-text-field-border-color: #0d47a1; --mdc-outlined-text-field-label-color: #1976d2; --mdc-outlined-text-field-input-text-color: #1976d2;">
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput 
+                   (input)="actualizarFiltro($event)" 
+                   [value]="filtro()"
+                   placeholder="Buscar..." 
+                   autocomplete="off">
+            <!-- Botón para borrar el texto del buscador con tooltip -->
+            @if (filtro() && filtro().length > 0) {
+              <button mat-icon-button matSuffix class="tooltip-btn" (click)="limpiarBuscador()">
+                <mat-icon>close</mat-icon>
+                <span class="tooltip-text">Limpiar búsqueda</span>
+              </button>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="page-filter" style="--mdc-outlined-text-field-container-color: rgba(255,255,255,0.95); --mdc-outlined-text-field-border-color: #0d47a1; --mdc-outlined-text-field-label-color: #1976d2; --mdc-select-value-color: #1976d2;">
+            <mat-label>Página</mat-label>
+            <mat-select [(value)]="filtroPaginaId" (selectionChange)="aplicarFiltroPagina()">
+              <mat-option [value]="0">Todas las páginas</mat-option>
+              @for (pagina of todasLasPaginas(); track pagina.id) {
+                <mat-option [value]="pagina.id">
+                  {{ pagina.title }}
+                </mat-option>
+              }
+            </mat-select>
+            <!-- Botón para limpiar filtro de página con tooltip -->
+            @if (filtroPaginaId() !== 0) {
+              <button mat-icon-button 
+                      matSuffix 
+                      class="tooltip-btn"  
+                      (click)="limpiarFiltroPagina(); $event.stopPropagation()">
+                <mat-icon>close</mat-icon>
+                <span class="tooltip-text">Limpiar filtro de página</span>
+              </button>
+            }
+          </mat-form-field>
+
+          <!-- Contador discreto con tooltip -->
+          @if (totalElements() > 0 && !cargando()) {
+            <div class="counter-badge tooltip-btn">
+              <mat-icon>library_books</mat-icon>
+              <span>{{ recursosPaginados().length }}/{{ totalElements() }}</span>
+              <span class="tooltip-text">Mostrando {{ recursosPaginados().length }} de {{ totalElements() }} recursos</span>
+            </div>
+          }
+
+          <!-- Botón para limpiar todos los filtros con tooltip -->
+          @if (hayFiltrosActivos()) {
+            <button mat-stroked-button class="clear-filters-btn tooltip-btn" (click)="limpiarFiltros()">
+              <mat-icon>clear_all</mat-icon>
+              <span class="tooltip-text">Limpiar todos los filtros</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-body">
+    @if (cargando()) {
+      <div class="loading-state">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Cargando recursos educativos...</p>
+      </div>
+    } @else {
+      @let lista = (recursosPaginados() || []);
+      
+      @if (lista.length === 0) {
+        <div class="empty-state">
+          <mat-icon class="empty-icon">menu_book</mat-icon>
+          <h3>No se encontraron recursos</h3>
+          <p>No hay materiales disponibles en este momento</p>
+        </div>
+      } @else {
+        <div class="proyectos-grid">
+          @for (item of lista; track item.id) {
+            <mat-card class="proyecto-card" 
+                      style="background: rgba(255,255,255,0.95); border-radius: 16px; border: 1px solid rgba(255,255,255,0.3);"
+                      (click)="verDetalle(item)">
+              <div class="card-image-wrapper">
+                <img mat-card-image 
+                     [src]="getImagenRecurso(item)" 
+                     class="card-img" 
+                     [alt]="item.title"
+                     loading="lazy">
+                <div class="format-badge">
+                  <mat-icon>{{ getIconByType(item.type) }}</mat-icon>
+                  {{ getTypeLabel(item.type) }}
+                </div>
+              </div>
+              
+              <mat-card-header>
+                <mat-card-title>{{ item.title }}</mat-card-title>
+                <mat-card-subtitle>{{ item.type || 'Recurso educativo' }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <p class="description-text">
+                  {{ (item.description || item.content | slice:0:120) }}{{ ((item.description || item.content || '').length) > 120 ? '...' : '' }}
+                </p>
+                @if (item.pageId) {
+                  <div class="page-info">
+                    <mat-icon>note_stack</mat-icon>
+                    <span>{{ getNombrePagina(item.pageId) }}</span>
+                  </div>
+                }
+              </mat-card-content>
+
+              <mat-card-actions>
+                <div class="card-actions-wrapper">
+                  <span class="status-pill" [class.active]="item.activo !== false">
+                    <span class="status-dot"></span>
+                    {{ item.activo !== false ? 'DISPONIBLE' : 'NO DISPONIBLE' }}
+                  </span>
+                  
+                  <button mat-flat-button 
+                          color="primary" 
+                          class="detail-btn" 
+                          (click)="verDetalle(item); $event.stopPropagation()">
+                    VER
+                    <mat-icon>arrow_forward</mat-icon>
+                  </button>
+                </div>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+
+        @if (totalElements() > pageSize()) {
+          <div class="pagination-wrapper">
+            <mat-paginator 
+              [length]="totalElements()"
+              [pageSize]="pageSize()"
+              [pageSizeOptions]="[6, 12, 24, 48]"
+              [pageIndex]="currentPage()"
+              (page)="cambiarPagina($event)">
+            </mat-paginator>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

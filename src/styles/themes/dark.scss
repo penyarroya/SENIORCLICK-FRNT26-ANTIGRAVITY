@@ -1,0 +1,7 @@
+// Dark theme CSS variables
+$bg-dark: #121212;
+
+:root[data-theme='dark'] {
+  --bg-color: #{$bg-dark};
+  --text-main: #ffffff;
+}

@@ -1,0 +1,232 @@
+<!-- <div class="viewer-wrapper">
+  @if (!isLoading()) {
+    @if (resource(); as res) {
+      <div class="resource-card" [class]="res.type.toLowerCase()">
+        
+        <header class="resource-header">
+          <mat-icon>{{ getIcon(res.type) }}</mat-icon>
+          <span class="title-text">{{ res.title }}</span>
+          
+          <span class="spacer"></span>
+
+          @if (data) {
+            <button mat-icon-button mat-dialog-close class="close-btn">
+              <mat-icon>close</mat-icon>
+            </button>
+          } @else {
+            <button mat-button class="back-btn-highlight" (click)="goBack()">
+              <div class="button-content">
+                <mat-icon>arrow_back</mat-icon>
+                <span class="back-text">VOLVER AL LISTADO</span>
+              </div>
+            </button>
+          }
+        </header>
+        
+        <main class="resource-body">
+          @switch (res.type.toUpperCase()) {
+            
+            @case ('VIDEO') {
+              <div class="media-container video-bg">
+                @if (isBrowser) {
+                  <video [src]="res.url" controls playsinline preload="metadata">
+                    Tu navegador no soporta videos.
+                  </video>
+                } @else {
+                  <div class="ssr-placeholder">
+                    <mat-icon>play_circle</mat-icon>
+                    <p>Cargando video...</p>
+                  </div>
+                }
+              </div>
+            }
+
+            @case ('IMAGE') {
+              <div class="media-container">
+                <img [src]="res.url" [alt]="res.title" class="responsive-img">
+              </div>
+            }
+
+            @case ('TEXTO PLANO') {
+              <div class="text-content">
+                <article class="paper-effect html-content" [innerHTML]="res.url | safeHtml"></article>
+              </div>
+            }
+
+            @case ('LINK') {
+              <div class="link-placeholder">
+                <mat-icon class="big-icon">language</mat-icon>
+                <p>Este recurso es un enlace externo</p>
+                <a [href]="res.url" target="_blank" rel="noopener" mat-raised-button color="primary">
+                  ABRIR RECURSO EXTERNO
+                </a>
+              </div>
+            }
+
+            @case ('PDF') {
+              <div class="media-container pdf-container">
+                @if (isBrowser) {
+                  <object 
+                    [data]="getSafeUrl(res.url)" 
+                    type="application/pdf" 
+                    width="100%" 
+                    height="100%">
+                    
+                    <div class="link-placeholder">
+                      <mat-icon class="big-icon">picture_as_pdf</mat-icon>
+                      <p>Tu navegador no admite la visualización directa de PDF.</p>
+                      <a [href]="res.url" target="_blank" mat-raised-button color="accent">
+                        DESCARGAR PDF
+                      </a>
+                    </div>
+                  </object>
+                }
+              </div>
+            }
+
+            @default {
+              <div class="link-placeholder">
+                <mat-icon class="big-icon">attachment</mat-icon>
+                <p>Recurso no reconocido ({{ res.type }})</p>
+              </div>
+            }
+          }
+        </main>
+      </div>
+    }
+  } @else {
+    <div class="loading-full">
+      <mat-spinner diameter="50" strokeWidth="3"></mat-spinner>
+      <p>Cargando recurso...</p>
+    </div>
+  }
+</div> -->
+
+
+
+
+
+
+
+
+<!-- resources-viewer.component.html - CORREGIDO -->
+
+<div class="main-viewer">
+  @if (isLoading()) {
+    <div class="loading-screen">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando recurso...</p>
+    </div>
+  } 
+  @else {
+    @if (resource(); as res) {
+      <div class="viewer-layout">
+        
+        <header class="viewer-header">
+          <mat-icon>{{ getIcon(res.type) }}</mat-icon>
+          <span class="truncate">{{ res.title }}</span>
+          <span class="spacer"></span>
+          
+          @if (data) {
+            <button mat-icon-button mat-dialog-close title="Cerrar">
+              <mat-icon>close</mat-icon>
+            </button>
+          } @else {
+            <button mat-flat-button color="primary" (click)="goBack()">
+              <mat-icon>arrow_back</mat-icon> VOLVER
+            </button>
+          }
+        </header>
+
+        <section class="viewer-content">
+          
+          <!-- 👈 CORREGIDO: Usa optional chaining y valor por defecto -->
+          @switch ((res.type || '').toUpperCase()) {
+            
+            @case ('VIDEO') {
+              <div class="video-wrapper">
+                @if (isBrowser && res.url) {
+                  <app-streaming-player 
+                    [src]="res.url"
+                    [preferHighestQuality]="true"
+                    [enableStats]="false"
+                    [autoHideDelay]="2000"
+                    (onError)="handleStreamingError($event)">
+                  </app-streaming-player>
+                }
+              </div>
+            }
+
+            @case ('PDF') {
+              <div class="pdf-wrapper">
+                @if (isBrowser && res.url) {
+                  <!-- 👈 CORREGIDO: getSafeUrl debe recibir string, verificamos que res.url existe -->
+                  <object [data]="getSafeUrl(res.url)" type="application/pdf">
+                    <div class="error-msg">
+                      <p>Tu navegador no puede visualizar el PDF directamente.</p>
+                      <a [href]="res.url" target="_blank" mat-raised-button color="accent">Descargar PDF</a>
+                    </div>
+                  </object>
+                }
+              </div>
+            }
+
+            @case ('LINK') {
+              <div class="link-wrapper">
+                @if (isBrowser && res.url) {
+                  @if (isYoutubeUrl(res.url)) {
+                    <iframe [src]="getSafeUrl(formatYoutubeUrl(res.url))" 
+                            frameborder="0" 
+                            allowfullscreen 
+                            loading="lazy">
+                    </iframe>
+                  } @else if (isHls(res.url) || isStaticVideo(res.url)) {
+                    <app-streaming-player 
+                      [src]="res.url"
+                      [preferHighestQuality]="true"
+                      (onError)="handleStreamingError($event)">
+                    </app-streaming-player>
+                  } @else {
+                    <iframe [src]="getSafeUrl(res.url)" 
+                            frameborder="0" 
+                            allowfullscreen 
+                            referrerpolicy="no-referrer">
+                    </iframe>
+                  }
+                }
+              </div>
+            }
+
+            @case ('TEXTO PLANO') {
+              <div class="scroll-area">
+                <!-- 👈 CORREGIDO: Usa valor por defecto si res.url es undefined -->
+                <article class="paper" [innerHTML]="(res.url || '') | safeHtml"></article>
+              </div>
+            }
+
+            @case ('IMAGE') {
+              <div class="image-wrapper">
+                @if (res.url) {
+                  <img [src]="res.url" [alt]="res.title" loading="lazy">
+                }
+              </div>
+            }
+
+            @default {
+              <div class="error-msg">
+                <mat-icon>warning</mat-icon>
+                <p>Tipo de recurso no soportado: {{ res.type || 'Desconocido' }}</p>
+              </div>
+            }
+          }
+        </section>
+      </div>
+    } @else {
+      <div class="error-msg">
+        <mat-icon color="warn">error</mat-icon>
+        <p>No se pudo cargar la información del recurso.</p>
+        <button mat-button (click)="goBack()">Volver</button>
+      </div>
+    }
+  }
+</div>

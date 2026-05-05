@@ -1,0 +1,106 @@
+<!-- <div class="learning-layout">
+
+  <mat-toolbar class="top-bar">
+
+    <button class="btn-volver" (click)="volver()" matTooltip="Volver a proyectos">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Volver</span>
+    </button>
+
+    <button class="menu-burger-btn" (click)="sidenav.toggle()" matTooltip="Menú">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="ubicacion">
+      <span>Seniorclick</span>
+      <span>{{ proyectoSeleccionado.nombre }}</span>
+      <span>{{ coleccionSeleccionada.nombre }}</span>
+    </div>
+
+    <div class="progreso">
+      <span>{{ progresoGeneral }}% completado</span>
+      <progress [value]="progresoGeneral" max="100"></progress>
+    </div>
+
+    <span class="spacer"></span>
+
+    @if (recursosPagina.length > 0) {
+      <div class="recursos-menu">
+        <button mat-icon-button [matMenuTriggerFor]="recursosMenu">
+          <mat-icon>attach_file</mat-icon>
+          <span class="recursos-badge">{{ recursosPagina.length }}</span>
+        </button>
+
+        <mat-menu #recursosMenu="matMenu">
+          @for (recurso of recursosPagina; track recurso.id) {
+            <button mat-menu-item (click)="abrirRecurso(recurso)">
+              <mat-icon>{{ getIconoRecursoMaterial(recurso.tipo) }}</mat-icon>
+              <span>{{ recurso.titulo }}</span>
+            </button>
+          }
+        </mat-menu>
+      </div>
+    }
+
+  </mat-toolbar>
+
+  <mat-sidenav-container class="main-container">
+
+    <mat-sidenav #sidenav
+                 mode="side"
+                 [opened]="sidebarAbierta"
+                 class="sidebar">
+
+      <div class="sidebar-header">
+        <h3>Contenido</h3>
+        <button (click)="sidenav.close()">✕</button>
+      </div>
+
+      @for (tema of temas; track tema.id) {
+        <div class="tema-header">
+          <mat-icon>menu_book</mat-icon>
+          <span>{{ tema.nombre }}</span>
+        </div>
+
+        @for (subtema of getSubtemas(tema.id); track subtema.id) {
+          <div class="subtema-item"
+               [class.active]="subtema.id === subtemaActivo()"
+               (click)="seleccionarSubtema(subtema.id); sidenav.close()">
+
+            <mat-icon>
+              {{ subtema.id === subtemaActivo() ? 'play_arrow' : 'radio_button_unchecked' }}
+            </mat-icon>
+
+            <span>{{ subtema.nombre }}</span>
+          </div>
+        }
+      }
+
+    </mat-sidenav>
+
+    <mat-sidenav-content class="contenido-central">
+
+      @if (paginaActiva) {
+
+        <div class="contenido-scroll">
+          <h1>{{ paginaActiva.titulo }}</h1>
+          <div class="contenido-pagina"
+               [innerHTML]="paginaActiva.contenido"></div>
+        </div>
+
+        <div class="navegacion">
+          <button (click)="paginaAnterior()">◀ Anterior</button>
+          <button (click)="marcarCompletada()">✓ Completar</button>
+          <button (click)="paginaSiguiente()">Siguiente ▶</button>
+        </div>
+
+      } @else {
+        <div class="vacio">
+          <p>Selecciona un subtema</p>
+        </div>
+      }
+
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+</div> -->

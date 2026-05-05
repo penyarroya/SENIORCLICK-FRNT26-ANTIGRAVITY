@@ -1,0 +1,8 @@
+<app-generic-maintenance
+  #maintenanceTable
+  title="Gestión de Perfiles"
+  [columnDefinitions]="profileColumns"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)">
+</app-generic-maintenance>

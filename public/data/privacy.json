@@ -1,0 +1,17 @@
+[
+  {
+    "icon": "verified_user",
+    "title": "Tu privacidad es lo primero",
+    "content": "<p>En <strong>SeniorClick</strong>, tratamos tus datos con el máximo respeto. Solo guardamos la información mínima necesaria para que puedas usar nuestra aplicación de forma segura.</p>"
+  },
+  {
+    "icon": "info",
+    "title": "¿Qué datos guardamos?",
+    "content": "<ul><li><strong>Identificación:</strong> Tu nombre de usuario y correo electrónico.</li><li><strong>Seguridad:</strong> Tu contraseña (siempre encriptada, nadie puede verla).</li><li><strong>Sesión:</strong> Pequeños archivos técnicos para que no tengas que poner tu clave cada vez que entras.</li></ul>"
+  },
+  {
+    "icon": "security",
+    "title": "¿Cómo protegemos tu información?",
+    "content": "<p>Toda tu información viaja de forma segura usando protocolos cifrados (HTTPS). Además, nuestras bases de datos cuentan con las mejores prácticas de seguridad de la industria.</p>"
+  }
+]

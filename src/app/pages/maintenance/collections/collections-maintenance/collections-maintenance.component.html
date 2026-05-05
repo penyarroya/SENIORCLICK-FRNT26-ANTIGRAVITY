@@ -1,0 +1,9 @@
+<app-generic-maintenance
+  #maintenanceTable
+  [title]="'Gestión de Colecciones'"
+  [columnDefinitions]="collectionColumns"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()">
+</app-generic-maintenance>

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "¿Cómo puedo recuperar mi contraseña?",
+    "content": "En la pantalla de inicio, haz clic en \"¿Olvidaste tu contraseña?\". Te enviaremos un código a tu correo para crear una nueva."
+  },
+  {
+    "title": "¿Mis datos están seguros en SeniorClick?",
+    "content": "Absolutamente. Usamos encriptación de grado bancario (RSA 256) para que solo tú tengas acceso a tu información."
+  },
+  {
+    "title": "¿Cómo contactar con soporte técnico?",
+    "content": "Puedes escribirnos directamente a <strong>soporte@seniorclick.com</strong>. Nuestro equipo responde en menos de 24 horas."
+  },
+  {
+    "title": "¿Cómo actualizo mi perfil de usuario?",
+    "content": "Inicia sesión, ve a la sección 'Mi Perfil' en el menú de navegación y haz clic en 'Editar' para actualizar tu información personal."
+  },
+  {
+    "title": "¿Puedo cambiar mi dirección de correo electrónico?",
+    "content": "Sí, puedes cambiar tu correo electrónico desde la configuración de tu cuenta. Te enviaremos un enlace de confirmación a la nueva dirección."
+  }
+]

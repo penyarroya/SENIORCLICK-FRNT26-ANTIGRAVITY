@@ -1,0 +1,296 @@
+// ============================================
+// LESSON FOOTER - RESPONSIVE + SSR COMPATIBLE
+// ============================================
+
+:host {
+  display: block;
+  flex-shrink: 0;
+  // SSR: evitar cambios de layout durante hidratación
+  contain: layout style;
+}
+
+.lesson-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(8px, 4vw, 24px);
+  padding: clamp(12px, 4vw, 20px) clamp(16px, 5vw, 32px);
+  background: var(--surface-color);
+  border-top: 1px solid var(--divider-color);
+  min-height: 70px;
+  width: 100%;
+  box-sizing: border-box;
+  
+  // SSR: prevenir flickering
+  will-change: auto;
+  transform: translateZ(0);
+  
+  // .nav-btn {
+  //   display: inline-flex;
+  //   align-items: center;
+  //   justify-content: center;
+  //   gap: 8px;
+  //   padding: clamp(8px, 2vw, 12px) clamp(16px, 5vw, 28px);
+  //   background: var(--surface-color-hover);
+  //   border: none;
+  //   border-radius: 40px;
+  //   cursor: pointer;
+  //   font-weight: 500;
+  //   font-size: clamp(0.85rem, 2.5vw, 1rem);
+  //   min-height: 44px;
+  //   transition: all 0.2s ease;
+  //   white-space: nowrap;
+    
+  //   // SSR: estables
+  //   color: var(--text-color);
+  //   text-decoration: none;
+    
+  //   &:hover {
+  //     transform: translateY(-2px);
+  //     filter: brightness(0.95);
+  //   }
+    
+  //   &:active {
+  //     transform: translateY(0);
+  //   }
+    
+  //   mat-icon {
+  //     font-size: clamp(18px, 5vw, 22px);
+  //     width: clamp(18px, 5vw, 22px);
+  //     height: clamp(18px, 5vw, 22px);
+  //   }
+    
+  //   span {
+  //     display: inline-block;
+      
+  //     @media (max-width: 640px) {
+  //       display: none;
+  //     }
+  //   }
+    
+  //   &:disabled {
+  //     opacity: 0.5;
+  //     cursor: not-allowed;
+  //     pointer-events: none;
+  //   }
+  // }
+
+
+
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(8px, 2vw, 12px) clamp(16px, 5vw, 28px);
+    background: linear-gradient(135deg, #66bb6a, #388e3c);  // ← Gris azulado
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    min-height: 44px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    color: white;  // ← Texto blanco
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    
+    &:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #546e7a, #37474f);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    mat-icon {
+      font-size: clamp(18px, 5vw, 22px);
+      width: clamp(18px, 5vw, 22px);
+      height: clamp(18px, 5vw, 22px);
+      color: white;
+    }
+    
+    span {
+      display: inline-block;
+      color: white;
+      
+      @media (max-width: 640px) {
+        display: none;
+      }
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+
+
+  
+  .complete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(8px, 2vw, 12px) clamp(20px, 6vw, 32px);
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    min-height: 44px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+      background: linear-gradient(135deg, #1565c0, #0d47a1);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    mat-icon {
+      font-size: clamp(18px, 5vw, 22px);
+      width: clamp(18px, 5vw, 22px);
+      height: clamp(18px, 5vw, 22px);
+    }
+    
+    &.completed {
+      background: linear-gradient(135deg, #4caf50, #388e3c);
+      box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+      
+      &:hover {
+        background: linear-gradient(135deg, #388e3c, #2e7d32);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+      }
+    }
+  }
+}
+
+// ============================================
+// BREAKPOINTS RESPONSIVOS
+// ============================================
+
+// Tablet
+@media (max-width: 768px) {
+  .lesson-footer {
+    padding: 12px 20px;
+    gap: 12px;
+    min-height: 64px;
+    
+    .nav-btn, .complete-btn {
+      min-height: 40px;
+      padding: 6px 16px;
+    }
+    
+    .nav-btn mat-icon, 
+    .complete-btn mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Móvil pequeño
+@media (max-width: 480px) {
+  .lesson-footer {
+    padding: 10px 16px;
+    gap: 8px;
+    min-height: 58px;
+    
+    .nav-btn, .complete-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+    }
+    
+    .nav-btn mat-icon, 
+    .complete-btn mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+    
+    .complete-btn {
+      padding: 4px 16px;
+    }
+  }
+}
+
+// Móvil muy pequeño (menos de 360px)
+@media (max-width: 360px) {
+  .lesson-footer {
+    padding: 8px 12px;
+    gap: 6px;
+    
+    .nav-btn, .complete-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+    }
+    
+    .nav-btn mat-icon, 
+    .complete-btn mat-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+    }
+    
+    .complete-btn {
+      padding: 4px 12px;
+    }
+  }
+}
+
+// Landscape en móvil
+@media (max-width: 900px) and (orientation: landscape) {
+  .lesson-footer {
+    min-height: 50px;
+    padding: 6px 16px;
+    
+    .nav-btn, .complete-btn {
+      min-height: 32px;
+      padding: 4px 12px;
+    }
+  }
+}
+
+// ============================================
+// TEMA OSCURO
+// ============================================
+.dark-theme {
+  .lesson-footer {
+    .nav-btn {
+      background: var(--surface-color-hover);
+      color: var(--text-color);
+    }
+    
+    .complete-btn {
+      background: linear-gradient(135deg, #0d47a1, #0a3a80);
+      
+      &:hover {
+        background: linear-gradient(135deg, #0a3a80, #082e66);
+      }
+    }
+  }
+}
+
+// ============================================
+// ACCESIBILIDAD - FOCUS VISIBLE
+// ============================================
+.nav-btn:focus-visible,
+.complete-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

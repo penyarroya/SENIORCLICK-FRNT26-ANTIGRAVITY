@@ -1,0 +1,8 @@
+<app-generic-maintenance
+  title="Gestión de Roles y Permisos"
+  [columnDefinitions]="roleColumns"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  #maintenanceTable>
+</app-generic-maintenance>

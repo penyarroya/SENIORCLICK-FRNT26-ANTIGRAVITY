@@ -1,0 +1,219 @@
+<!-- <h2 mat-dialog-title class="auth-styled-header">
+  <mat-icon class="header-icon">
+    {{ data.item ? 'edit_note' : 'post_add' }}
+  </mat-icon>
+  <div class="header-text">
+    <span class="main-title">{{ data.item ? 'Actualizar' : 'Registrar' }} {{ data.title }}</span>
+    <p class="sub-title">Completa los detalles del registro</p>
+  </div>
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-content-custom">
+  <div class="form-grid-container">
+    @for (field of data.config; track field.key) {
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>{{ field.label }}</mat-label>
+
+        @if (['text', 'email', 'number', 'password', 'date'].includes(field.type)) {
+          <input matInput 
+                 [formControlName]="field.key" 
+                 [type]="field.type" 
+                 [placeholder]="field.label">
+        }
+
+        @if (field.type === 'select') {
+          <mat-select [formControlName]="field.key" [multiple]="field.multiple">
+            @for (opt of field.options; track opt.value) {
+              <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+            }
+          </mat-select>
+        }
+
+        @if (field.type === 'textarea') {
+          <textarea matInput 
+                    [formControlName]="field.key" 
+                    [placeholder]="field.label"
+                    rows="5"></textarea>
+        }
+
+        @if (field.icon) {
+          <mat-icon matSuffix class="field-icon-color">{{ field.icon }}</mat-icon>
+        }
+
+        @if (form.get(field.key)?.invalid && form.get(field.key)?.touched) {
+          <mat-error class="fade-in">
+            @if (form.get(field.key)?.hasError('required')) {
+              {{ field.label }} es <strong>obligatorio</strong>
+            }
+            @if (form.get(field.key)?.hasError('maxlength')) {
+              Máximo <strong>{{ form.get(field.key)?.errors?.['maxlength'].requiredLength }} caracteres</strong>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-footer">
+  <button mat-button (click)="onCancel()" class="btn-cancel">
+    CANCELAR
+  </button>
+  
+  <button mat-flat-button 
+          color="primary" 
+          [disabled]="form.invalid" 
+          (click)="onSave()"
+          class="btn-submit-action">
+    <mat-icon>{{ data.item ? 'save' : 'check_circle' }}</mat-icon>
+    {{ data.item ? 'GUARDAR CAMBIOS' : 'CONFIRMAR REGISTRO' }}
+  </button>
+</mat-dialog-actions> -->
+
+
+
+<!-- <h2 mat-dialog-title class="auth-styled-header">
+  <mat-icon class="header-icon">
+    {{ data.item ? 'edit_note' : 'post_add' }}
+  </mat-icon>
+  <div class="header-text">
+    <span class="main-title">{{ data.item ? 'Actualizar' : 'Registrar' }} {{ data.title }}</span>
+    <p class="sub-title">Completa los detalles del registro</p>
+  </div>
+</h2>
+
+<mat-dialog-content [formGroup]="form" class="dialog-content-custom">
+  <div class="form-grid-container">
+    @for (field of data.config; track field.key) {
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>{{ field.label }}</mat-label>
+
+        @if (['text', 'email', 'number', 'password', 'date'].includes(field.type)) {
+          <input matInput 
+                 [formControlName]="field.key" 
+                 [type]="field.type" 
+                 [placeholder]="field.label"
+                 [readonly]="field.readonly"> }
+
+        @if (field.type === 'select') {
+          <mat-select [formControlName]="field.key" [multiple]="field.multiple">
+            @for (opt of field.options; track opt.value) {
+              <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+            }
+          </mat-select>
+        }
+
+        @if (field.type === 'textarea') {
+          <textarea matInput 
+                    [formControlName]="field.key" 
+                    [placeholder]="field.label"
+                    [readonly]="field.readonly"
+                    rows="5"></textarea> }
+
+        @if (field.icon) {
+          <mat-icon matSuffix class="field-icon-color">{{ field.icon }}</mat-icon>
+        }
+
+        @if (form.get(field.key)?.invalid && form.get(field.key)?.touched) {
+          <mat-error class="fade-in">
+            @if (form.get(field.key)?.hasError('required')) {
+              {{ field.label }} es <strong>obligatorio</strong>
+            }
+            @if (form.get(field.key)?.hasError('maxlength')) {
+              Máximo <strong>{{ form.get(field.key)?.errors?.['maxlength'].requiredLength }} caracteres</strong>
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-footer">
+  <button mat-button (click)="onCancel()" class="btn-cancel">
+    CANCELAR
+  </button>
+  
+  <button mat-flat-button 
+          color="primary" 
+          [disabled]="form.invalid" 
+          (click)="onSave()"
+          class="btn-submit-action">
+    <mat-icon>{{ data.item ? 'save' : 'check_circle' }}</mat-icon>
+    {{ data.item ? 'GUARDAR CAMBIOS' : 'CONFIRMAR REGISTRO' }}
+  </button>
+</mat-dialog-actions> -->
+
+
+
+
+@if (form && form.controls && (form.controls | keyvalue).length > 0) {
+  <mat-dialog-content [formGroup]="form" class="dialog-content-custom">
+    <div class="form-grid-container">
+      @for (field of data.config; track field.key) {
+        <mat-form-field appearance="outline" class="custom-field">
+          <mat-label>{{ field.label }}</mat-label>
+
+          @if (['text', 'email', 'number', 'password', 'date'].includes(field.type)) {
+            <input matInput 
+                   [formControlName]="field.key" 
+                   [type]="field.type" 
+                   [placeholder]="field.label"
+                   [readonly]="field.readonly"> 
+          }
+
+          @if (field.type === 'select') {
+            <mat-select [formControlName]="field.key" [multiple]="field.multiple">
+              @for (opt of field.options; track opt.value) {
+                <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+              }
+            </mat-select>
+          }
+
+          @if (field.type === 'textarea') {
+            <textarea matInput 
+                      [formControlName]="field.key" 
+                      [placeholder]="field.label"
+                      [readonly]="field.readonly"
+                      rows="5"></textarea> 
+          }
+
+          @if (field.icon) {
+            <mat-icon matSuffix class="field-icon-color">{{ field.icon }}</mat-icon>
+          }
+
+          @if (form.get(field.key)?.invalid && form.get(field.key)?.touched) {
+            <mat-error class="fade-in">
+              @if (form.get(field.key)?.hasError('required')) {
+                {{ field.label }} es <strong>obligatorio</strong>
+              }
+              @if (form.get(field.key)?.hasError('maxlength')) {
+                Máximo <strong>{{ form.get(field.key)?.errors?.['maxlength'].requiredLength }} caracteres</strong>
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+      }
+    </div>
+  </mat-dialog-content>
+} @else {
+  <mat-dialog-content class="dialog-content-custom">
+    <p>Cargando formulario...</p>
+  </mat-dialog-content>
+}
+
+<mat-dialog-actions align="end" class="dialog-footer">
+  <button mat-button (click)="onCancel()" class="btn-cancel">
+    CANCELAR
+  </button>
+  
+  <button mat-flat-button 
+          color="primary" 
+          [disabled]="!form || form.invalid" 
+          (click)="onSave()"
+          class="btn-submit-action">
+    <mat-icon>{{ data.item ? 'save' : 'check_circle' }}</mat-icon>
+    {{ data.item ? 'GUARDAR CAMBIOS' : 'CONFIRMAR REGISTRO' }}
+  </button>
+</mat-dialog-actions>
+

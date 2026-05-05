@@ -1,0 +1,429 @@
+// .not-found-container {
+//   position: relative;
+//   width: 100%;
+//   height: 100vh;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   overflow: hidden;
+//   padding: 20px;
+// }
+
+// /* 1. LA IMAGEN DE FONDO (Optimizada para nitidez) */
+// .background-image {
+//   position: absolute;
+//   inset: 0;
+//   background-image: url('/img/FondoNotFound.jpg');
+//   background-size: cover;
+//   background-position: center;
+//   background-repeat: no-repeat;
+//   /* Mejora el renderizado de bordes y contraste */
+//   image-rendering: -webkit-optimize-contrast;
+//   image-rendering: crisp-edges;
+//   z-index: 0;
+// }
+
+// /* 2. EL OVERLAY (Sin blur para que la foto no se vea difuminada) */
+// .background-overlay {
+//   position: absolute;
+//   inset: 0;
+//   /* Degradado sutil para asegurar legibilidad sin ocultar la foto */
+//   background: linear-gradient(
+//     135deg, 
+//     rgba(15, 23, 42, 0.75) 0%, 
+//     rgba(15, 23, 42, 0.35) 100%
+//   );
+//   z-index: 1;
+//   /* Eliminamos backdrop-filter: blur para máxima claridad del fondo */
+// }
+
+// /* 3. CAPA DECORATIVA (404 y Blobs) */
+// .decor-layer {
+//   position: absolute;
+//   inset: 0;
+//   z-index: 2;
+//   pointer-events: none;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+
+//   .big-404 {
+//     font-size: 20vw;
+//     font-weight: 900;
+//     color: rgba(255, 255, 255, 0.03);
+//     line-height: 1;
+    
+//     @media (max-width: 768px) {
+//       font-size: 40vw;
+//     }
+//   }
+
+//   .blob {
+//     position: absolute;
+//     filter: blur(80px);
+//     border-radius: 50%;
+//     opacity: 0.2;
+//   }
+
+//   .blob-1 { width: 400px; height: 400px; background: var(--primary); top: -5%; right: -5%; }
+//   .blob-2 { width: 300px; height: 300px; background: #fbcfe8; bottom: -5%; left: -5%; }
+  
+//   @media (max-width: 768px) {
+//     .blob-1 { width: 200px; height: 200px; }
+//     .blob-2 { width: 150px; height: 150px; }
+//   }
+// }
+
+// /* 4. LA TARJETA (Efecto cristal enfocado) */
+// .content-card {
+//   position: relative;
+//   z-index: 10;
+//   background: rgba(255, 255, 255, 0.92); // Un poco más de cuerpo para resaltar sobre el fondo nítido
+//   backdrop-filter: blur(12px); // El desenfoque se aplica SOLO detrás de la tarjeta
+//   border: 1px solid rgba(255, 255, 255, 0.6);
+//   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+//   border-radius: 32px;
+//   padding: 3.5rem 2.5rem;
+//   max-width: 460px;
+//   width: 100%;
+//   text-align: center;
+//   animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+//   @media (max-width: 768px) {
+//     padding: 2.5rem 1.5rem;
+//     max-width: 90%;
+//     border-radius: 24px;
+//   }
+
+//   @media (max-width: 480px) {
+//     padding: 2rem 1.25rem;
+//   }
+
+//   .badge {
+//     display: inline-block;
+//     background: #f1f5f9;
+//     color: #64748b;
+//     padding: 6px 16px;
+//     border-radius: 100px;
+//     font-size: 0.7rem;
+//     font-weight: 800;
+//     letter-spacing: 0.1em;
+//     margin-bottom: 1.5rem;
+//   }
+
+//   .icon-wrapper {
+//     width: 64px;
+//     height: 64px;
+//     background: #ffffff;
+//     border-radius: 16px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     margin: 0 auto 1.5rem;
+//     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    
+//     @media (max-width: 480px) {
+//       width: 50px;
+//       height: 50px;
+//       margin-bottom: 1rem;
+//       mat-icon { font-size: 24px; }
+//     }
+
+//     mat-icon { color: #1e293b; font-size: 28px; height: 28px; width: 28px; }
+//   }
+
+//   .title {
+//     font-size: 1.85rem;
+//     font-weight: 850;
+//     color: #0f172a;
+//     margin-bottom: 1rem;
+//     line-height: 1.1;
+    
+//     @media (max-width: 480px) {
+//       font-size: 1.5rem;
+//     }
+
+//     span { color: var(--primary); }
+//   }
+
+//   p {
+//     color: #475569;
+//     font-size: 1.05rem;
+//     line-height: 1.6;
+//     margin-bottom: 2.5rem;
+
+//     @media (max-width: 480px) {
+//       font-size: 0.95rem;
+//       margin-bottom: 1.5rem;
+//     }
+//   }
+
+//   .main-cta {
+//     width: 100%;
+//     background-color: #0f172a;
+//     color: #ffffff;
+//     height: 54px;
+//     border-radius: 14px;
+//     font-weight: 600;
+//     font-size: 0.95rem;
+//     transition: all 0.3s ease;
+
+//     &:hover {
+//       background-color: #000;
+//       transform: translateY(-2px);
+//       box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+//     }
+//     mat-icon { margin-right: 8px; font-size: 20px; }
+//   }
+
+//   .aux-nav {
+//     margin-top: 1.5rem;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     gap: 12px;
+
+//     @media (max-width: 480px) {
+//       flex-direction: column;
+//       gap: 10px;
+//       .dot { display: none; }
+//     }
+
+//     a {
+//       color: #94a3b8;
+//       text-decoration: none;
+//       font-size: 0.85rem;
+//       font-weight: 600;
+//       transition: color 0.2s;
+//       &:hover { color: var(--primary); }
+//     }
+
+//     .dot { width: 4px; height: 4px; background: #cbd5e1; border-radius: 50%; }
+//   }
+// }
+
+// @keyframes cardFadeIn {
+//   from { opacity: 0; transform: scale(0.9) translateY(30px); }
+//   to { opacity: 1; transform: scale(1) translateY(0); }
+// }
+
+
+
+/* 1. CONTENEDOR PRINCIPAL: CENTRADO ABSOLUTO */
+.not-found-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center; // Centrado horizontal
+  align-items: center;     // Centrado vertical
+  overflow: hidden;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #0f172a; // Color de respaldo mientras carga la imagen
+}
+
+/* 2. LA IMAGEN DE FONDO */
+.background-image {
+  position: absolute;
+  inset: 0;
+  background-image: url('/img/FondoNotFound.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  z-index: 0;
+}
+
+/* 3. EL OVERLAY (Capa oscura para legibilidad) */
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg, 
+    rgba(15, 23, 42, 0.85) 0%, 
+    rgba(15, 23, 42, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+/* 4. CAPA DECORATIVA (404 Gigante y Blobs) */
+.decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .big-404 {
+    font-size: 25vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 1;
+    user-select: none;
+    
+    @media (max-width: 768px) {
+      font-size: 45vw;
+    }
+  }
+
+  .blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .blob-1 { width: 450px; height: 450px; background: #3b82f6; top: -10%; right: -5%; }
+  .blob-2 { width: 350px; height: 350px; background: #fbcfe8; bottom: -10%; left: -5%; }
+}
+
+/* 5. LA TARJETA CENTRAL (Glassmorphism) */
+.content-card {
+  position: relative;
+  z-index: 10;
+  margin: 0; // Evita desplazamientos
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px); 
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  border-radius: 32px;
+  padding: 3.5rem 2.5rem;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 768px) {
+    padding: 2.5rem 1.5rem;
+    max-width: 90%;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background: #ffffff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+
+    mat-icon { color: #1e293b; font-size: 32px; height: 32px; width: 32px; }
+  }
+
+  .title {
+    font-size: 2rem;
+    font-weight: 850;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+
+    span { color: #3b82f6; } // O usa tu variable var(--primary)
+  }
+
+  p {
+    color: #475569;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .main-cta {
+    width: 100%;
+    background-color: #0f172a;
+    color: #ffffff;
+    height: 56px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    }
+    mat-icon { margin-right: 10px; font-size: 20px; }
+  }
+
+  .aux-nav {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color 0.2s;
+      &:hover { color: #3b82f6; }
+    }
+
+    .dot { width: 4px; height: 4px; background: #cbd5e1; border-radius: 50%; }
+  }
+}
+
+/* 6. FOOTER DINÁMICO (Centrado perfecto en el suelo) */
+.simple-footer {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%); // Centrado horizontal para position absolute
+  z-index: 10;
+  text-align: center;
+  width: 100%;
+  pointer-events: none;
+  animation: footerFadeIn 1.2s ease-out;
+
+  p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 7. ANIMACIONES */
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes footerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* RESPONSIVO PARA MÓVILES */
+@media (max-width: 480px) {
+  .content-card {
+    padding: 2.5rem 1.25rem;
+    .title { font-size: 1.6rem; }
+    .aux-nav { flex-direction: column; gap: 8px; .dot { display: none; } }
+  }
+  .simple-footer { bottom: 1.5rem; p { font-size: 0.75rem; } }
+}

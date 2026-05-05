@@ -1,0 +1,71 @@
+<header class="glass" [class.welcome-mode]="isWelcomePage()">
+  <div class="navbar-content">
+    
+    <!-- LADO IZQUIERDO: Marca y Logo (Unificado con Welcome) -->
+    <div class="nav-left">
+      <div class="brand-wrapper" routerLink="/">
+        <img src="/icon/logo.ico" alt="SeniorClick Logo" class="logo-img-nav">
+        <span class="brand-name-nav">SeniorClick</span>
+      </div>
+    </div>
+
+    <!-- CENTRO: Solo visible si NO es bienvenida -->
+    @if (!isWelcomePage()) {
+      <div class="nav-center">
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Actividades</a></li>
+            <li><a href="#">Comunidad</a></li>
+          </ul>
+        </nav>
+      </div>
+    }
+
+    <!-- LADO DERECHO: Acciones dinámicas -->
+    <div class="nav-right">
+      
+      <!-- Si es bienvenida: Iconos circulares -->
+      @if (isWelcomePage()) {
+        <div class="nav-actions-welcome">
+          <div class="action-item">
+            <button routerLink="/about" class="circle-btn" title="Quiénes somos">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+            <span class="action-label">Quiénes somos</span>
+          </div>
+          
+          <div class="action-item">
+            <button routerLink="/home" class="login-circle-btn" title="Iniciar Sesión">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <span class="action-label">Iniciar Sesión</span>
+          </div>
+        </div>
+      }
+
+      <!-- Si NO es bienvenida: Botones estándar -->
+      @if (!isWelcomePage()) {
+        <div class="auth-actions">
+          <button class="btn-text">About</button>
+          <button class="btn-primary">Acceder</button>
+        </div>
+      }
+      
+      <!-- Siempre visible: Toggle de tema -->
+      <button class="theme-toggle" 
+              (click)="themeService.toggleTheme()" 
+              [attr.aria-label]="'Cambiar a modo ' + (themeService.theme() === 'dark' ? 'claro' : 'oscuro')">
+        {{ themeService.theme() === 'dark' ? '☀️' : '🌙' }}
+      </button>
+    </div>
+
+  </div>
+</header>

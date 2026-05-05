@@ -1,0 +1,37 @@
+<div class="lesson-toolbar">
+  <button class="back-btn" (click)="onBack.emit()" matTooltip="Volver">
+    <mat-icon>arrow_back</mat-icon>
+    <span>Volver</span>
+  </button>
+  
+  <div class="lesson-info">
+    <h2>{{ lesson().title }}</h2>
+    
+    <div class="metadata-container">
+      @if (lesson().headerTitle && isContentTabSelected()) {
+        <div class="extracted-header-wrapper">
+          <mat-icon class="header-icon">bookmark</mat-icon>
+          <span class="extracted-header">
+            {{ lesson().headerTitle }}
+            @if (lesson().headerSubtitle) {
+              <span class="subtitle">: {{ lesson().headerSubtitle | truncate:80 }}</span>
+            }
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+  
+  <div class="progress-wrapper">
+    <mat-progress-bar mode="determinate" [value]="progress()"></mat-progress-bar>
+    <span class="progress-text">{{ progress() }}%</span>
+  </div>
+  
+  <!-- ✅ Usamos el computed signal para verificar existencia -->
+  @if (progressStatus()) {
+    <div class="progress-badge">
+      <mat-icon>{{ getProgressIcon() }}</mat-icon>
+      <span>{{ getProgressText() }}</span>
+    </div>
+  }
+</div>

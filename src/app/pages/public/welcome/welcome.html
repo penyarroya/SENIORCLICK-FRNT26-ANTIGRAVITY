@@ -1,0 +1,61 @@
+<div class="welcome-wrapper">
+  <!-- Encabezado integrado exclusivo de Bienvenida -->
+  <header class="top-nav">
+    <div class="logo">
+      <img src="/icon/logo.ico" alt="SeniorClick Logo" class="logo-img">
+      <span class="brand-name">SeniorClick</span>
+    </div>
+
+    <div class="nav-actions">
+          <div class="action-item">
+            <button routerLink="/about" class="circle-btn">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+            <span class="action-label">Quiénes somos</span>
+          </div>
+
+          <div class="action-item">
+            <button routerLink="/login" class="login-circle-btn">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <span class="action-label">Iniciar Sesión</span>
+          </div>
+
+          <!-- Botón de Tema -->
+          <div class="action-item">
+            <button (click)="themeService.toggleTheme()" class="circle-btn theme-btn">
+              <span class="theme-icon">{{ themeService.theme() === 'dark' ? '☀️' : '🌙' }}</span>
+            </button>
+            <span class="action-label">Tema</span>
+          </div>
+    </div>
+  </header>
+
+  <div class="carousel-background">
+    @for (slide of slides(); track slide; let i = $index) {
+      <div 
+        class="slide" 
+        [style.backgroundImage]="'url(' + slide + ')'"
+        [style.animationDuration]="totalDuration() + 's'" 
+        [style.animationDelay]="(i * 5) + 's'">
+      </div>
+    }
+    <div class="overlay"></div> 
+  </div>
+
+  <div class="content-overlay">
+    <section class="hero-container">
+      <h1 class="title">SeniorClick</h1>
+      <p class="subtitle">
+        Nuestra <span class="highlight">Universilab</span> Ciudadana. 
+      </p>
+    </section>
+  </div>
+</div>

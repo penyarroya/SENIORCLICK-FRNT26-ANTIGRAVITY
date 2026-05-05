@@ -1,0 +1,27 @@
+<div class="page-layout" [attr.data-theme]="themeService.theme()" [class.no-header]="!showHeader()">
+  
+  @if (showHeader()) {
+    <app-header></app-header>
+  }
+
+  <main class="main-content">
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  @if (showFooter()) {
+    <footer class="modern-footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <p>&copy; {{ currentYear }} <span class="gradient-text">SeniorClick</span> - Todos los derechos reservados</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Contacto</a>
+        </div>
+      </div>
+    </footer>
+  }
+</div>

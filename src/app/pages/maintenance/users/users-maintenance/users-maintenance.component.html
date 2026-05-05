@@ -1,0 +1,8 @@
+<app-generic-maintenance
+  [title]="'Gestión de Usuarios'"
+  [columnDefinitions]="userColumns"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  #maintenanceTable>
+</app-generic-maintenance>

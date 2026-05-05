@@ -1,0 +1,60 @@
+<div class="about-wrapper" (click)="goBack()">
+  
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+  <article class="about-card fade-in" (click)="$event.stopPropagation()">
+    
+    @if (aboutData(); as data) {
+      <header class="about-header">
+        <div class="logo-container">
+          <img src="/icon/universidad.png" alt="Logo SeniorClick" class="logo" />
+        </div>
+        <h1>{{ data.title }}</h1>
+        <p class="tagline">{{ data.tagline }}</p>
+      </header>
+
+      <hr class="divider">
+
+      <section class="content">
+        <p class="intro" [innerHTML]="data.intro"></p>
+
+        <ul class="features">
+          @for (feature of data.features; track feature.text) {
+            <li>
+              <div class="icon-box"><mat-icon>{{ feature.icon }}</mat-icon></div>
+              <span>{{ feature.text }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <footer class="about-footer">
+        <div class="contact-line">
+          <mat-icon>place</mat-icon> 
+          <span>{{ data.contact.location }}</span>
+        </div>
+        <div class="contact-line">
+          <mat-icon>mail</mat-icon> 
+          <a [href]="'mailto:' + data.contact.email">{{ data.contact.email }}</a>
+        </div>
+        
+        <div class="auth-action-row" style="margin-top: 1rem;">
+          <button mat-flat-button color="primary" (click)="goBack()" style="width: 100%; min-height: 48px; border-radius: 16px; font-weight: bold;">
+            <mat-icon>arrow_back</mat-icon> VOLVER
+          </button>
+        </div>
+      </footer>
+    } @else {
+      <div style="text-align: center; padding: 40px; color: #475569;">
+        <p>Cargando información...</p>
+      </div>
+    }
+
+    <!-- Mantenemos también la X arriba a la derecha por si acaso -->
+    <button class="btn-close" (click)="goBack()" aria-label="Cerrar">
+      <mat-icon>close</mat-icon>
+    </button>
+    
+  </article>
+</div>

@@ -1,0 +1,143 @@
+<div class="page-layout" [class.page-generic-mode]="isGenericMode()">
+  <nav class="navbar" *ngIf="!isGenericMode()">
+    <div class="nav-left">
+      <button mat-icon-button 
+              [matMenuTriggerFor]="mobileMenu" 
+              #mobileTrigger="matMenuTrigger"
+              class="mobile-menu-btn"
+              (mouseenter)="onMouseEnter(mobileTrigger)"
+              (mouseleave)="onMouseLeave(mobileTrigger)">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <img src="/icon/universidad.png" alt="Logo" class="logo" routerLink="/">
+
+      <div class="brand-container">
+        @if (institucionActual()) {
+          <span class="brand" [title]="institucionActual()">
+            {{ institucionActual() }}
+          </span>
+        } @else {
+          <span class="brand">Panel de Control</span>
+        }
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="nav-center">
+      <ng-template #recursiveMenu let-items="items">
+        @for (item of items; track $index) {
+          @if (item.divider) {
+            @if (canSee(item)) { <mat-divider /> }
+          } 
+          @else if (canSee(item)) {
+            @if (item.items && item.items.length > 0) {
+              <button mat-menu-item [matMenuTriggerFor]="subMenu" #subTrigger="matMenuTrigger">
+                <mat-icon>{{ item.icon }}</mat-icon>
+                <span>{{ item.label }}</span>
+                <span class="menu-caret" [class.opened]="subTrigger.menuOpen">
+                  {{ subTrigger.menuOpen ? '▲' : '▼' }}
+                </span>
+              </button>
+              
+              <mat-menu #subMenu="matMenu" class="custom-navigation-menu">
+                <div (mouseenter)="cancelClose()" (mouseleave)="onMouseLeave(subTrigger)">
+                   <ng-container [ngTemplateOutlet]="recursiveMenu" [ngTemplateOutletContext]="{ items: item.items || [] }"></ng-container>
+                </div>
+              </mat-menu>
+            } 
+            @else {
+              <button mat-menu-item 
+                      [routerLink]="item.route ? item.route : null" 
+                      (click)="handleAction(item.action)">
+                <mat-icon>
+                  {{ item.action === 'toggleTheme' ? (isDark() ? 'light_mode' : 'dark_mode') : item.icon }}
+                </mat-icon>
+                <span>
+                  {{ item.action === 'toggleTheme' ? (isDark() ? 'Modo Claro' : 'Modo Oscuro') : item.label }}
+                </span>
+              </button>
+            }
+          }
+        }
+      </ng-template>
+
+      @for (group of menuData(); track group.label) {
+        @if (canSee(group)) {
+          <button mat-button 
+                  [matMenuTriggerFor]="mainDynamicMenu" 
+                  #topTrigger="matMenuTrigger"
+                  (mouseenter)="onMouseEnter(topTrigger)"
+                  (mouseleave)="onMouseLeave(topTrigger)"
+                  (click)="forceOpen(topTrigger, $event)">
+            
+            <mat-icon [class.icon-small]="!group.hideLabel" 
+                      [class.big-icon]="group.hideLabel">
+              {{ group.icon }}
+            </mat-icon>
+
+            @if (!group.hideLabel) {
+              {{ group.label }}
+            }
+
+            @if (group.items.length > 0 && !group.hideLabel) {
+              <span class="menu-caret" [class.opened]="topTrigger.menuOpen">
+                {{ topTrigger.menuOpen ? '▲' : '▼' }}
+              </span>
+            }
+          </button>
+
+          <mat-menu #mainDynamicMenu="matMenu" 
+                    class="custom-navigation-menu"
+                    [hasBackdrop]="false"> 
+            <div (mouseenter)="cancelClose()" (mouseleave)="onMouseLeave(topTrigger)">
+              <ng-container [ngTemplateOutlet]="recursiveMenu" [ngTemplateOutletContext]="{ items: group.items }"></ng-container>
+            </div>
+          </mat-menu>
+        }
+      }
+    </div>
+
+    <mat-menu #mobileMenu="matMenu" class="custom-navigation-menu" [hasBackdrop]="false">
+      <div (mouseenter)="cancelClose()" (mouseleave)="onMouseLeave(mobileTrigger)">
+         @for (group of menuData(); track group.label) {
+            @if (canSee(group)) {
+              <button mat-menu-item [matMenuTriggerFor]="mobileSub" #subMobileTrigger="matMenuTrigger">
+                <mat-icon>{{ group.icon }}</mat-icon>
+                <span>{{ group.label }}</span>
+              </button>
+              <mat-menu #mobileSub="matMenu">
+                 <div (mouseenter)="cancelClose()" (mouseleave)="onMouseLeave(subMobileTrigger)">
+                    <ng-container [ngTemplateOutlet]="recursiveMenu" [ngTemplateOutletContext]="{ items: group.items }"></ng-container>
+                 </div>
+              </mat-menu>
+            }
+         }
+      </div>
+    </mat-menu>
+
+    <div class="nav-right" [class.user-logged-in]="!!currentUser()" [class.user-logged-out]="!currentUser()">
+      @if (!currentUser()) {
+        <a mat-button routerLink="/login">Iniciar Sesión</a>
+        <button mat-raised-button color="primary" routerLink="/register">Registrarse</button>
+      } 
+      @else {
+        <div class="user-info">
+          <mat-icon class="user-icon">account_circle</mat-icon>
+          <strong class="user-name-text">{{ currentUser()?.username }}</strong>
+        </div>
+      }
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="router-wrapper">
+      <router-outlet />
+    </div>
+  </main>
+
+  <footer class="simple-footer" *ngIf="!isGenericMode()">
+    <p>&copy; {{ currentYear }} JLRN-Gamosa56 - Todos los derechos reservados</p>
+  </footer>
+</div>

@@ -1,0 +1,158 @@
+@use '../../../../../styles/legal-layout' as ui;
+
+.auth-page-wrapper {
+  // 1. HEREDAMOS TODO LO COMÚN
+  @include ui.legal-shared-styles;
+
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden; 
+  box-sizing: border-box;
+
+  /* --- ELEVACIÓN IGUAL QUE EL RESTO --- */
+  padding-top: 5vh;
+  padding-bottom: 10vh; 
+  padding-left: 20px;
+  padding-right: 20px;
+  /* ------------------------------------ */
+
+  .legal-card {
+    max-width: 1200px !important;
+    width: 95%;
+    /* Mantenemos el alto máximo controlado para evitar el corte inferior */
+    max-height: 90vh; 
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(25px);
+    border-radius: 35px !important;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+
+    mat-card-header {
+      flex-shrink: 0;
+      padding: 20px !important;
+      text-align: center;
+      
+      mat-card-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0c4a6e;
+        width: 100%;
+      }
+      mat-card-subtitle {
+        color: #64748b;
+        font-weight: 600;
+      }
+    }
+
+    mat-card-content {
+      overflow-y: auto;
+      padding: 0 30px 20px 30px !important;
+      flex-grow: 1;
+
+      // El contenedor lo generamos dinámicamente, aseguramos que estilos anidados apliquen:
+      ::ng-deep .legal-section {
+        margin-bottom: 1.5rem;
+
+        h2 {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          color: #0284c7;
+          font-size: 1.4rem;
+          font-weight: 700;
+          margin-bottom: 0.8rem;
+          mat-icon { color: #8b5cf6; }
+        }
+
+        p, li {
+          line-height: 1.7;
+          color: #475569;
+          font-size: 1.05rem;
+        }
+
+        ul {
+          padding-left: 1.2rem;
+          margin-top: 0.5rem;
+          li { margin-bottom: 0.5rem; }
+        }
+      }
+
+      .highlight-box {
+        background: rgba(139, 92, 246, 0.08);
+        padding: 1.2rem;
+        border-radius: 16px;
+        border-left: 5px solid #8b5cf6;
+        margin: 1.5rem 0;
+        p { margin-bottom: 0; color: #1e293b; font-weight: 600; }
+      }
+
+      // Botón dentro del contenido para que suba con el scroll si es necesario
+      .auth-action-row {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+
+        button[mat-stroked-button] {
+          min-height: 52px;
+          width: 100%;
+          border: 2px solid #7c3aed !important;
+          color: #7c3aed !important;
+          font-weight: 700;
+          border-radius: 18px;
+          white-space: normal;
+          line-height: 1.2;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba(124, 58, 237, 0.05) !important;
+            border-color: #7c3aed !important;
+            transform: translateY(-2px);
+          }
+        }
+      }
+      
+      /* Scrollbar personalizada */
+      &::-webkit-scrollbar { width: 6px; }
+      &::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    }
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDAD MÓVIL (SIN CORTE)
+   ========================================== */
+@media (max-width: 600px) {
+  .auth-page-wrapper {
+    padding-bottom: 12vh; // Sube la tarjeta para dejar espacio abajo
+    padding-top: 6vh; // Margen superior más pronunciado para que no se pegue al encoger
+    align-items: center; 
+  }
+
+  .legal-card {
+    max-height: 92vh !important; 
+    width: 95%;
+
+    mat-card-header {
+      padding: 15px !important;
+      mat-card-title { font-size: 1.4rem !important; }
+    }
+
+    mat-card-content {
+      padding: 0 20px 20px 20px !important;
+      
+      ::ng-deep .legal-section h2 { font-size: 1.2rem; }
+      ::ng-deep .legal-section p, ::ng-deep .legal-section li { font-size: 0.95rem; }
+      
+      .highlight-box { padding: 1rem; }
+    }
+  }
+}

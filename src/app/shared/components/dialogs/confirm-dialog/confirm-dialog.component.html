@@ -1,0 +1,55 @@
+<!-- <div class="confirm-container">
+  <div class="dialog-header">
+    <div class="header-icon-container" [ngClass]="data.type || 'warn'">
+      <mat-icon>{{ data.icon || 'report_problem' }}</mat-icon>
+    </div>
+    <h2 class="dialog-title">
+      {{ data.title || 'Confirmar Acción' }}
+    </h2>
+  </div>
+
+  <mat-dialog-content class="dialog-body">
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <button mat-button (click)="onConfirm(false)">
+      {{ data.cancelText || 'Cancelar' }}
+    </button>
+    <button mat-raised-button 
+            [color]="data.color || 'warn'" 
+            (click)="onConfirm(true)">
+      {{ data.confirmText || 'Confirmar' }}
+    </button>
+  </mat-dialog-actions>
+</div> -->
+
+
+<div class="confirm-container">
+  <div class="dialog-header">
+    <div class="header-icon-container" [ngClass]="data.type || 'warn'">
+      <mat-icon>{{ data.icon || 'report_problem' }}</mat-icon>
+    </div>
+    <h2 class="dialog-title">
+      {{ data.title || 'Confirmar Acción' }}
+    </h2>
+  </div>
+
+  <mat-dialog-content class="dialog-body">
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="dialog-actions">
+    <!-- ✅ Botón de cancelar solo si cancelText existe y no está vacío -->
+    @if (data.cancelText && data.cancelText.trim() !== '') {
+      <button mat-button (click)="onConfirm(false)">
+        {{ data.cancelText }}
+      </button>
+    }
+    <button mat-raised-button 
+            [color]="data.color || 'warn'" 
+            (click)="onConfirm(true)">
+      {{ data.confirmText || 'Confirmar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

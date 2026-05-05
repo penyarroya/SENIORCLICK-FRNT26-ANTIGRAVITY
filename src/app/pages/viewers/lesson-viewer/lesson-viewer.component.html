@@ -1,0 +1,631 @@
+<!-- @if (lesson(); as lessonData) {
+  <div class="lesson-viewer">
+    
+    <div class="lesson-toolbar">
+      <button class="back-btn" (click)="onBack()" matTooltip="Volver">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Volver</span>
+      </button>
+      
+      <div class="lesson-info">
+        <h2>{{ lessonData.title }}</h2>
+        
+        <div class="metadata-container">
+          @if (lessonData.headerTitle && isContentTabSelected()) {
+            <div class="extracted-header-wrapper">
+              <mat-icon class="header-icon">bookmark</mat-icon>
+              <span class="extracted-header">
+                {{ lessonData.headerTitle }}
+                @if (lessonData.headerSubtitle) {
+                  <span class="subtitle">: {{ lessonData.headerSubtitle | truncate:80 }}</span>
+                }
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="progress-wrapper">
+        <mat-progress-bar mode="determinate" [value]="getLessonProgress()"></mat-progress-bar>
+        <span class="progress-text">{{ getLessonProgress() }}%</span>
+      </div>
+      
+      @if (lessonData.progress) {
+        <div class="progress-badge">
+          <mat-icon>{{ getProgressIcon() }}</mat-icon>
+          <span>{{ getProgressText() }}</span>
+        </div>
+      }
+    </div>
+    
+    <div class="lesson-tabs">
+      <mat-tab-group (selectedTabChange)="onTabChange($event)">
+        
+        <mat-tab label="Contenido">
+          <div class="tab-content">
+            <div class="lesson-scroll-container" #scrollContainer (scroll)="onScroll()">
+              <div class="lesson-body" [innerHTML]="safeContent() || ''">
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Recursos">
+          <div class="tab-content">
+            @if (lessonData.resources && lessonData.resources.length > 0) {
+              <div class="resources-list">
+                @for (resource of lessonData.resources; track resource.id) {
+                  <div class="resource-card" (click)="onOpenResource(resource)">
+                    <mat-icon class="resource-icon">{{ getResourceIcon(resource.type) }}</mat-icon>
+                    <div class="resource-details">
+                      <span class="resource-title">{{ resource.title }}</span>
+                      <span class="resource-type">{{ getResourceTypeName(resource.type) }}</span>
+                      @if (resource.description) {
+                        <p class="resource-desc">{{ resource.description }}</p>
+                      }
+                    </div>
+                    <mat-icon class="open-icon">open_in_new</mat-icon>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="empty-state">
+                <mat-icon>attach_file</mat-icon>
+                <p>No hay recursos disponibles para esta lección</p>
+              </div>
+            }
+          </div>
+      </mat-tab>
+
+      <mat-tab label="Preguntas">
+        <div class="tab-content">
+          
+          <div class="ask-question-card">
+            <button class="ask-btn" (click)="showQuestionForm.set(true)">
+              <mat-icon>help_outline</mat-icon>
+              Hacer una pregunta sobre esta lección
+            </button>
+          </div>
+          
+          @if (showQuestionForm()) {
+            <div class="new-question-form">
+              <h3>
+                <mat-icon>question_answer</mat-icon>
+                Nueva pregunta
+              </h3>
+              
+              @if (isValidating() && !isAIThinking()) {
+                <div class="validating-indicator">
+                  <mat-spinner diameter="20"></mat-spinner>
+                  <span>Validando tu pregunta...</span>
+                </div>
+              }
+              
+              <textarea 
+                #questionTextarea
+                [(ngModel)]="newQuestion" 
+                placeholder="Escribe tu pregunta aquí. Sé específico para obtener mejores respuestas..."
+                rows="4"
+                [disabled]="isValidating() || isAIThinking() || isProcessingQuestion()">
+              </textarea>
+              
+              @if (isAIThinking()) {
+                <div class="ai-thinking-indicator">
+                  <mat-spinner diameter="20"></mat-spinner>
+                  <span>La IA está generando una respuesta sugerida...</span>
+                </div>
+              }
+              
+              <div class="form-actions">
+                <button class="cancel-btn" 
+                        (click)="showQuestionForm.set(false); newQuestion = ''; aiSuggestion.set(null); showAISuggestion.set(false)"
+                        [disabled]="isValidating() || isAIThinking() || isProcessingQuestion()">
+                  Cancelar
+                </button>
+
+                <button class="submit-btn" 
+                        (click)="onAskQuestionWithAI()" 
+                        [disabled]="!newQuestion.trim() || isValidating() || isAIThinking() || isProcessingQuestion()">
+                  
+                  @if (isValidating()) {
+                    <mat-spinner diameter="18"></mat-spinner>
+                    <span>Validando...</span>
+                  } @else if (isAIThinking()) {
+                    <mat-spinner diameter="18"></mat-spinner>
+                    <span>IA pensando...</span>
+                  } @else if (isProcessingQuestion()) {
+                    <mat-spinner diameter="18"></mat-spinner>
+                    <span>Procesando...</span>
+                  } @else {
+                    <mat-icon>send</mat-icon>
+                    <span>Publicar pregunta</span>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+          
+          @if (showAISuggestion() && aiSuggestion()) {
+            <div class="ai-suggestion-dialog">
+              <div class="ai-suggestion-header">
+                <mat-icon>smart_toy</mat-icon>
+                <h4>Sugerencia de IA</h4>
+              </div>
+              <div class="ai-suggestion-content">
+                <p>{{ aiSuggestion() }}</p>
+              </div>
+              <div class="ai-suggestion-actions">
+                <button class="accept-ai-btn" (click)="acceptAISuggestion()">
+                  <mat-icon>check_circle</mat-icon>
+                  Usar esta respuesta
+                </button>
+                <button class="reject-ai-btn" (click)="rejectAISuggestion()">
+                  <mat-icon>edit</mat-icon>
+                  Escribir mi respuesta
+                </button>
+              </div>
+            </div>
+          }
+          
+          @if ((lessonData.questions?.length || 0) > 0) {
+            <div class="questions-filters">
+              <button 
+                [class.active]="questionFilter() === 'all'"
+                (click)="questionFilter.set('all')">
+                <mat-icon>list</mat-icon>
+                Todas ({{ lessonData.questions?.length }})
+              </button>
+              <button 
+                [class.active]="questionFilter() === 'unresolved'"
+                (click)="questionFilter.set('unresolved')">
+                <mat-icon>pending</mat-icon>
+                Sin resolver
+              </button>
+              <button 
+                [class.active]="questionFilter() === 'resolved'"
+                (click)="questionFilter.set('resolved')">
+                <mat-icon>check_circle</mat-icon>
+                Resueltas
+              </button>
+            </div>
+          }
+          
+          @if (getFilteredQuestions().length > 0) {
+            <div class="questions-list">
+              @for (question of getFilteredQuestions(); track question.id) {
+                <div class="question-card" [class.resolved]="question.resolved">
+                  
+                  <div class="question-header">
+                    <div class="question-author">
+                      <mat-icon>person_outline</mat-icon>
+                      <strong>{{ question.author }}</strong>
+                      <span class="question-date">{{ question.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+                    </div>
+                    <div class="question-status">
+                      @if (question.resolved) {
+                        <span class="resolved-badge">
+                          <mat-icon>check_circle</mat-icon>
+                          Resuelta por IA
+                        </span>
+                      } @else {
+                        <span class="unresolved-badge">
+                          <mat-icon>pending</mat-icon>
+                          Pendiente
+                        </span>
+                      }
+                    </div>
+                  </div>
+                  
+                  <div class="question-content">
+                    <p>{{ question.content }}</p>
+                  </div>
+                  
+                  <div class="question-actions">
+                    <button (click)="isAnswering.set(isAnswering() === question.id ? null : question.id)" 
+                            class="action-btn answer-btn">
+                      <mat-icon>reply</mat-icon>
+                      Responder
+                    </button>
+                    
+                    @if (!question.resolved && isCurrentUser(question.authorId)) {
+                      <button (click)="onResolveQuestion(question.id)" class="action-btn resolve-btn">
+                        <mat-icon>check_circle_outline</mat-icon>
+                        Marcar resuelta
+                      </button>
+                    }
+                    
+                    @if (isCurrentUser(question.authorId)) {
+                      <button (click)="onDeleteComment(question.id, true)" class="action-btn delete-btn">
+                        <mat-icon>delete_outline</mat-icon>
+                        Eliminar
+                      </button>
+                    }
+                  </div>
+                  
+                  @if (isAnswering() === question.id) {
+                    <div class="answer-form">
+                      <textarea 
+                        [(ngModel)]="newReply" 
+                        placeholder="Escribe tu respuesta..." 
+                        rows="3">
+                      </textarea>
+                      <div class="answer-actions">
+                        <button class="cancel-btn" (click)="isAnswering.set(null); newReply = ''">Cancelar</button>
+                        <button class="submit-btn" (click)="onAnswerQuestion(question.id)" 
+                                [disabled]="!newReply.trim()">
+                          <mat-icon>send</mat-icon>
+                          Responder
+                        </button>
+                      </div>
+                    </div>
+                  }
+                  
+                  @if (question.replies && question.replies.length > 0) {
+                    <div class="replies-list">
+                      @for (reply of question.replies; track reply.id) {
+                        <div class="reply-card" [class.ai-reply]="reply.author === 'Asistente IA'">
+                          <div class="reply-header">
+                            <mat-icon>{{ reply.author === 'Asistente IA' ? 'smart_toy' : 'reply' }}</mat-icon>
+                            <strong>{{ reply.author }}</strong>
+                            <span>{{ reply.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+                            @if (isCurrentUser(reply.authorId)) {
+                              <button (click)="onDeleteComment(reply.id, false, question.id)" 
+                                      class="delete-reply-btn">
+                                <mat-icon>close</mat-icon>
+                              </button>
+                            }
+                          </div>
+                          <p [innerHTML]="reply.content"></p>
+                        </div>
+                      }
+                    </div>
+                  }
+                  
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="empty-state">
+              <mat-icon>forum</mat-icon>
+              <p>No hay preguntas aún. ¡Sé el primero en preguntar!</p>
+            </div>
+          }
+          
+        </div>
+      </mat-tab>
+        
+        <mat-tab label="Contribuciones">
+          <div class="tab-content">
+            
+            <div class="contributions-toolbar">
+              <button class="download-all-pdf-btn" (click)="downloadAllContributionsPDF()" matTooltip="Descargar todas las contribuciones en PDF">
+                <mat-icon>picture_as_pdf</mat-icon>
+                <span>Descargar todas PDF</span>
+              </button>
+            </div>
+            
+            <div class="add-contribution">
+              <select [(ngModel)]="newContributionType">
+                <option value="suggestion">💡 Sugerencia</option>
+                <option value="correction">🐛 Corrección</option>
+                <option value="edit">✏️ Edición</option>
+              </select>
+              
+              <textarea 
+                #contributionTextarea
+                [(ngModel)]="newContribution" 
+                placeholder="Escribe tu contribución aquí. Sé específico para mejorar la lección..." 
+                rows="3">
+              </textarea>
+              
+              @if (isContributionAIThinking()) {
+                <div class="ai-thinking-indicator">
+                  <mat-spinner diameter="20"></mat-spinner>
+                  <span>La IA está mejorando tu contribución...</span>
+                </div>
+              }
+              
+              @if (showContributionAISuggestion() && aiContributionSuggestion()) {
+                <div class="ai-suggestion-dialog">
+                  <div class="ai-suggestion-header">
+                    <mat-icon>smart_toy</mat-icon>
+                    <h4>Mejora sugerida por IA</h4>
+                  </div>
+                  <div class="ai-suggestion-content">
+                    <p>{{ aiContributionSuggestion() }}</p>
+                  </div>
+                  <div class="ai-suggestion-actions">
+                    <button class="accept-ai-btn" (click)="onSubmitContributionWithAI()">
+                      <mat-icon>check_circle</mat-icon>
+                      Usar versión IA
+                    </button>
+                    <button class="reject-ai-btn" (click)="rejectContributionAISuggestion()">
+                      <mat-icon>edit</mat-icon>
+                      Usar mi versión
+                    </button>
+                  </div>
+                </div>
+              }
+              
+              <button (click)="onSubmitContributionWithAI()" 
+                      [disabled]="!newContribution.trim() || isContributionAIThinking()">
+                @if (isContributionAIThinking()) {
+                  <mat-spinner diameter="18"></mat-spinner>
+                  <span>Procesando...</span>
+                } @else {
+                  <mat-icon>edit_note</mat-icon>
+                  <span>Enviar contribución</span>
+                }
+              </button>
+            </div>
+            
+            @if (lessonData.contributions && lessonData.contributions.length > 0) {
+              <div class="contributions-list">
+                @for (contribution of lessonData.contributions; track contribution.id) {
+                  <div class="contribution-card" 
+                      [class.approved]="contribution.status === 'approved'" 
+                      [class.rejected]="contribution.status === 'rejected'"
+                      [class.pending]="contribution.status === 'pending'">
+                    <div class="contribution-header">
+                      <div class="contribution-info">
+                        <mat-icon>{{ getContributionIcon(contribution.type) }}</mat-icon>
+                        <strong>{{ contribution.author }}</strong>
+                        <span class="badge" [class.approved]="contribution.status === 'approved'">
+                          {{ contribution.status === 'approved' ? 'Aprobada' : 
+                            contribution.status === 'rejected' ? 'Rechazada' : 'Pendiente' }}
+                        </span>
+                      </div>
+                      <div class="contribution-actions">
+                        <button class="download-pdf-btn" (click)="downloadSelectedContributionPDF(contribution)" matTooltip="Descargar esta contribución en PDF">
+                          <mat-icon>picture_as_pdf</mat-icon>
+                        </button>
+                        @if (isCurrentUser(contribution.authorId)) {
+                          <button class="delete-contribution-btn" (click)="onDeleteContribution(contribution.id)" matTooltip="Eliminar contribución">
+                            <mat-icon>delete_outline</mat-icon>
+                          </button>
+                        }
+                      </div>
+                    </div>
+                    <p>{{ contribution.content }}</p>
+                    <small>{{ contribution.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="empty-state">
+                <mat-icon>edit_note</mat-icon>
+                <p>No hay contribuciones. ¡Mejora esta lección con tus sugerencias!</p>
+              </div>
+            }
+          </div>
+        </mat-tab>
+                
+        <mat-tab label="Progreso">
+          <div class="tab-content">
+            @if (lessonData.progress) {
+              <div class="progress-container">
+                
+                <div class="progress-card">
+                  <h3>Estado de la lección</h3>
+                  <div class="status-badge" [class.completed]="lessonData.progress.status === 'completed'" [class.in_progress]="lessonData.progress.status === 'in_progress'" [class.not_started]="lessonData.progress.status === 'not_started'">
+                    <mat-icon>{{ getProgressIcon() }}</mat-icon>
+                    <span>{{ getProgressText() }}</span>
+                  </div>
+                </div>
+                
+                <div class="progress-card">
+                  <h3>Tiempo invertido</h3>
+                  <div class="time-display">
+                    <mat-icon>timer</mat-icon>
+                    <span>{{ formatTime(lessonData.progress.timeSpent) }}</span>
+                  </div>
+                </div>
+                
+                <div class="progress-card">
+                  <h3>Último acceso</h3>
+                  <div class="last-access">
+                    <mat-icon>calendar_today</mat-icon>
+                    <span>{{ lessonData.progress.lastAccess | date:'dd/MM/yyyy HH:mm' }}</span>
+                  </div>
+                </div>
+                
+                <div class="progress-card">
+                  <h3>¿Cómo te sientes con esta lección?</h3>
+                  <div class="motivation-buttons">
+                    <button (click)="setMotivation(1)" [class.active]="lessonData.progress.motivation === 1">
+                      😞 Muy difícil
+                    </button>
+                    <button (click)="setMotivation(2)" [class.active]="lessonData.progress.motivation === 2">
+                      😐 Difícil
+                    </button>
+                    <button (click)="setMotivation(3)" [class.active]="lessonData.progress.motivation === 3">
+                      🙂 Adecuado
+                    </button>
+                    <button (click)="setMotivation(4)" [class.active]="lessonData.progress.motivation === 4">
+                      😊 Fácil
+                    </button>
+                    <button (click)="setMotivation(5)" [class.active]="lessonData.progress.motivation === 5">
+                      🤩 Muy fácil
+                    </button>
+                  </div>
+                </div>
+                
+              </div>
+            } @else {
+              <div class="empty-state">
+                <mat-icon>bar_chart</mat-icon>
+                <p>Comienza la lección para ver tu progreso</p>
+              </div>
+            }
+          </div>
+        </mat-tab>
+        
+      </mat-tab-group>
+    </div>
+    
+    <div class="lesson-footer">
+      <button class="nav-btn" (click)="onPrevious()" [disabled]="!hasPrevious()">
+        <mat-icon>chevron_left</mat-icon>
+        <span>Anterior</span>
+      </button>
+      
+      <button class="complete-btn" (click)="onToggleComplete()" [class.completed]="isCompleted()">
+        <mat-icon>{{ isCompleted() ? 'check_circle' : 'check_circle_outline' }}</mat-icon>
+        <span>{{ isCompleted() ? 'Completada' : 'Marcar completada' }}</span>
+      </button>
+      
+      <button class="nav-btn" (click)="onNext()" [disabled]="!hasNext()">
+        <span>Siguiente</span>
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+
+    @if (lessonData.audioUrl && isContentTabSelected()) {
+      <div class="audio-player">
+        <div class="audio-icon" (click)="toggleAudioPlayer($event)">
+          <mat-icon>{{ isAudioPlaying ? 'volume_up' : 'headphones' }}</mat-icon>
+        </div>
+
+        <button class="restart-btn" (click)="restartAudio()" matTooltip="Reiniciar desde el principio">
+          <mat-icon>replay</mat-icon>
+        </button>
+
+        <audio #audioPlayer 
+              [src]="lessonData.audioUrl"
+              controls
+              (play)="onAudioPlay()"
+              (pause)="onAudioPause()"
+              (loadedmetadata)="onAudioLoaded()"
+              (timeupdate)="onAudioTimeUpdate()">
+          Tu navegador no soporta la reproducción de audio.
+        </audio>
+      </div>
+    }
+    
+  </div>
+} @else {
+  <div class="loading-state">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Cargando lección...</p>
+  </div>
+} -->
+
+
+
+
+
+
+@if (state.lesson(); as lessonData) {
+  <div class="lesson-viewer">
+    
+    <app-lesson-toolbar 
+      [lesson]="lessonData"
+      [progress]="state.scrollProgress()"
+      [isCompleted]="state.isCompleted()"
+      [isContentTabSelected]="state.isContentTabSelected()"
+      (onBack)="onBack()" />
+    
+    <div class="lesson-tabs-container">
+      <mat-tab-group class="full-height-tabs" (selectedTabChange)="onTabChange($event)">
+        
+        <mat-tab label="Contenido">
+          <div class="tab-content">
+            <app-lesson-content 
+              [content]="lessonData.content"
+              (scrollProgress)="onScrollProgress($event)" />
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Recursos">
+          <div class="tab-content">
+            <app-lesson-resources [resources]="lessonData.resources || []" />
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Preguntas">
+          <div class="tab-content">
+            <app-lesson-questions 
+              [questions]="lessonData.questions || []"
+              [currentUserId]="state.currentUserId() ?? 0"
+              [currentUserRole]="state.currentUserRole()"
+              [pageId]="lessonData.id"
+              [lessonTitle]="lessonData.title"
+              [isAIThinking]="state.isAIThinking()"
+              [isValidating]="state.isValidating()"
+              [isProcessing]="state.isValidating()"
+              [aiSuggestion]="state.aiSuggestion()"
+              [showAISuggestion]="state.showAISuggestion()"
+              (onAskQuestion)="onAskQuestionWithAI($event)"
+              (onAnswerQuestion)="onAnswerQuestion($event)"
+              (onResolveQuestion)="onResolveQuestion($event)"
+              (onDeleteQuestion)="onDeleteQuestion($event)"
+              (onDeleteAnswer)="onDeleteAnswer($event)"
+              (onAcceptAISuggestion)="acceptAISuggestion()"
+              (onRejectAISuggestion)="rejectAISuggestion()"
+              (onEditRejectedQuestion)="editRejectedQuestion()" />
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Contribuciones">
+          <div class="tab-content">
+            <!-- <app-lesson-contributions 
+              [contributions]="lessonData.contributions || []"
+              [currentUserId]="state.currentUserId() ?? 0"
+              [isProcessing]="state.isContributionAIThinking()"
+              (onAddContribution)="onAddContribution($event)"
+              (onDeleteContribution)="onDeleteContribution($event)"
+              (onDownloadPDF)="onDownloadAllContributions()"
+              (onDownloadSinglePDF)="onDownloadSingleContribution($event)" /> -->
+               <app-lesson-contributions 
+                [contributions]="lessonData.contributions || []"
+                [currentUserId]="state.currentUserId() ?? 0"
+                [isProcessing]="state.isSaving()"
+                [isAIThinking]="state.isAIThinking()"
+                [isValidating]="state.isValidating()"
+                [aiSuggestion]="state.aiSuggestion()"
+                [showAISuggestion]="state.showAISuggestion()"
+                (onAddContribution)="onAddContributionWithAI($event)"
+                (onDeleteContribution)="onDeleteContribution($event)"
+                (onDownloadPDF)="onDownloadAllContributions()"
+                (onDownloadSinglePDF)="onDownloadSingleContribution($event)" />
+          </div>
+        </mat-tab>
+        
+        <mat-tab label="Progreso">
+          <div class="tab-content">
+            @if (lessonData.progress) {
+              <app-lesson-progress 
+                [progress]="lessonData.progress"
+                (onMotivationChange)="setMotivation($event)" />
+            } @else {
+              <div class="empty-state">
+                <mat-icon>bar_chart</mat-icon>
+                <p>Comienza la lección para ver tu progreso</p>
+              </div>
+            }
+          </div>
+        </mat-tab>
+        
+      </mat-tab-group>
+    </div>
+    
+    <app-lesson-footer 
+      [hasPrevious]="state.hasPrevious()"
+      [hasNext]="state.hasNext()"
+      [isCompleted]="state.isCompleted()"
+      (onPrevious)="onPrevious()"
+      (onNext)="onNext()"
+      (onToggleComplete)="onToggleComplete()" />
+    
+    @if (lessonData.audioUrl && state.isContentTabSelected()) {
+      <app-lesson-audio [audioUrl]="lessonData.audioUrl" />
+    }
+    
+  </div>
+} @else {
+  <div class="loading-state">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Cargando lección...</p>
+  </div>
+}

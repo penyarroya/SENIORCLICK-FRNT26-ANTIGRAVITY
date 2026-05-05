@@ -1,0 +1,33 @@
+// // Este estilo solo afectará a este componente y a nadie más
+// .table-card {
+//   border: 2px solid gold !important; // Por si quieres resaltar esta tabla sobre las demás
+// }
+
+/* Borde dorado (opcional, solo para depuración) */
+.table-card {
+  border: 2px solid gold !important;
+}
+
+/* Fuerza la altura del componente restando navbar y footer */
+:host {
+  display: flex;
+  flex-direction: column;
+  /* Ajusta las alturas según tus medidas reales */
+  height: calc(100vh - 64px - 36px);
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Refuerzo para el contenedor interno (complementa los estilos globales) */
+.maintenance-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+

@@ -1,0 +1,180 @@
+<div class="auth-page-wrapper">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+  <div class="auth-card-container" [class.is-flipped]="isVerifying()">
+    
+    <mat-card class="auth-card">
+      <mat-card-header>
+        <div class="auth-header-content">
+          <h1 class="auth-main-title">Senior<span>Click</span></h1>
+          <p class="auth-welcome-text">Crea tu cuenta para empezar</p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form-layout">
+          
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Nombre de Usuario</mat-label>
+            <input matInput formControlName="fullName" placeholder="Ej. juanperez123" appAutoFocus #userInput>
+            <mat-icon matSuffix>account_circle</mat-icon>
+            <mat-hint align="end">{{userInput.value.length}} / 20</mat-hint>
+            
+            @if (registerForm.get('fullName')?.hasError('required') && registerForm.get('fullName')?.touched) {
+              <mat-error>El nombre de usuario es necesario</mat-error>
+            }
+            @if (registerForm.get('fullName')?.hasError('minlength') && registerForm.get('fullName')?.touched) {
+              <mat-error>Mínimo <strong>3 caracteres</strong></mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Correo Electrónico</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="ejemplo@correo.com">
+            <mat-icon matSuffix>alternate_email</mat-icon>
+            <mat-hint>Enviaremos un código de verificación</mat-hint>
+            
+            @if (registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched) {
+              <mat-error>El correo es obligatorio</mat-error>
+            }
+            @if (registerForm.get('email')?.hasError('pattern') && registerForm.get('email')?.touched) {
+              <mat-error>Formato inválido (ej: falta el <strong>.com</strong>)</mat-error>
+            }
+            @if (registerForm.get('email')?.hasError('email') && !registerForm.get('email')?.hasError('pattern') && registerForm.get('email')?.touched) {
+              <mat-error>Introduce un correo válido</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Contraseña</mat-label>
+            <input matInput #passwordInput formControlName="password" [type]="hidePassword() ? 'password' : 'text'">
+            <button mat-icon-button matSuffix (click)="togglePassword()" type="button" tabindex="-1">
+              <mat-icon>{{hidePassword() ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-hint align="end">{{passwordInput.value.length}} / 9 mín.</mat-hint>
+            
+            @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+              <mat-error>La contraseña no es segura</mat-error>
+            }
+          </mat-form-field>
+
+          @if (registerForm.get('password')?.dirty) {
+            <div class="password-hints-box fade-in">
+              <div class="hint-item" [class.met]="registerForm.get('password')?.value?.length >= 9">
+                <mat-icon>{{ registerForm.get('password')?.value?.length >= 9 ? 'check_circle' : 'cancel' }}</mat-icon>
+                <span>Mínimo 9 caracteres</span>
+              </div>
+              <div class="hint-item" [class.met]="!registerForm.get('password')?.hasError('pattern')">
+                <mat-icon>{{ !registerForm.get('password')?.hasError('pattern') ? 'check_circle' : 'cancel' }}</mat-icon>
+                <span>Mayúscula, número y símbolo</span>
+              </div>
+            </div>
+          }
+
+          <div class="name-row-layout">
+            <mat-form-field appearance="outline" class="custom-field">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="firstName" placeholder="Nombre">
+              <mat-icon matSuffix>face</mat-icon>
+              @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
+                <mat-error>Obligatorio</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="custom-field">
+              <mat-label>Apellidos</mat-label>
+              <input matInput formControlName="lastName" placeholder="Apellidos">
+              <mat-icon matSuffix>badge</mat-icon>
+              @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
+                <mat-error>Obligatorio</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="auth-footer-actions">
+            
+            @if (errorMessage()) {
+              <div class="error-banner fade-in">
+                <mat-icon>error</mat-icon>
+                <span>{{ errorMessage() }}</span>
+              </div>
+            }
+
+            <div class="auth-action-row">
+              <button mat-flat-button type="button" routerLink="/login" class="btn-back-secondary">
+                VOLVER
+              </button>
+              <button mat-flat-button type="submit" 
+                      class="btn-submit-primary" 
+                      [disabled]="registerForm.invalid || isLoading()">
+                <div class="btn-content">
+                  @if (isLoading()) {
+                    <mat-spinner diameter="24" color="accent"></mat-spinner>
+                    <span>REGISTRANDO...</span>
+                  } @else {
+                    <span>REGISTRAR</span>
+                  }
+                </div>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="auth-footer-area">
+          <div class="auth-divider"></div>
+          <p class="auth-register-info">
+            ¿Ya tienes cuenta? <a routerLink="/login" class="auth-link-highlight">Inicia sesión aquí</a>
+          </p>
+
+          <div class="auth-legal-links">
+            <a routerLink="/privacy">Privacidad</a>
+            <span class="auth-bullet">•</span>
+            <a routerLink="/terms">Condiciones</a>
+            <span class="auth-bullet">•</span>
+            <a routerLink="/help">Ayuda</a>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="auth-card auth-card-back">
+      <mat-card-header>
+        <div class="auth-header-content">
+          <h1 class="auth-main-title">Verifica tu <span>Cuenta</span></h1>
+          <p class="auth-welcome-text">Código enviado a tu email</p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="verification-container">
+          <div class="timer-display" [class.low-time]="timerSeconds() < 30">
+            <mat-icon>timer</mat-icon>
+            {{ formattedTime() }}
+          </div>
+
+          <mat-form-field appearance="outline" class="custom-field otp-input">
+            <mat-label>Código de 6 dígitos</mat-label>
+            <input matInput #otpInput type="text" inputmode="numeric" maxlength="6" 
+                   placeholder="000000" (input)="onOtpChange($event)">
+            <mat-icon matSuffix>lock_reset</mat-icon>
+            <mat-hint align="end">{{otpInput.value.length}} / 6</mat-hint>
+          </mat-form-field>
+
+          <p class="otp-info-text">El código expirará pronto. Revisa tu bandeja de entrada.</p>
+
+          <div class="auth-action-row">
+            <button mat-flat-button type="button" (click)="resetVerification()" class="btn-back-secondary">
+              ATRÁS
+            </button>
+            <button mat-flat-button class="btn-submit-primary" 
+                    [disabled]="verificationCode().length < 6 || timerSeconds() === 0 || isLoading()"
+                    (click)="verifyCode()">
+              {{ isLoading() ? 'VALIDANDO...' : 'VERIFICAR' }}
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div> 
+</div>

@@ -1,0 +1,627 @@
+<!-- <div class="academic-shell">
+  
+  @if (isInitialLoad()) {
+    <div class="loading-screen">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando contenidos...</p>
+    </div>
+  } @else {
+    
+    <mat-toolbar class="top-bar mat-elevation-z2">
+      
+      <div class="toolbar-left">
+        <button class="btn-volver" (click)="volver()" matTooltip="Volver a proyectos">
+          <mat-icon>arrow_back</mat-icon>
+          <span class="hide-mobile">Volver</span>
+        </button>
+
+        <button class="menu-burger-btn" (click)="drawer.toggle()" matTooltip="Menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="ubicacion hide-tablet">
+          <span class="brand">Proyecto</span>
+          <span class="project-name">{{ projectTitle() }}</span>
+        </div>
+      </div>
+
+      <div class="toolbar-center"></div>
+
+      <div class="toolbar-right">
+        <div class="progreso-container hide-mobile">
+          <div class="progreso-info">
+            <span>{{ progresoGeneral() }}% completado</span>
+          </div>
+          <progress [value]="progresoGeneral()" max="100"></progress>
+        </div>
+
+        @if (collections().length > 0) {
+          <div class="collection-menu-wrapper">
+            <button 
+              class="collection-menu-btn" 
+              [matMenuTriggerFor]="collectionMenu"
+              matTooltip="Seleccionar colección"
+              matTooltipPosition="below">
+              <mat-icon>collections_bookmark</mat-icon>
+            </button>
+
+            <mat-menu #collectionMenu="matMenu" class="collection-menu-panel">
+              @for (col of collections(); track col.id) {
+                <button 
+                  mat-menu-item 
+                  (click)="seleccionarColeccionManual(col)">
+                  <mat-icon>{{ col === (coleccionActiva() || collections()[0]) ? 'check_circle' : 'library_books' }}</mat-icon>
+                  <span>{{ col.name }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+
+        @if (recursosPagina().length > 0) {
+          <div class="recursos-menu">
+            <button mat-icon-button [matMenuTriggerFor]="recursosMenu" matTooltip="Ver recursos disponibles">
+              <mat-icon>attach_file</mat-icon>
+              <span class="recursos-badge">{{ recursosPagina().length }}</span>
+            </button>
+
+            <mat-menu #recursosMenu="matMenu">
+              @for (recurso of recursosPagina(); track recurso.id) {
+                <button mat-menu-item (click)="abrirRecurso(recurso)">
+                  <mat-icon>{{ getIconoRecursoMaterial(recurso.tipo) }}</mat-icon>
+                  <span>{{ recurso.titulo }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+      </div>
+    </mat-toolbar>
+
+    <mat-drawer-container class="academic-container" [hasBackdrop]="false">
+      
+      <mat-drawer #drawer 
+                  mode="side" 
+                  [opened]="sidebarAbierta()" 
+                  class="academic-sidebar">
+        
+        <div class="sidebar-header">
+         
+         <div class="sidebar-header-top">
+            <div class="sidebar-header-info">
+              <h3 class="section-title">Colección</h3>
+              @if (coleccionActiva(); as coleccion) {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>collections_bookmark</mat-icon>
+                  <span>{{ coleccion.name }}</span>
+                </p>
+              } @else {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>info</mat-icon>
+                  <span>Selecciona una colección</span>
+                </p>
+              }
+            </div>
+          </div>
+          
+          
+          @if (temas().length > 0) {
+            <div class="tema-selector-wrapper">
+              <h3 class="section-title">Temas</h3>
+              <button 
+                class="tema-selector-btn" 
+                [matMenuTriggerFor]="temaMenu"
+                matTooltip="Filtrar por tema">
+                <mat-icon>filter_list</mat-icon>
+                <span>{{ (temaSeleccionado()?.title) || 'Todos los temas' }}</span>
+                <mat-icon class="arrow-icon">arrow_drop_down</mat-icon>
+              </button>
+              
+              <mat-menu #temaMenu="matMenu" class="tema-menu-panel" (mouseleave)="onMouseLeaveMenu()">
+
+                <button mat-menu-item (click)="resetearSeleccion()">
+                  <mat-icon>list_alt</mat-icon>
+                  <span>Todos los temas</span>
+                </button>
+                
+                @for (tema of temas(); track tema.id) {
+                  <button mat-menu-item 
+                          [matMenuTriggerFor]="subtemaMenu"
+                          (click)="seleccionarTemaPermanente(tema)"
+                          (mouseenter)="seleccionarTemaTemporal(tema)">
+                    <mat-icon>{{ tema.id === temaSeleccionado()?.id ? 'check_circle' : 'menu_book' }}</mat-icon>
+                    <span>{{ tema.title }}</span>
+                    <mat-icon class="submenu-arrow">chevron_right</mat-icon>
+                  </button>
+                  
+                  <mat-menu #subtemaMenu="matMenu" class="subtema-menu-panel"
+                            (mouseenter)="cancelarRestauracion()">
+                    @for (subtema of getSubtemas(tema.id); track subtema.id) {
+                      <button mat-menu-item (click)="seleccionarSubtema(subtema.id, drawer)">
+                        <mat-icon>{{ subtemaActivo() === subtema.id ? 'play_arrow' : 'radio_button_unchecked' }}</mat-icon>
+                        <span>{{ subtema.title }}</span>
+                      </button>
+                    }
+                    
+                    @if (getSubtemas(tema.id).length === 0) {
+                      <button mat-menu-item disabled>
+                        <mat-icon>info</mat-icon>
+                        <span>No hay subtemas</span>
+                      </button>
+                    }
+                  </mat-menu>
+                }
+              </mat-menu>
+            </div>
+          }
+
+          @if (subtemaActivo() && paginasDelSubtema().length > 0) {
+            <div class="pages-sidebar-accordion">
+              <h4 class="pages-header">
+                <mat-icon class="pages-icon">menu_book</mat-icon>
+                {{ subtemaActual()?.title }}
+              </h4>
+
+              <mat-accordion [multi]="true" displayMode="flat">
+                @for (pagina of paginasDelSubtema(); track pagina.id; let i = $index) {
+                  <mat-expansion-panel 
+                    class="mat-elevation-z0"
+                    [expanded]="paginaActiva()?.id === pagina.id"
+                    (opened)="seleccionarPagina(pagina.id)">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        <mat-icon class="header-icon">
+                          {{ pagina.completada ? 'check_circle' : 'description' }}
+                        </mat-icon>
+                        <span class="page-number">Página {{ i + 1 }}</span>
+                        <strong>{{ pagina.title }}</strong>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                  </mat-expansion-panel>
+                }
+              </mat-accordion>
+            </div>
+          }
+        </div>
+      </mat-drawer>
+
+      
+      <mat-drawer-content class="academic-content">
+        <main class="content-wrapper">
+          <article class="content-container">
+            
+            <router-outlet></router-outlet>
+            
+          </article>
+        </main>
+      </mat-drawer-content>
+
+    </mat-drawer-container>
+  }
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="academic-shell">
+  
+  @if (isInitialLoad()) {
+    <div class="loading-screen">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando contenidos...</p>
+    </div>
+  } @else {
+    
+    <mat-toolbar class="top-bar mat-elevation-z2">
+      
+      <div class="toolbar-left">
+        <button class="btn-volver" (click)="volver()" matTooltip="Volver a proyectos">
+          <mat-icon>arrow_back</mat-icon>
+          <span class="hide-mobile">Volver</span>
+        </button>
+
+        <button class="menu-burger-btn" (click)="drawer.toggle()" matTooltip="Menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="ubicacion hide-tablet">
+          <span class="brand">Proyecto</span>
+          <span class="project-name">{{ projectTitle() }}</span>
+        </div>
+      </div>
+
+      <div class="toolbar-center"></div>
+
+      <div class="toolbar-right">
+        <div class="progreso-container hide-mobile">
+          <div class="progreso-info">
+            <span>{{ progresoGeneral() }}% completado</span>
+          </div>
+          <progress [value]="progresoGeneral()" max="100"></progress>
+        </div>
+
+        @if (collections().length > 0) {
+          <div class="collection-menu-wrapper">
+            <button 
+              class="collection-menu-btn" 
+              [matMenuTriggerFor]="collectionMenu"
+              matTooltip="Seleccionar colección"
+              matTooltipPosition="below">
+              <mat-icon>collections_bookmark</mat-icon>
+            </button>
+
+            <mat-menu #collectionMenu="matMenu" class="collection-menu-panel">
+              @for (col of collections(); track col.id) {
+                <button 
+                  mat-menu-item 
+                  (click)="seleccionarColeccionManual(col)">
+                  <mat-icon>{{ col === (coleccionActiva() || collections()[0]) ? 'check_circle' : 'library_books' }}</mat-icon>
+                  <span>{{ col.name }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+
+        @if (recursosPagina().length > 0) {
+          <div class="recursos-menu">
+            <button mat-icon-button [matMenuTriggerFor]="recursosMenu" matTooltip="Ver recursos disponibles">
+              <mat-icon>attach_file</mat-icon>
+              <span class="recursos-badge">{{ recursosPagina().length }}</span>
+            </button>
+
+            <mat-menu #recursosMenu="matMenu">
+              @for (recurso of recursosPagina(); track recurso.id) {
+                <button mat-menu-item (click)="abrirRecurso(recurso)">
+                  <mat-icon>{{ getIconoRecursoMaterial(recurso.tipo) }}</mat-icon>
+                  <span>{{ recurso.titulo }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+      </div>
+    </mat-toolbar>
+
+    <mat-drawer-container class="academic-container" [hasBackdrop]="false">
+      
+      <mat-drawer #drawer 
+                  mode="side" 
+                  [opened]="sidebarAbierta()" 
+                  class="academic-sidebar">
+        
+        <div class="sidebar-header">
+         
+         <div class="sidebar-header-top">
+            <div class="sidebar-header-info">
+              <h3 class="section-title">Colección</h3>
+              @if (coleccionActiva(); as coleccion) {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>collections_bookmark</mat-icon>
+                  <span>{{ coleccion.name }}</span>
+                </p>
+              } @else {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>info</mat-icon>
+                  <span>Selecciona una colección</span>
+                </p>
+              }
+            </div>
+          </div>
+          
+          
+          @if (temas().length > 0) {
+            <div class="tema-selector-wrapper">
+              <h3 class="section-title">Temas</h3>
+              <button 
+                class="tema-selector-btn" 
+                [matMenuTriggerFor]="temaMenu"
+                matTooltip="Filtrar por tema">
+                <mat-icon>filter_list</mat-icon>
+                <span>{{ (temaSeleccionado()?.title) || 'Todos los temas' }}</span>
+                <mat-icon class="arrow-icon">arrow_drop_down</mat-icon>
+              </button>
+              
+              <mat-menu #temaMenu="matMenu" class="tema-menu-panel" (mouseleave)="onMouseLeaveMenu()">
+
+                <button mat-menu-item (click)="resetearSeleccion()">
+                  <mat-icon>list_alt</mat-icon>
+                  <span>Todos los temas</span>
+                </button>
+                
+                @for (tema of temas(); track tema.id) {
+                  <button mat-menu-item 
+                          [matMenuTriggerFor]="subtemaMenu"
+                          (click)="seleccionarTemaPermanente(tema)"
+                          (mouseenter)="seleccionarTemaTemporal(tema)">
+                    <mat-icon>{{ tema.id === temaSeleccionado()?.id ? 'check_circle' : 'menu_book' }}</mat-icon>
+                    <span>{{ tema.title }}</span>
+                    <mat-icon class="submenu-arrow">chevron_right</mat-icon>
+                  </button>
+                  
+                  <mat-menu #subtemaMenu="matMenu" class="subtema-menu-panel"
+                            (mouseenter)="cancelarRestauracion()">
+                    @for (subtema of getSubtemas(tema.id); track subtema.id) {
+                      <button mat-menu-item (click)="seleccionarSubtema(subtema.id, drawer)">
+                        <mat-icon>{{ subtemaActivo() === subtema.id ? 'play_arrow' : 'radio_button_unchecked' }}</mat-icon>
+                        <span>{{ subtema.title }}</span>
+                      </button>
+                    }
+                    
+                    @if (getSubtemas(tema.id).length === 0) {
+                      <button mat-menu-item disabled>
+                        <mat-icon>info</mat-icon>
+                        <span>No hay subtemas</span>
+                      </button>
+                    }
+                  </mat-menu>
+                }
+              </mat-menu>
+            </div>
+          }
+
+          @if (subtemaActivo() && paginasDelSubtema().length > 0) {
+            <div class="pages-sidebar-accordion">
+              <h4 class="pages-header">
+                <mat-icon class="pages-icon">menu_book</mat-icon>
+                {{ subtemaActual()?.title }}
+              </h4>
+
+              <mat-accordion [multi]="true" displayMode="flat">
+                @for (pagina of paginasDelSubtema(); track pagina.id; let i = $index) {
+                  <mat-expansion-panel 
+                    class="mat-elevation-z0"
+                    [expanded]="paginaActiva()?.id === pagina.id"
+                    (opened)="seleccionarPagina(pagina.id)">
+                    
+                    <mat-expansion-panel-header (click)="onClickPagina(pagina.id, $event)">
+                      <mat-panel-title>
+                        <mat-icon class="header-icon">
+                          {{ pagina.completada ? 'check_circle' : 'description' }}
+                        </mat-icon>
+                        <span class="page-number">Página {{ i + 1 }}</span>
+                        <strong>{{ pagina.title }}</strong>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    
+                  </mat-expansion-panel>
+                }
+              </mat-accordion>
+
+            </div>
+          }
+        </div>
+      </mat-drawer>
+
+      <mat-drawer-content class="academic-content">
+        <main class="content-wrapper">
+          <article class="content-container">
+            <router-outlet></router-outlet>
+          </article>
+        </main>
+      </mat-drawer-content>
+
+    </mat-drawer-container>
+  }
+</div> -->
+
+
+
+
+
+
+
+
+<div class="academic-shell">
+  
+  @if (isInitialLoad()) {
+    <div class="loading-screen">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Cargando contenidos...</p>
+    </div>
+  } @else {
+    
+    <mat-toolbar class="top-bar mat-elevation-z2">
+      
+      <div class="toolbar-left">
+        <button class="btn-volver" (click)="volver()" matTooltip="Volver a proyectos">
+          <mat-icon>arrow_back</mat-icon>
+          <span class="hide-mobile">Volver</span>
+        </button>
+
+        <button class="menu-burger-btn" (click)="drawer.toggle()" matTooltip="Menú">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="ubicacion hide-tablet">
+          <span class="brand">Proyecto</span>
+          <span class="project-name">{{ projectTitle() }}</span>
+        </div>
+      </div>
+
+      <div class="toolbar-center"></div>
+
+      <div class="toolbar-right">
+        <div class="progreso-container hide-mobile">
+          <div class="progreso-info">
+            <span>{{ progresoGeneral() }}% completado</span>
+          </div>
+          <progress [value]="progresoGeneral()" max="100"></progress>
+        </div>
+
+        @if (collections().length > 0) {
+          <div class="collection-menu-wrapper">
+            <button 
+              class="collection-menu-btn" 
+              [matMenuTriggerFor]="collectionMenu"
+              matTooltip="Seleccionar colección"
+              matTooltipPosition="below">
+              <mat-icon>collections_bookmark</mat-icon>
+            </button>
+
+            <mat-menu #collectionMenu="matMenu" class="collection-menu-panel">
+              @for (col of collections(); track col.id) {
+                <button 
+                  mat-menu-item 
+                  (click)="seleccionarColeccionManual(col)">
+                  <mat-icon>{{ col === (coleccionActiva() || collections()[0]) ? 'check_circle' : 'library_books' }}</mat-icon>
+                  <span>{{ col.name }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+
+        @if (recursosPagina().length > 0) {
+          <div class="recursos-menu">
+            <button mat-icon-button [matMenuTriggerFor]="recursosMenu" matTooltip="Ver recursos disponibles">
+              <mat-icon>attach_file</mat-icon>
+              <span class="recursos-badge">{{ recursosPagina().length }}</span>
+            </button>
+
+            <mat-menu #recursosMenu="matMenu">
+              @for (recurso of recursosPagina(); track recurso.id) {
+                <button mat-menu-item (click)="abrirRecurso(recurso)">
+                  <mat-icon>{{ getIconoRecursoMaterial(recurso.tipo) }}</mat-icon>
+                  <span>{{ recurso.titulo }}</span>
+                </button>
+              }
+            </mat-menu>
+          </div>
+        }
+      </div>
+    </mat-toolbar>
+
+    <mat-drawer-container class="academic-container" [hasBackdrop]="false">
+      
+      <mat-drawer #drawer 
+                  mode="side" 
+                  [opened]="sidebarAbierta()" 
+                  class="academic-sidebar">
+        
+        <div class="sidebar-header">
+         
+         <div class="sidebar-header-top">
+            <div class="sidebar-header-info">
+              <h3 class="section-title">Colección</h3>
+              @if (coleccionActiva(); as coleccion) {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>collections_bookmark</mat-icon>
+                  <span>{{ coleccion.name }}</span>
+                </p>
+              } @else {
+                <p class="coleccion-activa-nombre">
+                  <mat-icon>info</mat-icon>
+                  <span>Selecciona una colección</span>
+                </p>
+              }
+            </div>
+          </div>
+          
+          
+          @if (temas().length > 0) {
+            <div class="tema-selector-wrapper">
+              <h3 class="section-title">Temas</h3>
+              <button 
+                class="tema-selector-btn" 
+                [matMenuTriggerFor]="temaMenu"
+                matTooltip="Filtrar por tema">
+                <mat-icon>filter_list</mat-icon>
+                <span>{{ (temaSeleccionado()?.title) || 'Todos los temas' }}</span>
+                <mat-icon class="arrow-icon">arrow_drop_down</mat-icon>
+              </button>
+              
+              <mat-menu #temaMenu="matMenu" class="tema-menu-panel" (mouseleave)="onMouseLeaveMenu()">
+
+                <button mat-menu-item (click)="resetearSeleccion()">
+                  <mat-icon>list_alt</mat-icon>
+                  <span>Todos los temas</span>
+                </button>
+                
+                @for (tema of temas(); track tema.id) {
+                  <button mat-menu-item 
+                          [matMenuTriggerFor]="subtemaMenu"
+                          (click)="seleccionarTemaPermanente(tema)"
+                          (mouseenter)="seleccionarTemaTemporal(tema)">
+                    <mat-icon>{{ tema.id === temaSeleccionado()?.id ? 'check_circle' : 'menu_book' }}</mat-icon>
+                    <span>{{ tema.title }}</span>
+                    <mat-icon class="submenu-arrow">chevron_right</mat-icon>
+                  </button>
+                  
+                  <mat-menu #subtemaMenu="matMenu" class="subtema-menu-panel"
+                            (mouseenter)="cancelarRestauracion()">
+                    @for (subtema of getSubtemas(tema.id); track subtema.id) {
+                      <button mat-menu-item (click)="seleccionarSubtema(subtema.id, drawer)">
+                        <mat-icon>{{ subtemaActivo() === subtema.id ? 'play_arrow' : 'radio_button_unchecked' }}</mat-icon>
+                        <span>{{ subtema.title }}</span>
+                      </button>
+                    }
+                    
+                    @if (getSubtemas(tema.id).length === 0) {
+                      <button mat-menu-item disabled>
+                        <mat-icon>info</mat-icon>
+                        <span>No hay subtemas</span>
+                      </button>
+                    }
+                  </mat-menu>
+                }
+              </mat-menu>
+            </div>
+          }
+
+          @if (subtemaActivo() && paginasDelSubtema().length > 0) {
+            <div class="pages-sidebar-accordion">
+              <h4 class="pages-header">
+                <mat-icon class="pages-icon">menu_book</mat-icon>
+                {{ subtemaActual()?.title }}
+              </h4>
+
+              <mat-accordion #accordion [multi]="true" displayMode="flat">
+                @for (pagina of paginasDelSubtema(); track pagina.id; let i = $index) {
+                  <mat-expansion-panel 
+                    class="mat-elevation-z0"
+                    [expanded]="paginaActiva()?.id === pagina.id"
+                    (opened)="seleccionarPagina(pagina.id)">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        <mat-icon class="header-icon">
+                          {{ pagina.completada ? 'check_circle' : 'description' }}
+                        </mat-icon>
+                        <span class="page-number">Página {{ i + 1 }}</span>
+                        <strong>{{ pagina.title }}</strong>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                  </mat-expansion-panel>
+                }
+              </mat-accordion>
+            </div>
+          }
+        </div>
+      </mat-drawer>
+
+      
+      <mat-drawer-content class="academic-content">
+        <main class="content-wrapper">
+          <article class="content-container">
+            
+            <router-outlet></router-outlet>
+            
+          </article>
+        </main>
+      </mat-drawer-content>
+
+    </mat-drawer-container>
+  }
+</div>

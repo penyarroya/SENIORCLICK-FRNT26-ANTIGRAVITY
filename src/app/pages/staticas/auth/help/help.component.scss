@@ -1,0 +1,149 @@
+@use '../../../../../styles/legal-layout' as ui;
+
+.auth-page-wrapper.help-theme-custom {
+  @include ui.legal-shared-styles;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  /* --- ELEVACIÓN CONSISTENTE --- */
+  padding-top: 5vh;
+  padding-bottom: 10vh; 
+  padding-left: 20px;
+  padding-right: 20px;
+  /* ------------------------------ */
+
+  .legal-card {
+    max-width: 1200px !important;
+    width: 95%;
+    /* Mantenemos el alto máximo para que el acordeón no empuje la tarjeta fuera de la pantalla */
+    max-height: 90vh; 
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(25px);
+    border-radius: 35px !important;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+
+    mat-card-header {
+      flex-shrink: 0;
+      padding: 20px !important;
+      mat-card-title {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #0c4a6e;
+        text-align: center;
+        width: 100%;
+      }
+    }
+
+    mat-card-content {
+      overflow-y: auto;
+      padding: 0 30px 25px 30px !important;
+      flex-grow: 1;
+
+      .help-intro {
+        text-align: center;
+        color: #475569;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      /* Personalización del Acordeón para que pegue con el estilo cristal */
+      mat-accordion {
+        display: block;
+        margin-bottom: 20px;
+      }
+
+      mat-expansion-panel {
+        background: rgba(255, 255, 255, 0.5) !important;
+        border-radius: 15px !important;
+        margin-bottom: 10px !important;
+        box-shadow: none !important;
+        border: 1px solid rgba(2, 132, 199, 0.1) !important;
+
+        mat-panel-title {
+          color: #0c4a6e;
+          font-weight: 700;
+          font-size: 1.05rem;
+        }
+
+        .panel-body p {
+          color: #475569;
+          line-height: 1.6;
+          padding: 10px 0;
+        }
+      }
+
+      /* Botón de acción elevado */
+      .auth-action-row {
+        margin-top: 1rem;
+        display: flex;
+        justify-content: center;
+
+        .btn-submit-primary {
+          width: 100%;
+          height: 54px;
+          border-radius: 16px;
+          background-color: #0284c7 !important;
+          color: white !important;
+          font-weight: 800;
+          font-size: 1rem;
+          text-transform: uppercase;
+          transition: all 0.4s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(2, 132, 199, 0.3) !important;
+            filter: brightness(1.1);
+          }
+        }
+      }
+
+      /* Scrollbar elegante */
+      &::-webkit-scrollbar { width: 6px; }
+      &::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    }
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDAD MÓVIL
+   ========================================== */
+@media (max-width: 600px) {
+  .auth-page-wrapper.help-theme-custom {
+    padding-bottom: 12vh;
+    padding-top: 6vh;
+    align-items: center;
+  }
+
+  .legal-card {
+    max-height: 92vh !important;
+    width: 95%;
+
+    mat-card-header {
+      padding: 15px !important;
+      mat-card-title { font-size: 1.5rem !important; }
+    }
+
+    mat-card-content {
+      padding: 0 20px 20px 20px !important;
+      
+      .help-intro { font-size: 1rem; }
+      
+      mat-expansion-panel mat-panel-title {
+        font-size: 0.95rem;
+      }
+    }
+  }
+}

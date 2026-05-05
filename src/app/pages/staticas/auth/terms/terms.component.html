@@ -1,0 +1,35 @@
+<div class="auth-page-wrapper">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+  <mat-card class="legal-card">
+    <mat-card-header>
+      <mat-card-title>Términos y Condiciones</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (termsSections().length === 0) {
+        <div style="text-align: center; padding: 20px; color: #475569;">
+          <p>Cargando términos y condiciones...</p>
+        </div>
+      }
+
+      @for (section of termsSections(); track section.title) {
+        <div class="legal-section">
+          <h2><mat-icon>{{ section.icon }}</mat-icon> {{ section.title }}</h2>
+          <div [innerHTML]="section.content"></div>
+        </div>
+      }
+
+      <button mat-stroked-button (click)="printPage()">
+        <mat-icon>print</mat-icon> IMPRIMIR TÉRMINOS
+      </button>
+
+      <div class="auth-action-row">
+        <button mat-flat-button color="primary" routerLink="/login" style="margin-top: 1rem; width: 100%; min-height: 50px; border-radius: 16px;">
+          ENTENDIDO - VOLVER AL INICIO
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

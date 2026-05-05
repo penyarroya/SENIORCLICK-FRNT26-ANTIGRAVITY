@@ -1,0 +1,84 @@
+// :host {
+//   display: block;
+//   height: 100%;
+// }
+
+// .table-card {
+//   border: 2px solid gold !important;
+// }
+
+// :host {
+//   display: block;
+//   height: calc(100vh - 80px); // Ajusta según el tamaño de tu toolbar
+//   padding: 1.5rem;
+//   background-color: #f5f5f5; // Un fondo sutil para que resalte la card
+// }
+
+  :host {
+    display: block;
+    /* CAMBIO CRÍTICO: Aseguramos que el componente sea relativo y limpie su espacio */
+    position: relative; 
+    z-index: 1; 
+    
+    /* Tu cálculo actual que ya funciona para el footer */
+    height: calc(100vh - 80px); 
+    padding: 1.5rem;
+    background-color: #f5f5f5;
+    box-sizing: border-box;
+    
+    /* CAMBIO PARA NAVEGACIÓN: Si algo sobra, que no afecte al siguiente */
+    overflow: hidden; 
+  }
+
+.table-card {
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  border-top: 4px solid #ffd700 !important; // Mantenemos el "gold" pero más elegante arriba
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+  background: white;
+  padding: 1rem;
+  
+  // Si quieres mantener el borde dorado completo como lo tenías:
+  // border: 2px solid gold !important; 
+}
+
+// Estilos para mejorar la visualización de la tabla dentro del componente genérico
+:host ::v-deep {
+  .mat-mdc-table {
+    width: 100%;
+    background: transparent;
+  }
+
+  // Estilo específico para la columna de permisos (que puede ser larga)
+  .mat-column-permissionsList {
+    max-width: 300px;
+    padding-right: 24px !important;
+    color: #666;
+    font-style: italic;
+    
+    // Evita que la tabla se rompa si hay demasiados permisos
+    span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // Resaltar el encabezado
+  .mat-mdc-header-cell {
+    color: #333;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Ajuste para el contenedor de acciones (Filtro y Botón Nuevo)
+.actions-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}

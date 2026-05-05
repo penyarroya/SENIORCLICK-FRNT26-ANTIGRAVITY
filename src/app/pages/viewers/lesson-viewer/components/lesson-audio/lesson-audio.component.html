@@ -1,0 +1,17 @@
+<div class="audio-player">
+  <div class="audio-icon" (click)="toggleAudio()">
+    <mat-icon>{{ isPlaying() ? 'volume_up' : 'headphones' }}</mat-icon>
+  </div>
+
+  <button class="restart-btn" (click)="restartAudio()" matTooltip="Reiniciar">
+    <mat-icon>replay</mat-icon>
+  </button>
+
+  <audio #audioPlayer 
+    [src]="audioUrl()"
+    controls
+    (play)="onPlay()"
+    (pause)="onPause()">
+    Tu navegador no soporta audio.
+  </audio>
+</div>

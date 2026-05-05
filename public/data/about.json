@@ -1,0 +1,23 @@
+{
+  "title": "SeniorClick",
+  "tagline": "La UniversiLab Ciudadana",
+  "intro": "Un espacio donde <strong>aprender es colaborar</strong>. Acercamos la cultura digital fomentando la curiosidad y el intercambio entre personas.",
+  "features": [
+    {
+      "icon": "auto_stories",
+      "text": "Aprende haciendo, no memorizando."
+    },
+    {
+      "icon": "groups",
+      "text": "Proyectos reales en comunidad."
+    },
+    {
+      "icon": "verified_user",
+      "text": "Privacidad y seguridad paso a paso."
+    }
+  ],
+  "contact": {
+    "location": "Cornellà de Llobregat",
+    "email": "correo@seniorclick.org"
+  }
+}

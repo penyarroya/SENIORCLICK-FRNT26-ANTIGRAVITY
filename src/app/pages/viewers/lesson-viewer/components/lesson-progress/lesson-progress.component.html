@@ -1,0 +1,39 @@
+<div class="progress-container">
+  <div class="progress-card">
+    <h3>Estado de la lección</h3>
+    <div class="status-badge" 
+         [class.completed]="progress().status === 'completed'" 
+         [class.in_progress]="progress().status === 'in_progress'" 
+         [class.not_started]="progress().status === 'not_started'">
+      <mat-icon>{{ getProgressIcon() }}</mat-icon>
+      <span>{{ getProgressText() }}</span>
+    </div>
+  </div>
+  
+  <div class="progress-card">
+    <h3>Tiempo invertido</h3>
+    <div class="time-display">
+      <mat-icon>timer</mat-icon>
+      <span>{{ formatTime(progress().timeSpent) }}</span>
+    </div>
+  </div>
+  
+  <div class="progress-card">
+    <h3>Último acceso</h3>
+    <div class="last-access">
+      <mat-icon>calendar_today</mat-icon>
+      <span>{{ progress().lastAccess | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+  </div>
+  
+  <div class="progress-card">
+    <h3>¿Cómo te sientes con esta lección?</h3>
+    <div class="motivation-buttons">
+      <button (click)="setMotivation(1)" [class.active]="progress().motivation === 1">😞 Muy difícil</button>
+      <button (click)="setMotivation(2)" [class.active]="progress().motivation === 2">😐 Difícil</button>
+      <button (click)="setMotivation(3)" [class.active]="progress().motivation === 3">🙂 Adecuado</button>
+      <button (click)="setMotivation(4)" [class.active]="progress().motivation === 4">😊 Fácil</button>
+      <button (click)="setMotivation(5)" [class.active]="progress().motivation === 5">🤩 Muy fácil</button>
+    </div>
+  </div>
+</div>

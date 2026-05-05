@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden; // Evita scroll externo, el scroll lo maneja la tabla genérica
+}
+
+/* Nota: Si necesitas que la tabla de Instituciones tenga el mismo 
+   estilo de cabecera o bordes que Users, asegúrate de que el 
+   Componente Genérico ya los incluya o añade el ::v-deep aquí.
+*/

@@ -1,0 +1,189 @@
+header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--glass);
+  backdrop-filter: blur(15px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+  
+  &.welcome-mode {
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    height: 100px;
+  }
+}
+
+.navbar-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2.5px 0 2rem;
+}
+
+/* --- LADO IZQUIERDO --- */
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.logo-orb {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.brand-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  
+  .welcome-mode & {
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  }
+}
+
+/* --- LADO DERECHO: BIENVENIDA --- */
+.nav-actions-welcome {
+  display: flex;
+  flex-direction: row; /* En línea */
+  align-items: center; /* Al mismo nivel vertical */
+  gap: 2rem;
+  margin-right: 1.5rem;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column; /* Icono arriba, texto abajo (o al revés si prefieres) */
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  
+  .action-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0; /* Oculto por defecto */
+    transform: translateY(5px); /* Un poco desplazado hacia abajo */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+
+  &:hover .action-label {
+    opacity: 1; /* Aparece al hacer hover */
+    transform: translateY(0); /* Sube a su posición original */
+  }
+}
+
+.circle-btn, .login-circle-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  
+  &:hover {
+    transform: scale(1.1) translateY(-2px);
+    background: rgba(255,255,255,0.2);
+    border-color: white;
+  }
+
+  /* Estilo especial para dar más presencia al botón de About */
+  &[routerLink="/about"] {
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    
+    &:hover {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      border-color: white;
+    }
+  }
+}
+
+.login-circle-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+}
+
+/* --- LADO DERECHO: NORMAL --- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  font-size: 1.1rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  .welcome-mode & {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-color: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    margin-bottom: 24px; /* Lo subimos para alinear con los otros iconos */
+  }
+}
+
+/* --- CENTRO --- */
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 0.4rem;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+}

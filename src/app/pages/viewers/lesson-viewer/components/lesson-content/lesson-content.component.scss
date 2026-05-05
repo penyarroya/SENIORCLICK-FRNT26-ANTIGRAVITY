@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.lesson-scroll-container {
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 clamp(8px, 2vw, 16px);
+  scroll-behavior: smooth;
+  
+  &::-webkit-scrollbar {
+    width: 6px;
+    @media (min-width: 768px) { width: 8px; }
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: var(--surface-color);
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: var(--mat-sys-primary, #1976d2);
+    border-radius: 4px;
+    &:hover { background: var(--mat-sys-primary-dark, #1565c0); }
+  }
+}
+
+.lesson-body {
+  line-height: 1.6;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--text-color);
+  max-width: 100%;
+  padding-bottom: 20px;
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 1rem auto;
+  }
+  
+  pre {
+    background: var(--surface-color);
+    padding: clamp(12px, 2vw, 16px);
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  
+  th, td {
+    border: 1px solid var(--divider-color);
+    padding: clamp(6px, 1.5vw, 8px) clamp(8px, 2vw, 12px);
+  }
+}

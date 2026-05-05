@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden; 
+  
+  // Opcional: Si quieres un fondo sutil para diferenciar niveles
+  background-color: #fafafa; 
+}
+
+// // Estilo para asegurar que el componente genérico use el espacio
+// app-generic-maintenance {
+//   display: flex;
+//   flex-direction: column;
+//   height: 100%;
+// }

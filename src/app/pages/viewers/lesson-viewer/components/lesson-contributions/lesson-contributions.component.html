@@ -1,0 +1,120 @@
+<div class="contributions-container">
+  <div class="contributions-toolbar">
+    <button class="download-all-pdf-btn" (click)="downloadAllPDF()" matTooltip="Descargar todas las contribuciones en PDF">
+      <mat-icon>picture_as_pdf</mat-icon>
+      <span>Descargar todas PDF</span>
+    </button>
+  </div>
+  
+  <!-- Formulario de nueva contribución (visible cuando no hay sugerencia IA) -->
+  @if (showContributionForm() && !showAISuggestion()) {
+    <div class="add-contribution">
+            
+      @if (isValidating() && !isAIThinking()) {
+        <div class="validating-indicator">
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>Validando tu contribución...</span>
+        </div>
+      }
+      
+      <!-- 🔥 Añadido #contributionTextarea para enfocar -->
+      <textarea 
+        #contributionTextarea
+        [(ngModel)]="newContribution" 
+        placeholder="Escribe tu contribución aquí. Sé específico para mejorar la lección..." 
+        rows="3"
+        [disabled]="isValidating() || isAIThinking() || isProcessing()">
+      </textarea>
+      
+      @if (isAIThinking()) {
+        <div class="ai-thinking-indicator">
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>La IA está generando una mejora sugerida...</span>
+        </div>
+      }
+      
+      <div class="form-actions">
+        <button class="cancel-btn" (click)="cancelContribution()" [disabled]="isValidating() || isAIThinking() || isProcessing()">
+          Cancelar
+        </button>
+        <button class="submit-btn" (click)="submitContribution()" [disabled]="!newContribution().trim() || isValidating() || isAIThinking() || isProcessing()">
+          @if (isValidating()) {
+            <mat-spinner diameter="18"></mat-spinner>
+            <span>Validando...</span>
+          } @else if (isAIThinking()) {
+            <mat-spinner diameter="18"></mat-spinner>
+            <span>IA pensando...</span>
+          } @else if (isProcessing()) {
+            <mat-spinner diameter="18"></mat-spinner>
+            <span>Guardando...</span>
+          } @else {
+            <mat-icon>edit_note</mat-icon>
+            <span>Enviar contribución</span>
+          }
+        </button>
+      </div>
+    </div>
+  }
+  
+  <!-- Sugerencia de IA -->
+  @if (showAISuggestion() && aiSuggestion()) {
+    <div class="ai-suggestion-dialog">
+      <div class="ai-suggestion-header">
+        <mat-icon>smart_toy</mat-icon>
+        <h4>Mejora sugerida por IA</h4>
+      </div>
+      <div class="ai-suggestion-content">
+        <p>{{ aiSuggestion() }}</p>
+      </div>
+      <div class="ai-suggestion-actions">
+        <button class="accept-ai-btn" (click)="acceptAISuggestion()" [disabled]="isProcessing()">
+          <mat-icon>check_circle</mat-icon>
+          Usar esta versión
+        </button>
+        <button class="reject-ai-btn" (click)="rejectAISuggestion()" [disabled]="isProcessing()">
+          <mat-icon>edit</mat-icon>
+          Usar mi versión
+        </button>
+      </div>
+    </div>
+  }
+  
+  <!-- Lista de contribuciones existentes -->
+  @if (contributions().length > 0) {
+    <div class="contributions-list">
+      @for (contribution of contributions(); track contribution.id) {
+        <div class="contribution-card" 
+            [class.approved]="contribution.status === 'approved'" 
+            [class.rejected]="contribution.status === 'rejected'"
+            [class.pending]="contribution.status === 'pending'">
+          <div class="contribution-header">
+            <div class="contribution-info">
+              <mat-icon>{{ getContributionIcon(contribution.type) }}</mat-icon>
+              <strong>{{ contribution.author }}</strong>
+              <span class="badge" [class.approved]="contribution.status === 'approved'">
+                {{ getStatusText(contribution.status) }}
+              </span>
+            </div>
+            <div class="contribution-actions">
+              <button class="download-pdf-btn" (click)="downloadSinglePDF(contribution)" matTooltip="Descargar esta contribución">
+                <mat-icon>picture_as_pdf</mat-icon>
+              </button>
+              @if (isCurrentUser(contribution.authorId)) {
+                <button class="delete-contribution-btn" (click)="deleteContribution(contribution.id)" matTooltip="Eliminar contribución">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+          <p>{{ contribution.content }}</p>
+          <small>{{ contribution.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <mat-icon>edit_note</mat-icon>
+      <p>No hay contribuciones. ¡Mejora esta lección con tus sugerencias!</p>
+    </div>
+  }
+</div>

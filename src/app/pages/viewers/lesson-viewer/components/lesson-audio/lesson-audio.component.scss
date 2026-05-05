@@ -1,0 +1,345 @@
+// .audio-player {
+//   position: fixed;
+//   bottom: 70px;
+//   right: 20px;
+//   z-index: 1000;
+//   display: flex;
+//   align-items: center;
+//   background: rgba(0, 0, 0, 0.85);
+//   backdrop-filter: blur(12px);
+//   border-radius: 40px;
+//   padding: 6px;
+//   cursor: pointer;
+//   width: 44px;
+//   overflow: hidden;
+//   transition: all 0.3s;
+  
+//   &:hover {
+//     width: 360px;
+//     background: rgba(0, 0, 0, 0.95);
+    
+//     .restart-btn { opacity: 1; width: 28px; margin: 0 4px; }
+//     audio { width: 240px; opacity: 1; pointer-events: auto; }
+//   }
+  
+//   .audio-icon {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     width: 32px;
+//     height: 32px;
+//     background: linear-gradient(135deg, #ffc107, #ff9800);
+//     border-radius: 50%;
+//     flex-shrink: 0;
+//   }
+  
+//   .restart-btn {
+//     width: 0;
+//     height: 28px;
+//     background: rgba(255, 255, 255, 0.2);
+//     border: none;
+//     border-radius: 50%;
+//     cursor: pointer;
+//     opacity: 0;
+//     overflow: hidden;
+//     transition: all 0.2s;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+    
+//     mat-icon {
+//       font-size: 14px;
+//       width: 14px;
+//       height: 14px;
+//       color: #ffffff;
+//     }
+    
+//     &:hover {
+//       background: rgba(255, 255, 255, 0.4);
+//       transform: scale(1.05);
+//     }
+    
+//     &:active {
+//       transform: scale(0.95);
+//     }
+//   }
+    
+//     audio {
+//       height: 30px;
+//       width: 0;
+//       opacity: 0;
+//       transition: all 0.3s;
+//       pointer-events: none;
+//     }
+//   }
+
+// @media (max-width: 768px) {
+//   .audio-player:hover { width: 320px; }
+//   .audio-player:hover audio { width: 220px; }
+// }
+
+
+// ============================================
+// LESSON AUDIO - RESPONSIVE + SSR COMPATIBLE
+// ============================================
+
+:host {
+  display: block;
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  z-index: 1000;
+  
+  // SSR: prevenir flickering
+  will-change: auto;
+  transform: translateZ(0);
+  
+  @media (max-width: 768px) {
+    bottom: 60px;
+    right: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    bottom: 50px;
+    right: 12px;
+  }
+  
+  @media (max-width: 900px) and (orientation: landscape) {
+    bottom: 40px;
+  }
+}
+
+.audio-player {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 40px;
+  padding: 6px;
+  cursor: pointer;
+  width: 44px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  
+  &:hover {
+    width: 360px;
+    background: rgba(0, 0, 0, 0.95);
+    
+    .restart-btn {
+      opacity: 1;
+      width: 28px;
+      margin: 0 4px;
+    }
+    
+    audio {
+      width: 240px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  
+  // Tablet hover
+  @media (max-width: 768px) and (hover: hover) {
+    &:hover {
+      width: 320px;
+      
+      audio {
+        width: 220px;
+      }
+    }
+  }
+  
+  // Móvil hover (no hover en táctil)
+  @media (max-width: 480px) {
+    &:hover {
+      width: 44px;  // Mantener tamaño en táctil
+      
+      .restart-btn {
+        opacity: 0;
+        width: 0;
+      }
+      
+      audio {
+        width: 0;
+        opacity: 0;
+      }
+    }
+  }
+  
+  .audio-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #1a1a2e;
+    }
+    
+    @media (max-width: 480px) {
+      width: 28px;
+      height: 28px;
+      
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+  
+  .restart-btn {
+    width: 0;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    
+    mat-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+      color: #ffffff;
+    }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(1.05);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+    
+    @media (max-width: 480px) {
+      height: 24px;
+      
+      mat-icon {
+        font-size: 12px;
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+  
+  audio {
+    height: 30px;
+    width: 0;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    border-radius: 20px;
+    
+    @media (max-width: 768px) {
+      height: 28px;
+    }
+    
+    @media (max-width: 480px) {
+      height: 26px;
+    }
+  }
+}
+
+// ============================================
+// TEMA OSCURO
+// ============================================
+.dark-theme {
+  .audio-player {
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.98);
+    }
+    
+    .audio-icon {
+      background: linear-gradient(135deg, #ffa000, #f57c00);
+      
+      mat-icon {
+        color: #ffffff;
+      }
+    }
+    
+    .restart-btn {
+      background: rgba(255, 255, 255, 0.15);
+      
+      mat-icon {
+        color: #ffffff;
+      }
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+}
+
+// ============================================
+// ACCESIBILIDAD - FOCUS VISIBLE
+// ============================================
+.audio-icon:focus-visible,
+.restart-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// ============================================
+// ANIMACIONES
+// ============================================
+@keyframes audio-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.audio-icon {
+  animation: audio-pulse 2s infinite;
+}
+
+
+// ============================================
+// AJUSTE PARA SUBIR EL AUDIO EN MÓVIL
+// ============================================
+@media (max-width: 768px) {
+  :host {
+    bottom: 80px;  // ← Sube 15px (de 70px a 85px)
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    bottom: 70px;  // ← Sube 15px en móvil pequeño
+  }
+}

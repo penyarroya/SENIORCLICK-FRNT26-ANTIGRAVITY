@@ -1,0 +1,23 @@
+<!-- <app-generic-maintenance
+  #maintenanceTable
+  [title]="'Biblioteca de Recursos'"
+  [columnDefinitions]="resourceColumns"
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()">
+</app-generic-maintenance> -->
+
+<app-generic-maintenance
+  #maintenanceTable
+  [title]="'Biblioteca de Recursos'"
+  [columnDefinitions]="resourceColumns"
+  [totalElements]="totalElements" 
+  (onCreateEvent)="handleCreate()"
+  (onEditEvent)="handleEdit($event)"
+  (onDeleteEvent)="handleDelete($event)"
+  (onBackEvent)="goBack()"
+  (rowClick)="handleView($event)"       
+  (onPageChangeEvent)="onPageChange($event)" 
+  (onSearchEvent)="onSearch($event)">    
+</app-generic-maintenance>

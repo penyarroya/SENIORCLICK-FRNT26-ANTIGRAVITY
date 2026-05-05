@@ -1,0 +1,112 @@
+<div class="auth-page-wrapper">
+  <div class="bg-blur-circle"></div>
+  <div class="bg-blur-circle-secondary"></div>
+
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <div class="auth-header-content">
+        <h1 class="auth-main-title">Senior<span>Click</span></h1>
+        <p class="auth-welcome-text">Identifícate para continuar</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form-layout">
+        
+        <mat-form-field appearance="outline" class="custom-field">
+          <mat-label>Usuario o Correo</mat-label>
+          <input matInput
+                 formControlName="username"
+                 type="text"
+                 placeholder="Introduce tu usuario"
+                 #usernameInput>
+          <mat-icon matSuffix>person</mat-icon>
+          
+          @if (!loginForm.get('username')?.hasError('required') || !loginForm.get('username')?.touched) {
+            <mat-hint>Tu nombre de usuario o email</mat-hint>
+          }
+
+          @if (loginForm.get('username')?.hasError('required') && loginForm.get('username')?.touched) {
+            <mat-error>El usuario es obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-field">
+          <mat-label>Contraseña</mat-label>
+          <input matInput 
+                 #passwordInput
+                 formControlName="password" 
+                  [type]="hidePassword ? 'password' : 'text'">
+          
+          <button mat-icon-button 
+                  matSuffix 
+                  (click)="togglePassword()" 
+                  type="button" 
+                  class="toggle-pass-btn">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+
+          @if (!loginForm.get('password')?.hasError('minlength')) {
+            <mat-hint align="start">Mínimo 9 caracteres</mat-hint>
+          } 
+          @else if (loginForm.get('password')?.dirty || loginForm.get('password')?.touched) {
+            <mat-error>Demasiado corta. Faltan {{ 9 - (loginForm.get('password')?.value?.length || 0) }} caracteres</mat-error>
+          }
+
+          <mat-hint align="end">{{passwordInput.value.length}} / 9</mat-hint>
+        </mat-form-field>
+
+        @if (errorMessage) {
+          <div class="auth-error-message">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <div class="auth-action-row">
+          <button mat-flat-button 
+                  type="button" 
+                  routerLink="/" 
+                  class="btn-back-secondary">
+            VOLVER
+          </button>
+          
+          <button mat-flat-button 
+                  type="submit" 
+                  class="btn-submit-primary" 
+                  [disabled]="loginForm.invalid || isLoading">
+            <div class="btn-content">
+              @if (isLoading) {
+                <mat-spinner diameter="24" color="accent"></mat-spinner>
+                <span>ENTRANDO...</span>
+              } @else {
+                <span>ENTRAR</span>
+              }
+            </div>
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer-area">
+        <div class="auth-link-group">
+          <a routerLink="/forgot-password" class="auth-link-secondary">¿Olvidaste tu contraseña?</a>
+          <span class="auth-bullet">•</span>
+          <a routerLink="/help" class="auth-link-secondary">Ayuda</a>
+        </div>
+        
+        <div class="auth-divider"></div>
+        
+        <p class="auth-register-info">
+          ¿No tienes cuenta? <a routerLink="/register" class="auth-link-highlight">Regístrate gratis</a>
+        </p>
+
+        <div class="auth-legal-links">
+          <a routerLink="/privacy">Privacidad</a>
+          <span class="auth-bullet">•</span>
+          <a routerLink="/terms">Condiciones</a>
+          <span class="auth-bullet">•</span>
+          <a routerLink="/about">Sobre nosotros</a>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

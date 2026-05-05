@@ -1,0 +1,62 @@
+.maintenance-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .page-header {
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--primary-color, #3f51b5);
+    padding-left: 16px;
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin: 0;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      margin: 4px 0 0 0;
+    }
+  }
+}
+
+// Estilos que afectan al GenericFormComponent cuando se abre desde aquí
+:host ::ng-deep {
+  .form-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // Dos columnas
+    gap: 16px;
+    padding: 10px 0;
+
+    // El campo de Avatar suele ser largo, hacemos que ocupe las 2 columnas
+    mat-form-field {
+      &[ng-reflect-name="avatarUrl"], 
+      &:last-child {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+// Animación de entrada
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// Responsividad para tablets y móviles
+@media (max-width: 768px) {
+  :host ::ng-deep .form-grid-container {
+    grid-template-columns: 1fr; // Una sola columna en móviles
+    
+    mat-form-field {
+      grid-column: span 1 !important;
+    }
+  }
+}
